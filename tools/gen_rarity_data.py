@@ -4,12 +4,12 @@ Classifies each card into the MasterBall Traders Co. rarity system (dev.tcgshop.
 tools/rarity_raw.json (tools/fetch_rarities.py: official TCGplayer rarity, printed number, price per variant).
 
 Outputs:
-  src/main/resources/data/tcgshop/tcgshop_rarity/cards.json
+  common/src/main/resources/data/tcgshop/tcgshop_rarity/cards.json
       {"cards": {"<set>/<leaf>": {"r": rarity key, "s": 1 if numbered Secret Rare, "a": art (full_art,
                  alternate_art, gold, texture), "v": {variant: USD}}},
        "sets":  {"<set>": {"year": 2023, "holo": foil pattern, "rev": [available reverse variants]}},
        "ratios": {variant: {family: real median of variant price / standard price}}}
-  src/main/resources/data/tcgshop/tcgshop_prices/rarity_medians.json
+  common/src/main/resources/data/tcgshop/tcgshop_prices/rarity_medians.json
       real medians (USD) per set and per new rarity, as a fallback for unpriced cards.
 
 Usage: python tools/gen_rarity_data.py   (after fetch_rarities.py)
@@ -23,8 +23,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "tools/rarity_raw.json"
-OUT = ROOT / "src/main/resources/data/masterball/rarity/cards.json"
-MED = ROOT.parent / "tcgshop/src/main/resources/data/tcgshop/tcgshop_prices/rarity_medians.json"  # base mod
+OUT = ROOT / "common/src/main/resources/data/masterball/rarity/cards.json"
+MED = ROOT.parent / "tcgshop/common/src/main/resources/data/tcgshop/tcgshop_prices/rarity_medians.json"  # base mod
 UNMATCHED = ROOT / "tools/rarity_unmatched.txt"
 
 # Same table as dev.tcgshop.card.Rarity (key -> family).
@@ -261,7 +261,7 @@ def main():
     for (set_id, key), vals in price_buckets.items():
         if set_id == "*" or len(vals) >= 3:
             medians[set_id][key] = round(statistics.median(vals), 2)
-    old_prices = ROOT.parent / "tcgshop/src/main/resources/data/tcgshop/tcgshop_prices/cards.json"
+    old_prices = ROOT.parent / "tcgshop/common/src/main/resources/data/tcgshop/tcgshop_prices/cards.json"
     if old_prices.exists():
         stale = json.loads(old_prices.read_text(encoding="utf-8")).get("rarity_median_usd", {})
         for set_id, keys in stale.items():

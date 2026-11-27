@@ -1,0 +1,23 @@
+// Shared code: compiled against plain Minecraft (NeoForm, Mojang names) so it can't use any loader API by mistake.
+// The loader projects compile these same sources into their own jars.
+plugins { id 'net.neoforged.moddev' }
+
+base { archivesName = "${rootProject.archives_base_name}-common" }
+
+neoForge {
+    neoFormVersion = rootProject.neo_form_version
+    parchment {
+        minecraftVersion = rootProject.parchment_minecraft
+        mappingsVersion = rootProject.parchment_version
+    }
+}
+
+dependencies {
+    compileOnly 'org.spongepowered:mixin:0.8.5'
+    compileOnly 'io.github.llamalad7:mixinextras-common:0.3.5'
+    annotationProcessor 'io.github.llamalad7:mixinextras-common:0.3.5'
+}
+
+repositories {
+    maven { name = 'Sponge'; url = 'https://repo.spongepowered.org/repository/maven-public/' }
+}

@@ -8,7 +8,7 @@ NOTE: tools/gen_api_lang.py rewrites the API lang files in full; run this script
 import json
 from pathlib import Path
 
-LANG = Path(__file__).resolve().parent.parent / "src/main/resources/assets/masterball/lang"
+LANG = Path(__file__).resolve().parent.parent / "common/src/main/resources/assets/masterball/lang"
 
 P = "masterball.art_download."
 T = {

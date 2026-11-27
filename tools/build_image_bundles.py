@@ -33,7 +33,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CATALOG = ROOT / "src/main/resources/data/masterball/cards/catalog.json"
+CATALOG = ROOT / "common/src/main/resources/data/masterball/cards/catalog.json"
 # TCG Pocket (digital only) is not in the game since 0.9: its images are not packaged
 POCKET_SETS = {"gapex", "misland", "mrising", "cblaze"}
 FOLDER = "PKMNTCGART"

@@ -21,7 +21,7 @@ Matching, in order:
 
 Outputs:
   tools/rarity_raw.json                                            (for tools/gen_rarity_data.py)
-  ../tcgshop/src/main/resources/data/tcgshop/tcgshop_prices/extra_cards.json  prices of cards missing (or wrong) in
+  ../tcgshop/common/src/main/resources/data/tcgshop/tcgshop_prices/extra_cards.json  prices of cards missing (or wrong) in
                                                                    tcgshop_prices/cards.json; loaded afterwards
 
 Usage:  python tools/fetch_rarities.py [--cache folder]
@@ -37,10 +37,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import tcgcsv as fp  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-CATALOG = ROOT / "src/main/resources/data/masterball/cards/catalog.json"
+CATALOG = ROOT / "common/src/main/resources/data/masterball/cards/catalog.json"
 # prices belong to the base mod (MasterBall Traders Co.), which sits next to this one
-OLD_PRICES = ROOT.parent / "tcgshop/src/main/resources/data/tcgshop/tcgshop_prices/cards.json"
-EXTRA = ROOT.parent / "tcgshop/src/main/resources/data/tcgshop/tcgshop_prices/extra_cards.json"
+OLD_PRICES = ROOT.parent / "tcgshop/common/src/main/resources/data/tcgshop/tcgshop_prices/cards.json"
+EXTRA = ROOT.parent / "tcgshop/common/src/main/resources/data/tcgshop/tcgshop_prices/extra_cards.json"
 RAW = ROOT / "tools/rarity_raw.json"
 # Extra groups with other print runs of the same set (Base Set Shadowless has 1st Edition and Shadowless).
 PRINT_GROUPS = {"BS": [1663]}

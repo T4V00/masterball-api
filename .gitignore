@@ -12,3 +12,7 @@ release/*.jar
 .idea/
 *.iml
 .vscode/
+
+# third-party jars (REI comes from maven.shedaniel.me)
+libs/
+fabric/libs/

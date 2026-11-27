@@ -1,11 +1,11 @@
 # MasterBall Traders API
 
-The Pokémon TCG card library behind **MasterBall Traders Co.** (Fabric, Minecraft 1.21.1). MasterBall Traders Co. requires it. It works without ScalperTCG and replaces it.
+The Pokémon TCG card library behind **MasterBall Traders Co.** (Fabric and NeoForge, Minecraft 1.21.1). MasterBall Traders Co. requires it. It works without ScalperTCG and replaces it.
 
 ## What it provides
 - **11,767 cards and 272 packs** from 68 sets (Base Set 1999 to Delta Reign and 30th Celebration 2026) as items. Only physically sold TCG products are included: `masterball:<set>/cards/<id>`, `masterball:<set>/sealed_<name>`, `riped2_`/`riped3_`/`riped4_` (normal, semi-god, god).
 - **Official rarities** (42, from Common to Mega Hyper Rare and RGB Rare), each card's era holo pattern, numeric Secret Rare and **print variants** (reverse holo, Poké Ball/Master Ball/Love/Friend/Quick/Dusk Ball reverse, 1st Edition, Shadowless, 4th print). Data comes from TCGplayer via tcgcsv.com.
-- **Pack contents**: 5 cards drawn by official rarity family. Normal, semi-god and god packs come up 96 / 3 / 1 %.
+- **Pack contents**: 5 cards drawn by official rarity family. Normal, semi-god and god packs come up 99.05 / 0.8 / 0.15 %, and big hits (Special Illustration, Hyper) are rare. `PackContents.expectedValue` (the base for pack/box prices) uses a separate, more generous reference table, so opening a booster box only rarely pays for itself.
 - **Official card art, downloaded only if you want it.** On the first title screen the API asks whether to download the official Pokémon card art (about 3 GB, from GitHub). If you say yes, it is downloaded in the background in bundles of up to ~250 MB (resumable, SHA-256 checked) and installed into `resourcepacks/PKMNTCGART`, which the API reads by itself: you don't need to enable it. Without it, cards use original generated art. The answer is saved as `officialArtPrompt` (`ask` / `yes` / `no`) in `config/masterball-api.json`; MasterBall Traders Co.'s options screen (key Y) can download, cancel or delete the art later.
 - **Conversion from ScalperTCG**: items saved as `cobbletcg:*` load as `masterball:*`. This covers inventories, chests, frames and other mods' data. The contents of ScalperTCG albums and pack boxes placed in the world are rescued into barrels at the same spot. ScalperTCG cannot be installed at the same time.
 - **No TCG Pocket.** The digital-only TCG Pocket sets (Genetic Apex, Mythical Island, Mega Rising, Crimson Blaze) were removed. Their cards and packs saved in older worlds are discarded quietly on load, and items inside containers are taken out without losing the container. The data tools skip Pocket sets, so regenerating the data does not bring them back.

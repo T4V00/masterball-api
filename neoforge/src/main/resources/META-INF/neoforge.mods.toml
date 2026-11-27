@@ -1,0 +1,41 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All-Rights-Reserved"
+
+[[mods]]
+modId = "masterball"
+version = "${version}"
+displayName = "MasterBall Traders API"
+logoFile = "assets/masterball/icon.png"
+authors = "destr"
+description = '''
+Pokemon TCG card library for MasterBall Traders Co.: 11,700+ physical cards and packs from 68 sets as items, official rarities, print variants (reverse holo, 1st Edition...), pack contents (full-art god packs) and card art (original generated art, or the official art downloaded on request).
+'''
+
+[[mixins]]
+config = "masterball.mixins.json"
+
+[[mixins]]
+config = "masterball.neoforge.mixins.json"
+
+[[dependencies.masterball]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.masterball]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.masterball]]
+modId = "cobbletcg"
+type = "incompatible"
+reason = "MasterBall Traders API replaces CobbleTCG / ScalperTCG cards; remove cobbletcg."
+versionRange = "[0,)"
+ordering = "NONE"
+side = "BOTH"

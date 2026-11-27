@@ -1,45 +1,23 @@
 plugins {
-    id 'fabric-loom' version "${loom_version}"
-    id 'java'
+    id 'fabric-loom' version "${loom_version}" apply false
+    id 'net.neoforged.moddev' version "${moddev_version}" apply false
 }
 
-version = project.mod_version
-group = project.maven_group
-base { archivesName = project.archives_base_name }
+subprojects {
+    apply plugin: 'java'
+    version = rootProject.mod_version
+    group = rootProject.maven_group
 
-repositories { mavenCentral() }
+    repositories {
+        mavenCentral()
+        maven { name = 'ParchmentMC'; url = 'https://maven.parchmentmc.org' }
+        maven { name = 'NeoForged'; url = 'https://maven.neoforged.net/releases' }
+    }
 
-// Path to the CurseForge instance (to copy the jar when the build finishes)
-def instanceDir = file('../..')
-// The instance where the game is played (installToInstance copies here): Cobbleverse 1.8.0 if it exists, otherwise this one.
-// Can be changed with -PtargetInstance="path".
-def playDir = project.hasProperty('targetInstance') ? file(project.targetInstance)
-        : (file('../../../COBBLEVERSE - Pokemon Adventure [Cobblemon] (1)').isDirectory() ? file('../../../COBBLEVERSE - Pokemon Adventure [Cobblemon] (1)') : instanceDir)
-
-dependencies {
-    minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
-    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
-    // REI only to compile the plugin that hides the cards (compat/rei); not included in the jar and not needed to play
-    modCompileOnly files('libs/RoughlyEnoughItems-16.0.799-fabric.jar')
-}
-
-processResources {
-    inputs.property 'version', project.version
-    filesMatching('fabric.mod.json') { expand 'version': project.version }
-}
-
-tasks.withType(JavaCompile).configureEach { it.options.release = 21 }
-
-java {
-    sourceCompatibility = JavaVersion.VERSION_21
-    targetCompatibility = JavaVersion.VERSION_21
-}
-
-// ./gradlew installToInstance  -> builds and copies the jar to the instance's mods folder
-tasks.register('installToInstance', Copy) {
-    dependsOn remapJar
-    from remapJar.archiveFile
-    into "${playDir}/mods"
+    java {
+        toolchain.languageVersion = JavaLanguageVersion.of(21)
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
+    tasks.withType(JavaCompile).configureEach { it.options.release = 21; it.options.encoding = 'UTF-8' }
 }

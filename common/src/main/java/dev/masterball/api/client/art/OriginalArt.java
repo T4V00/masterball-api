@@ -1,0 +1,476 @@
+package dev.masterball.api.client.art;
+
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.mojang.blaze3d.platform.NativeImage;
+import dev.masterball.api.MasterballApi;
+import dev.masterball.api.card.CardCatalog;
+import org.jetbrains.annotations.Nullable;
+
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Random;
+import net.minecraft.locale.Language;
+import net.minecraft.server.packs.resources.IoSupplier;
+
+/**
+ * "Original art" card faces, generated at runtime (no official artwork involved): the card keeps its name, set code,
+ * number and HP, but the picture is a procedural pixel-art silhouette ({@link Silhouette}) seeded by the card id, and the
+ * border takes the color of the card's TCG type. Trainer and Energy cards are grey, with a person / item / building or
+ * an energy orb.
+ *
+ * <p>Card facts (kind, type, HP) come from data/masterball/cards/art.json (tools/gen_card_art_data.py). Faces are served
+ * as PNGs by the image pack ({@link dev.masterball.api.client.images.ImageResourcePack}) under the same texture ids as
+ * the official images, so every place that draws a card picks them up; the textures themselves are freed by the usual
+ * LRU ({@link dev.masterball.api.client.images.CardTextures}). The encoded PNGs are also kept in a small LRU here, so a
+ * face that is unloaded and needed again is not painted twice.
+ */
+public final class OriginalArt {
+    /** Image size: 63:88 like a real card, small enough to stay crisp pixel art. */
+    public static final int W = 144, H = 201;
+    private static final int PNG_CACHE = 96;
+
+    private static final LinkedHashMap<String, byte[]> PNG = new LinkedHashMap<>(128, 0.75f, true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<String, byte[]> eldest) {
+            return size() > PNG_CACHE;
+        }
+    };
+    private static Map<String, String> codes;
+
+    private OriginalArt() {}
+
+    // ------------------------------------------------------------------ data
+
+    private static synchronized Map<String, String> codes() {
+        if (codes != null) return codes;
+        Map<String, String> out = new HashMap<>();
+        try (InputStream in = OriginalArt.class.getClassLoader().getResourceAsStream("data/masterball/cards/art.json")) {
+            if (in != null) {
+                JsonObject root = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+                for (Map.Entry<String, JsonElement> e : root.getAsJsonObject("cards").entrySet()) out.put(e.getKey(), e.getValue().getAsString());
+            }
+        } catch (Exception e) {
+            MasterballApi.LOGGER.warn("Could not read the card art data", e);
+        }
+        codes = out;
+        return codes;
+    }
+
+    /** "set/leaf.png" (path under textures/cards/) -> {set, leaf}, or null. */
+    @Nullable
+    private static String[] key(String rel) {
+        if (rel == null || !rel.endsWith(".png")) return null;
+        String p = rel.substring(0, rel.length() - 4);
+        int i = p.indexOf('/');
+        if (i <= 0 || i == p.length() - 1 || p.indexOf('/', i + 1) >= 0) return null;
+        return new String[]{p.substring(0, i), p.substring(i + 1)};
+    }
+
+    /** Is there a card (in the catalog) for that image path? Then an original face can be generated for it. */
+    public static boolean known(String rel) {
+        String[] k = key(rel);
+        return k != null && CardCatalog.card(k[0], k[1]) != null;
+    }
+
+    /** What the image pack serves for textures/cards/&lt;rel&gt; in original mode (null = not a card). */
+    @Nullable
+    public static IoSupplier<InputStream> supplier(String rel) {
+        if (!known(rel)) return null;
+        return () -> new ByteArrayInputStream(png(rel));
+    }
+
+    public static void clearCache() {
+        synchronized (PNG) {
+            PNG.clear();
+        }
+    }
+
+    /** PNG bytes of the original face (painted once, then cached). */
+    public static byte[] png(String rel) throws IOException {
+        synchronized (PNG) {
+            byte[] b = PNG.get(rel);
+            if (b != null) return b;
+        }
+        String[] k = key(rel);
+        if (k == null) throw new IOException("not a card image: " + rel);
+        Canvas c = paint(k[0], k[1]);
+        byte[] out;
+        try (NativeImage img = new NativeImage(W, H, false)) {
+            for (int y = 0; y < H; y++)
+                for (int x = 0; x < W; x++) {
+                    int argb = c.px[y * W + x];
+                    // NativeImage takes ABGR
+                    img.setPixelRGBA(x, y, (argb & 0xFF00FF00) | ((argb >> 16) & 0xFF) | ((argb & 0xFF) << 16));
+                }
+            out = img.asByteArray();
+        }
+        synchronized (PNG) {
+            PNG.put(rel, out);
+        }
+        return out;
+    }
+
+    // ------------------------------------------------------------------ painting
+
+    private static final int GREY = 0xFF9AA0A8, INK = 0xFF1C1C24, COLORLESS = 0xFFEDEDE6;
+
+    /** Border color of each TCG type letter. */
+    static int typeColor(char t) {
+        return switch (t) {
+            case 'G' -> 0xFF3FA34D;
+            case 'R' -> 0xFFE0482E;
+            case 'W' -> 0xFF2F80E0;
+            case 'L' -> 0xFFF2C31B;
+            case 'P' -> 0xFF9A4FC8;
+            case 'F' -> 0xFFC8702C;
+            case 'D' -> 0xFF2D3142;
+            case 'M' -> 0xFF8E99A6;
+            case 'N' -> 0xFFC9A227;
+            case 'Y' -> 0xFFF28CC4;
+            default -> COLORLESS;
+        };
+    }
+
+    /** Accent of each Trainer subtype (label pill and background tint). */
+    private static int kindColor(char k) {
+        return switch (k) {
+            case 'S' -> 0xFFE0823A;
+            case 'I' -> 0xFF3B7DD8;
+            case 'T' -> 0xFF8C5BD0;
+            case 'A' -> 0xFF3FA34D;
+            default -> 0xFF7A808A;
+        };
+    }
+
+    private static String label(String key, String fallback) {
+        return PixelFont.normalize(Language.getInstance().getOrDefault("masterball.art." + key, fallback));
+    }
+
+    private static long seedOf(String set, String leaf) {
+        long z = (set + "/" + leaf).hashCode() * 0x9E3779B97F4A7C15L + 0x632BE59BD9B4E019L;
+        z = (z ^ (z >>> 30)) * 0xBF58476D1CE4E5B9L;
+        z = (z ^ (z >>> 27)) * 0x94D049BB133111EBL;
+        return z ^ (z >>> 31);
+    }
+
+    static Canvas paint(String set, String leaf) {
+        CardCatalog.CardDef def = CardCatalog.card(set, leaf);
+        CardCatalog.SetInfo info = CardCatalog.set(set);
+        String name = PixelFont.normalize(def != null ? def.name() : leaf);
+        String number = def != null ? def.number() : "";
+        String setCode = info != null ? PixelFont.normalize(info.code()) : "";
+        String code = codes().get(set + "/" + leaf);
+        // a card missing from the data (e.g. a catalog newer than art.json): most cards are Pokemon, so a colorless
+        // Pokemon (or a colorless Energy by its name) rather than a grey Trainer
+        if (code == null || code.isEmpty()) code = name.endsWith(" ENERGY") ? "EC" : "PC";
+        char kind = code.charAt(0);
+        char type = code.length() > 1 && (kind == 'P' || kind == 'E') ? code.charAt(1) : 'C';
+        String hp = kind == 'P' && code.length() > 2 ? code.substring(2) : "";
+        long seed = seedOf(set, leaf);
+        Random r = new Random(seed ^ 0x5DEECE66DL);
+
+        Canvas c = new Canvas(W, H);
+        boolean pokemon = kind == 'P';
+        int tc = typeColor(type);
+        int border = pokemon ? tc : GREY;
+
+        // frame: border color with a bevel and a dark outer edge
+        c.fill(0, 0, W, H, border);
+        c.fill(1, 1, W - 1, 2, Canvas.lighten(border, 0.3f));
+        c.fill(1, 1, 2, H - 1, Canvas.lighten(border, 0.2f));
+        c.fill(1, H - 2, W - 1, H - 1, Canvas.darken(border, 0.18f));
+        c.fill(W - 2, 1, W - 1, H - 1, Canvas.darken(border, 0.12f));
+        c.border(0, 0, W, H, Canvas.darken(border, 0.45f));
+
+        // inner panel
+        int top = pokemon ? Canvas.lighten(tc, 0.74f) : 0xFFDDE0E4, bottom = pokemon ? Canvas.lighten(tc, 0.5f) : 0xFFB9BEC6;
+        c.gradientV(6, 6, W - 6, H - 6, top, bottom);
+        for (int d = 0; d < W + H; d += 7) // faint diagonal texture
+            for (int i = 0; i < H; i++) {
+                int x = d - i;
+                if (x >= 6 && x < W - 6 && i >= 6 && i < H - 6) c.set(x, i, 0x10FFFFFF);
+            }
+        c.border(5, 5, W - 5, H - 5, Canvas.darken(border, 0.3f));
+
+        // name bar
+        int barBg = pokemon ? Canvas.lighten(tc, 0.88f) : 0xFFF2F3F5;
+        c.pill(8, 8, W - 8, 21, Canvas.darken(border, 0.25f));
+        c.pill(9, 9, W - 9, 20, barBg);
+        int nameRight = W - 12;
+        if (pokemon || kind == 'E') {
+            badge(c, W - 15, 14, type, 5.5f);
+            nameRight = W - 23;
+            if (!hp.isEmpty()) {
+                int nw = PixelFont.BIG.width(hp);
+                int nx = nameRight - nw;
+                PixelFont.BIG.draw(c, hp, nx, 11, 0xFFC0262A);
+                String hl = label("hp", "HP");
+                int lw = PixelFont.SMALL.width(hl);
+                PixelFont.SMALL.draw(c, hl, nx - 2 - lw, 13, 0xFF7A1A1A);
+                nameRight = nx - 2 - lw - 4;
+            }
+        }
+        name(c, name, 11, nameRight, INK);
+
+        if (kind == 'E') {
+            energy(c, type, r);
+        } else {
+            // art window
+            int accent = pokemon ? tc : kindColor(kind);
+            c.fill(12, 23, W - 12, 107, Canvas.darken(border, 0.45f));
+            c.fill(13, 24, W - 13, 106, pokemon ? Canvas.lighten(tc, 0.45f) : 0xFFE8EAEE);
+            Silhouette s = pokemon ? Silhouette.monster(seed, type)
+                    : kind == 'S' || kind == 'X' ? Silhouette.person(seed)
+                    : kind == 'A' ? Silhouette.stadium(seed)
+                    : Silhouette.item(seed, kind == 'T', name);
+            scene(c, 14, 25, W - 14, 105, accent, pokemon, s.grounded, r);
+            silhouette(c, s, 18, 26, pokemon ? tc : 0xFF4A4F5A, pokemon && type == 'D');
+            if (pokemon) attacks(c, tc, hp, r);
+            else trainerText(c, kind, r);
+        }
+
+        // footer: set code and number
+        String foot = (setCode + " " + number).trim();
+        PixelFont.SMALL.draw(c, foot, 10, H - 13, 0xFF3A3A44);
+
+        // rounded corners
+        for (int y = 0; y < 5; y++)
+            for (int x = 0; x < 5; x++) {
+                float dx = 5 - (x + 0.5f), dy = 5 - (y + 0.5f);
+                if (dx * dx + dy * dy > 25) {
+                    c.put(x, y, 0);
+                    c.put(W - 1 - x, y, 0);
+                    c.put(x, H - 1 - y, 0);
+                    c.put(W - 1 - x, H - 1 - y, 0);
+                }
+            }
+        return c;
+    }
+
+    /** Card name: big font if it fits, else the small one, else two small lines, else cut with dots. */
+    private static void name(Canvas c, String name, int x0, int x1, int color) {
+        int avail = x1 - x0;
+        if (PixelFont.BIG.width(name) <= avail) {
+            PixelFont.BIG.draw(c, name, x0, 11, color);
+            return;
+        }
+        if (PixelFont.SMALL.width(name) <= avail) {
+            PixelFont.SMALL.draw(c, name, x0, 12, color);
+            return;
+        }
+        // two lines: break at the last space that fits
+        String first = name, second = "";
+        for (int i = name.length() - 1; i > 0; i--) {
+            if (name.charAt(i) == ' ' && PixelFont.SMALL.width(name.substring(0, i)) <= avail) {
+                first = name.substring(0, i);
+                second = name.substring(i + 1);
+                break;
+            }
+        }
+        PixelFont.SMALL.draw(c, fit(first, avail), x0, 9, color);
+        PixelFont.SMALL.draw(c, fit(second, avail), x0, 15, color);
+    }
+
+    private static String fit(String s, int avail) {
+        if (PixelFont.SMALL.width(s) <= avail) return s;
+        String t = s;
+        while (t.length() > 1 && PixelFont.SMALL.width(t + "..") > avail) t = t.substring(0, t.length() - 1);
+        return t.trim() + "..";
+    }
+
+    // 7x7 type symbols (our own): '1' = symbol color, '2' = accent (cut-out)
+    private static final Map<Character, String[]> GLYPHS = Map.ofEntries(
+            Map.entry('R', new String[]{"0010000", "0011000", "0111010", "0111110", "1111111", "1112111", "0111110"}),
+            Map.entry('W', new String[]{"0001000", "0001000", "0011100", "0111110", "0121110", "0111110", "0011100"}),
+            Map.entry('G', new String[]{"0000111", "0011111", "0111121", "0111210", "1112100", "1121000", "1000000"}),
+            Map.entry('L', new String[]{"0000110", "0001100", "0011000", "0111110", "0001100", "0011000", "0110000"}),
+            Map.entry('P', new String[]{"0000000", "0011100", "0111110", "1112111", "0111110", "0011100", "0000000"}),
+            Map.entry('F', new String[]{"0110110", "1111111", "1212121", "1111111", "1111110", "0111110", "0011100"}),
+            Map.entry('D', new String[]{"0011110", "0111000", "1110000", "1110000", "1110000", "0111000", "0011110"}),
+            Map.entry('M', new String[]{"0011100", "0111110", "1112111", "1122211", "1112111", "0111110", "0011100"}),
+            Map.entry('N', new String[]{"0001000", "0001000", "0011100", "1111111", "0011100", "0001000", "0001000"}),
+            Map.entry('Y', new String[]{"0110110", "1111111", "1111111", "1111111", "0111110", "0011100", "0001000"}),
+            Map.entry('C', new String[]{"0001000", "0011100", "1111111", "0111110", "0011100", "0110110", "1100011"}));
+
+    private static void glyph(Canvas c, char type, int x, int y, int scale, int color, int accent) {
+        String[] g = GLYPHS.getOrDefault(type, GLYPHS.get('C'));
+        for (int gy = 0; gy < 7; gy++)
+            for (int gx = 0; gx < 7; gx++) {
+                char ch = g[gy].charAt(gx);
+                if (ch == '0') continue;
+                c.fill(x + gx * scale, y + gy * scale, x + (gx + 1) * scale, y + (gy + 1) * scale, ch == '1' ? color : accent);
+            }
+    }
+
+    /** Round type badge (name bar, attack costs). */
+    private static void badge(Canvas c, float cx, float cy, char type, float rad) {
+        int col = typeColor(type);
+        c.disc(cx, cy, rad + 0.8f, Canvas.darken(col, 0.45f));
+        c.disc(cx, cy, rad, col);
+        if (rad >= 5) {
+            boolean light = Canvas.luma(col) > 190;
+            glyph(c, type, Math.round(cx - 3.5f), Math.round(cy - 3.5f), 1, light ? 0xFF4A4A55 : 0xFFFFFFFF, col);
+        }
+    }
+
+    /** Art window background: sky gradient, glow, sparkles and (for standing shapes) a floor. */
+    private static void scene(Canvas c, int x0, int y0, int x1, int y1, int accent, boolean pokemon, boolean grounded, Random r) {
+        int sky = Canvas.lighten(accent, pokemon ? 0.62f : 0.72f), low = Canvas.lighten(accent, pokemon ? 0.2f : 0.4f);
+        c.gradientV(x0, y0, x1, y1, sky, low);
+        float cx = (x0 + x1) / 2f, cy = (y0 + y1) / 2f;
+        for (int k = 5; k >= 1; k--) c.disc(cx, cy, 8 + k * 6, Canvas.alpha(0xFFFFFFFF, 0.05f));
+        int n = 6 + r.nextInt(9);
+        for (int i = 0; i < n; i++) {
+            int sx = x0 + r.nextInt(x1 - x0), sy = y0 + r.nextInt(Math.max(1, (y1 - y0) * 2 / 3));
+            c.set(sx, sy, 0xC0FFFFFF);
+            if (r.nextInt(3) == 0) {
+                c.set(sx - 1, sy, 0x60FFFFFF);
+                c.set(sx + 1, sy, 0x60FFFFFF);
+                c.set(sx, sy - 1, 0x60FFFFFF);
+                c.set(sx, sy + 1, 0x60FFFFFF);
+            }
+        }
+        if (grounded) {
+            c.gradientV(x0, y1 - 12, x1, y1, Canvas.darken(low, 0.1f), Canvas.darken(low, 0.35f));
+            c.fill(x0, y1 - 12, x1, y1 - 11, Canvas.alpha(Canvas.lighten(low, 0.4f), 0.6f));
+        }
+    }
+
+    /** Draws the silhouette grid scaled x3: glowing outline, dark body with a rim light, bright eyes. */
+    private static void silhouette(Canvas c, Silhouette s, int ox, int oy, int base, boolean redEyes) {
+        final int S = 3;
+        int body = Canvas.mix(base, 0xFF0D0D14, 0.82f), rim = Canvas.mix(base, 0xFF0D0D14, 0.6f);
+        int aura = Canvas.alpha(Canvas.lighten(base, 0.8f), 0.85f);
+        if (s.grounded) { // contact shadow
+            int minX = Silhouette.GW, maxX = 0;
+            for (int x = 0; x < Silhouette.GW; x++) if (s.at(x, Silhouette.GH - 1)) { minX = Math.min(minX, x); maxX = Math.max(maxX, x); }
+            if (maxX >= minX) {
+                float cx = ox + (minX + maxX + 1) * S / 2f, half = (maxX - minX + 1) * S / 2f + 6;
+                for (int y = -2; y <= 2; y++)
+                    for (int x = Math.round(cx - half); x <= Math.round(cx + half); x++) {
+                        float dx = (x - cx) / half, dy = y / 2.5f;
+                        if (dx * dx + dy * dy <= 1) c.set(x, oy + Silhouette.GH * S - 1 + y, 0x40000000);
+                    }
+            }
+        }
+        // outline cells stay inside the art window: one extra column on each side, no extra row (the frame is there)
+        for (int y = 0; y < Silhouette.GH; y++)
+            for (int x = -1; x <= Silhouette.GW; x++) {
+                if (s.at(x, y)) continue;
+                boolean near = false;
+                for (int dy = -1; dy <= 1 && !near; dy++) for (int dx = -1; dx <= 1; dx++) if (s.at(x + dx, y + dy)) { near = true; break; }
+                if (near) c.fill(ox + x * S, oy + y * S, ox + (x + 1) * S, oy + (y + 1) * S, aura);
+            }
+        for (int y = 0; y < Silhouette.GH; y++)
+            for (int x = 0; x < Silhouette.GW; x++) {
+                if (!s.at(x, y)) continue;
+                c.fill(ox + x * S, oy + y * S, ox + (x + 1) * S, oy + (y + 1) * S, body);
+                if (!s.at(x, y - 1)) c.fill(ox + x * S, oy + y * S, ox + (x + 1) * S, oy + y * S + 1, rim);
+                if (!s.at(x - 1, y)) c.fill(ox + x * S, oy + y * S, ox + x * S + 1, oy + (y + 1) * S, rim);
+            }
+        int eye = redEyes ? 0xFFFF4A4A : 0xFFFFF6C8;
+        for (int[] e : s.eyes) {
+            if (!s.at(e[0], e[1])) continue; // an eye outside the body would float in the air
+            int ex = ox + e[0] * S, ey = oy + e[1] * S;
+            c.fill(ex, ey, ex + S, ey + S, eye);
+            c.set(ex + 1, ey + 1, 0xFFFFFFFF);
+        }
+    }
+
+    /** One or two attacks: energy cost, a "name" bar, two lines of "text" and the damage. */
+    private static void attacks(Canvas c, int tc, String hp, Random r) {
+        int maxDmg = 12;
+        try {
+            if (!hp.isEmpty()) maxDmg = Math.max(2, Math.min(28, Integer.parseInt(hp) / 10));
+        } catch (NumberFormatException ignored) {}
+        int n = r.nextInt(3) == 0 ? 1 : 2;
+        int y = n == 1 ? 124 : 114;
+        for (int a = 0; a < n; a++) {
+            int cost = 1 + r.nextInt(3);
+            for (int i = 0; i < cost; i++) {
+                int col = i == 0 || r.nextBoolean() ? tc : COLORLESS;
+                c.disc(17.5f + i * 8, y + 3.5f, 3.6f, Canvas.darken(col, 0.45f));
+                c.disc(17.5f + i * 8, y + 3.5f, 2.8f, col);
+            }
+            int nx = 14 + cost * 8 + 4;
+            c.pill(nx, y + 1, nx + 26 + r.nextInt(30), y + 6, Canvas.alpha(INK, 0.85f));
+            String dmg = String.valueOf(10 * (1 + r.nextInt(maxDmg)));
+            PixelFont.BIG.draw(c, dmg, W - 16 - PixelFont.BIG.width(dmg), y, INK);
+            c.fill(14, y + 11, 14 + 70 + r.nextInt(46), y + 13, Canvas.alpha(INK, 0.3f));
+            if (r.nextBoolean()) c.fill(14, y + 16, 14 + 30 + r.nextInt(60), y + 18, Canvas.alpha(INK, 0.3f));
+            y += 26;
+            if (a < n - 1) c.fill(14, y - 4, W - 14, y - 3, Canvas.alpha(INK, 0.18f));
+        }
+        // bottom row: weakness / resistance / retreat as little dots
+        int by = 171;
+        c.fill(14, by - 3, W - 14, by - 2, Canvas.alpha(INK, 0.18f));
+        for (int i = 0; i < 3; i++) {
+            int x = 22 + i * 40;
+            c.fill(x - 8, by + 1, x + 2, by + 3, Canvas.alpha(INK, 0.35f));
+            if (i != 1 || r.nextBoolean()) c.disc(x + 7.5f, by + 2, 2.6f, i == 2 ? COLORLESS : Canvas.darken(tc, 0.1f));
+        }
+    }
+
+    /** Trainer kind pills and lines of "rules text". */
+    private static void trainerText(Canvas c, char kind, Random r) {
+        int x = 12, y = 110;
+        String tr = label("trainer", "TRAINER");
+        int w = PixelFont.SMALL.width(tr) + 6;
+        c.pill(x, y, x + w, y + 9, 0xFF4A4F5A);
+        PixelFont.SMALL.draw(c, tr, x + 3, y + 2, 0xFFFFFFFF);
+        String sub = switch (kind) {
+            case 'S' -> label("supporter", "SUPPORTER");
+            case 'I' -> label("item", "ITEM");
+            case 'T' -> label("tool", "POKEMON TOOL");
+            case 'A' -> label("stadium", "STADIUM");
+            default -> "";
+        };
+        if (!sub.isEmpty()) {
+            int sx = x + w + 3, sw = PixelFont.SMALL.width(sub) + 6;
+            c.pill(sx, y, sx + sw, y + 9, kindColor(kind));
+            PixelFont.SMALL.draw(c, sub, sx + 3, y + 2, 0xFFFFFFFF);
+        }
+        int lines = 4 + r.nextInt(3);
+        for (int i = 0; i < lines; i++) {
+            int ly = 126 + i * 8;
+            int lw = i == lines - 1 ? 30 + r.nextInt(40) : 92 + r.nextInt(24);
+            c.fill(16, ly, 16 + lw, ly + 3, Canvas.alpha(INK, 0.35f));
+        }
+    }
+
+    /**
+     * Energy: a big orb with the type symbol. Its center (72, 99) and radius (32 px) match where the duel screen crops
+     * the energy icon from basic Energy cards (u 0.5 / v 0.4928, radius 0.226 x 0.1625 of the card).
+     */
+    private static void energy(Canvas c, char type, Random r) {
+        int tc = typeColor(type);
+        c.fill(12, 23, W - 12, 178, Canvas.darken(GREY, 0.45f));
+        c.gradientV(13, 24, W - 13, 177, Canvas.lighten(tc, 0.7f), Canvas.lighten(tc, 0.3f));
+        float cx = 72, cy = 99;
+        for (int k = 0; k < 12; k++) { // rays
+            double a = k * Math.PI / 6 + r.nextFloat() * 0.2;
+            for (int d = 36; d < 70; d++) {
+                int x = Math.round(cx + (float) Math.cos(a) * d), y = Math.round(cy + (float) Math.sin(a) * d);
+                if (x > 13 && x < W - 13 && y > 24 && y < 177) c.set(x, y, 0x50FFFFFF);
+            }
+        }
+        c.disc(cx, cy, 33.5f, Canvas.darken(tc, 0.5f));
+        c.disc(cx, cy, 32, Canvas.darken(tc, 0.15f));
+        c.disc(cx, cy, 29.5f, tc);
+        c.disc(cx - 8, cy - 9, 14, Canvas.alpha(0xFFFFFFFF, 0.22f));
+        boolean light = Canvas.luma(tc) > 190;
+        glyph(c, type, Math.round(cx - 17.5f), Math.round(cy - 17.5f), 5, light ? 0xFF4A4A55 : 0xFFFFFFFF, tc);
+        String en = label("energy", "ENERGY");
+        int w = PixelFont.SMALL.width(en) + 6;
+        c.pill(Math.round(cx - w / 2f), 162, Math.round(cx + w / 2f), 171, 0xFF4A4F5A);
+        PixelFont.SMALL.draw(c, en, Math.round(cx - w / 2f) + 3, 164, 0xFFFFFFFF);
+    }
+}

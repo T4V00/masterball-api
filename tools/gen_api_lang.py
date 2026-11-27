@@ -9,10 +9,10 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
-R = ROOT / "src/main/resources/assets/masterball/lang"
-CATALOG = ROOT / "src/main/resources/data/masterball/cards/catalog.json"
+R = ROOT / "common/src/main/resources/assets/masterball/lang"
+CATALOG = ROOT / "common/src/main/resources/data/masterball/cards/catalog.json"
 RAW = ROOT / "tools/rarity_raw.json"
-BASE_LANG = ROOT.parent / "tcgshop/src/main/resources/assets/tcgshop/lang"  # set names already translated in the base mod
+BASE_LANG = ROOT.parent / "tcgshop/common/src/main/resources/assets/tcgshop/lang"  # set names already translated in the base mod
 # TCG Pocket (digital only) is not in the game since 0.9: no texts even if it remains in an old catalog
 POCKET_SETS = {"gapex", "misland", "mrising", "cblaze"}
 

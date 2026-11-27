@@ -1,0 +1,44 @@
+plugins { id 'fabric-loom' }
+
+// The Fabric jar keeps the old name: masterball-traders-api-<version>.jar
+base { archivesName = rootProject.archives_base_name }
+
+def commonDir = project(':common').file('src/main')
+sourceSets.main {
+    java.srcDir("${commonDir}/java")
+    resources.srcDir("${commonDir}/resources")
+}
+
+// Path to the CurseForge instance (to copy the jar when the build finishes)
+def instanceDir = rootProject.file('../..')
+// The instance where the game is played (installToInstance copies here): Cobbleverse 1.8.0 if it exists, otherwise this one.
+// Can be changed with -PtargetInstance="path".
+def playDir = project.hasProperty('targetInstance') ? file(project.targetInstance)
+        : (rootProject.file('../../../COBBLEVERSE - Pokemon Adventure [Cobblemon] (1)').isDirectory() ? rootProject.file('../../../COBBLEVERSE - Pokemon Adventure [Cobblemon] (1)') : instanceDir)
+
+repositories { maven { name = 'Shedaniel'; url = 'https://maven.shedaniel.me/' } }
+
+dependencies {
+    minecraft "com.mojang:minecraft:${rootProject.minecraft_version}"
+    // Mojang official names (+ Parchment parameter names): the same names NeoForge uses, so the code can be shared
+    mappings loom.layered {
+        officialMojangMappings()
+        parchment("org.parchmentmc.data:parchment-${rootProject.parchment_minecraft}:${rootProject.parchment_version}@zip")
+    }
+    modImplementation "net.fabricmc:fabric-loader:${rootProject.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${rootProject.fabric_version}"
+    // REI only to compile the plugin that hides the cards (compat/rei); not included in the jar and not needed to play
+    modCompileOnly('me.shedaniel:RoughlyEnoughItems-fabric:16.0.799') { transitive = false }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand 'version': project.version }
+}
+
+// ./gradlew installToInstance  -> builds and copies the jar to the instance's mods folder
+tasks.register('installToInstance', Copy) {
+    dependsOn remapJar
+    from remapJar.archiveFile
+    into "${playDir}/mods"
+}

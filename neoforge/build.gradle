@@ -1,0 +1,43 @@
+// NeoForge loader project: compiles the shared sources from common/ plus the NeoForge glue into its own jar.
+plugins { id 'net.neoforged.moddev' }
+
+base { archivesName = "${rootProject.archives_base_name}-neoforge" }
+
+def commonDir = project(':common').file('src/main')
+sourceSets.main {
+    java.srcDir("${commonDir}/java")
+    resources.srcDir("${commonDir}/resources")
+}
+
+neoForge {
+    version = rootProject.neoforge_version
+    parchment {
+        minecraftVersion = rootProject.parchment_minecraft
+        mappingsVersion = rootProject.parchment_version
+    }
+    runs {
+        server {
+            server()
+            gameDirectory = project.file('run')
+        }
+        client {
+            client()
+            gameDirectory = project.file('run')
+        }
+    }
+    mods {
+        masterball {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+// Mixin and MixinExtras are provided by NeoForge itself
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/neoforge.mods.toml') { expand 'version': project.version }
+}
+
+// Lets console commands (e.g. "stop") piped into ./gradlew :neoforge:runServer reach the dev server
+tasks.matching { it.name == 'runServer' }.configureEach { standardInput = System.in }

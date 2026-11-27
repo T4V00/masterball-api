@@ -8,7 +8,7 @@ no asset is copied. Everything else (rarity, prices) comes from TCGplayer via to
 The images (folder with cards/<set>/<leaf>.png and packs/<set>/*.png) take precedence: every card image is a catalog
 card even if ScalperTCG doesn't have it (e.g. Destined Rivals 245), and cards without an image are reported.
 
-Output: src/main/resources/data/masterball/cards/catalog.json
+Output: common/src/main/resources/data/masterball/cards/catalog.json
   {"sets": {"<set>": {"code": "JUN", "name": "Jungle", "pack": "jungle", "pocket": false, "tcg_groups": [635],
                       "cards": {"<leaf>": {"n": "Clefable", "no": "1", "t": rarity from the ScalperTCG tags,
                                             "tex": false if there is no image}}}}}
@@ -27,7 +27,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "src/main/resources/data/masterball/cards/catalog.json"
+OUT = ROOT / "common/src/main/resources/data/masterball/cards/catalog.json"
 REPORT = ROOT / "tools/catalog_report.txt"
 DEFAULT_IMAGES = ROOT.parent.parent / "PNGS POKEMOMN"  # cards/<set>/<leaf>.png and packs/<set>/*.png
 

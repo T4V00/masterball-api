@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.masterball.api.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "TagGroupLoaderMixin"
+  ],
+  "client": [
+    "client.TextureManagerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

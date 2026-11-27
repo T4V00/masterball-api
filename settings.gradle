@@ -1,8 +1,11 @@
 pluginManagement {
     repositories {
         maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
+        maven { name = 'NeoForged'; url = 'https://maven.neoforged.net/releases' }
         mavenCentral()
         gradlePluginPortal()
     }
 }
 rootProject.name = 'masterball-api'
+// common = shared code (vanilla Minecraft only, Mojang names); fabric / neoforge = the loader entry points and glue
+include 'common', 'fabric', 'neoforge'

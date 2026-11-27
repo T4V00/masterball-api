@@ -13,7 +13,7 @@ import java.io.File;
 /**
  * Generates the API's own images (original design, no official art):
  * card back, generic pack (when no image has been downloaded yet) and the mod icon.
- * Usage: java tools/GenPlaceholders.java src/main/resources/assets/masterball
+ * Usage: java tools/GenPlaceholders.java common/src/main/resources/assets/masterball
  */
 public class GenPlaceholders {
     public static void main(String[] a) throws Exception {

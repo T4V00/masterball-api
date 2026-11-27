@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Per-card data for the procedural "Original art" card faces (dev.masterball.api.client.art.OriginalArt).
 
-Writes src/main/resources/data/masterball/cards/art.json:
+Writes common/src/main/resources/data/masterball/cards/art.json:
     {"source": "...", "cards": {"<set>/<leaf>": "<code>", ...}}
 code = one letter for the kind of card, then extra data:
     P<type><hp>  Pokemon (type letter + HP, HP may be missing)       e.g. "PR120", "PW"
@@ -28,10 +28,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DEV = ROOT.parent
-CATALOG = ROOT / "src/main/resources/data/masterball/cards/catalog.json"
-OUT = ROOT / "src/main/resources/data/masterball/cards/art.json"
-PTCG_MAP = DEV / "tcgshop/src/main/resources/data/tcgshop/tcgshop_ptcg/cards.json"
-SPECIES_MAP = DEV / "tcgshop/src/main/resources/data/tcgshop/tcgshop_species/cards.json"
+CATALOG = ROOT / "common/src/main/resources/data/masterball/cards/catalog.json"
+OUT = ROOT / "common/src/main/resources/data/masterball/cards/art.json"
+PTCG_MAP = DEV / "tcgshop/common/src/main/resources/data/tcgshop/tcgshop_ptcg/cards.json"
+SPECIES_MAP = DEV / "tcgshop/common/src/main/resources/data/tcgshop/tcgshop_species/cards.json"
 SETS = DEV / "vendor/twinleafgg/ptcg-server/src/sets"
 
 TYPE_LETTER = {"GRASS": "G", "FIRE": "R", "WATER": "W", "LIGHTNING": "L", "PSYCHIC": "P", "FIGHTING": "F",
