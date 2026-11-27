@@ -1,0 +1,14 @@
+# compilación y pruebas
+build/
+.gradle/
+run/
+out/
+*.class
+release/*.jar
+
+
+
+# IDE
+.idea/
+*.iml
+.vscode/

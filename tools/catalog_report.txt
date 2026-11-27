@@ -1,0 +1,74 @@
+68 sets, 11767 cartas -> src\main\resources\data\masterball\cards\catalog.json
+Sin grupo de TCGplayer: []
+Sin imagen en la carpeta de imágenes: {}
+Ids sin nombre en el lang (incluidos, nombre por TCGplayer): {'ani30': 38, 'drivals': 1, 'ffire': 1, 'grising': 11, 'pfates': 1, 'smoon': 1, 'ssparks': 36, 'ubounds': 4, 'uminds': 2}
+Sets de TCG Pocket saltados (sólo digital): {'cblaze': 103, 'gapex': 286, 'misland': 86, 'mrising': 331}
+
+ani30                30A    243  30 Celebration
+aquapolis            AQU    182  Aquapolis
+aradiance            ASR    246  Astral Radiance
+ascended             ASC    296  Ascended Heroes
+baseset              BS     102  Base Set
+bbolt                BLK    173  Black Bolt
+bset2                2BS    130  Base Set 2
+bstars               BRS    216  Brilliant Stars
+bstyles              BAS    183  Battle Styles
+bwhite               BLW    115  Black & White
+celebr25             C25     50  Celebrations 25
+creign               CRE    233  Chilling Reign
+crising              CRI    123  Chaos Rising
+czenith              CRZ    230  Crown Zenith
+dpearl               DPE    130  Diamond & Pearl
+dreign               DLR    143  Delta Reign
+drivals              DRI    245  Destined Rivals
+epowers              EPO     98  Emerging Powers
+eskies               EVS    237  Evolving Skies
+expedition           EXP    165  Expedition Base Set
+ffire                FLF    110  XY Flashfire
+fossil               FOS     62  Fossil
+fstrike              FST    284  Fusion Strike
+gchallange           GYM    132  Gym Challenge
+gheroes              GHY    132  Gym Heroes
+grising              GRI    194  SM Guardians Rising
+hfates               HIF    163  Hidden Fates
+hsilver              HGS    124  HeartGold & SoulSilver
+jtogether            JTG    191  Journey Together
+jungle               JUN     64  Jungle
+lorigin              LOR    247  Lost Origin
+mevolution           MEG    190  Mega Evolution
+mew151               MEW    210  Sealed Pack from 151
+mtreasoures          MTR    124  Mysterious Treasures
+ndiscovery           NDI     75  Neo Discovery
+ngenesis             NGE    111  Neo Genesis
+oflames              OFL    231  Obsidian Flames
+paldeanevolved       PAL    280  Paldean Evolved
+pblack               PBL    121  Pitch Black
+pfates               PAF    246  Paldean Fates
+pflames              PFL    133  Paldean Flames
+platinium            PLA    133  Platinum
+porder               POR    125  Perfect Order
+prift                PAR    268  Paradox Rift
+prismaticevolutions  PRE    182  Prismatic Evolutions
+rclash               RCL    209  SW Rebel Clash
+rrivals              RIR    120  Rising Rivals
+rsapphire            RUB    109  EX Ruby & Sapphire
+rskies               ROS    112  Roaring Skies
+scrown               SCR    176  Stellar Crown
+sfable               SFA    100  Shroud Fable
+silvertempest        STE    245  Sealed Pack from Silver Tempest
+smoon                SUM    170  Sun & Moon
+sridge               SKY    182  Skyridge
+sshield              SSH    216  Sword & Shield
+ssparks              SSP    253  Surging Sparks
+sstorm               SAN    100  EX Sandstorm
+sviolet              SVI    260  Scarlet & Violet
+teamup               TEU    196  Team Up
+tforces              TEF    220  Temporal Forces
+tmasquerade          TWM    227  Twilight Masquerade
+trocket              TR      83  Team Rocket
+ubounds              UNB    238  Unbroken Bonds
+uminds               UNM    260  Unified Minds
+unleashed            UNL     96  HS Unleashed
+vvoltage             VIV    203  Vivid Voltage
+wflare               WHT    174  White Flare
+xy                   XY     146  XY

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "masterball",
+  "version": "${version}",
+  "name": "MasterBall Traders API",
+  "description": "Pokemon TCG card library for MasterBall Traders Co.: 11,700+ physical cards and packs from 68 sets as items, official rarities, print variants (reverse holo, 1st Edition...), pack contents (full-art god packs) and card art (original generated art, or the official art downloaded on request).",
+  "authors": ["destr"],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/masterball/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.masterball.api.MasterballApi"],
+    "client": ["dev.masterball.api.client.MasterballApiClient"],
+    "rei_client": ["dev.masterball.api.compat.rei.MasterballReiPlugin"]
+  },
+  "mixins": ["masterball.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "breaks": {
+    "cobbletcg": "*"
+  }
+}

@@ -1,0 +1,83 @@
+ani30/30a159	Pikachu	-> classic_collection
+ani30/30a165	Lugia	-> classic_collection
+ani30/30a172	Crobat Pokémon G	-> classic_collection
+ani30/30a173	Gengar	-> classic_collection
+ani30/30a174	Darkrai & Cresselia LEGEND	-> classic_collection
+ani30/30a175	Darkrai & Cresselia LEGEND	-> classic_collection
+ani30/30a176	N	-> classic_collection
+ani30/30a183	Pikachu & Zekrom Tag Team GX	-> classic_collection
+ani30/30a184	Zacian V	-> classic_collection
+ani30/30a188	Magikarp	-> classic_collection
+aquapolis/aqu050	Golduck	-> common
+aquapolis/aqu074	Drowzee	-> common
+aquapolis/aqu095	Mr. Mime	-> common
+aquapolis/aqu103	Porygon	-> common
+baseset/bs008	Machamp	-> holo_rare
+celebr25/c25026	Blastoise BS	-> classic_collection
+celebr25/c25027	Charizard BS	-> classic_collection
+celebr25/c25028	Venusaur BS	-> classic_collection
+celebr25/c25030	Dark Gyarados TR	-> classic_collection
+celebr25/c25031	Here Comes Team Rocket! TR	-> classic_collection
+celebr25/c25032	Rocket's Zapdos GC	-> classic_collection
+celebr25/c25033	_____'s Pikachu BSP	-> classic_collection
+celebr25/c25034	Cleffa NEO	-> classic_collection
+celebr25/c25036	Team Magma's Groudon	-> classic_collection
+celebr25/c25040	Umbreon Star	-> classic_collection
+celebr25/c25041	ClaydoL	-> classic_collection
+celebr25/c25042	Luxray Pokémon GL LV.X	-> classic_collection
+celebr25/c25043	Garchomp Pokémon C LV.X	-> classic_collection
+celebr25/c25045	Reshiram	-> classic_collection
+celebr25/c25046	Zekrom	-> classic_collection
+celebr25/c25049	MegaRayquaza EX	-> classic_collection
+crising/cri084	Bubbly Water Energy	-> common
+crising/cri086	Nitro Fire Energy	-> common
+crising/cri123	Fenekin ETB	-> promo
+dreign/dlr143	Mega Rayquaza ex	-> promo
+grising/gri064	Tapu Lele GX	-> rare_holo_gx
+grising/gri097	Sylveon GX	-> rare_holo_gx
+grising/gri131	Enhanced Hammer	-> common
+grising/gri133	Field Blower	-> common
+grising/gri137	Max Potion	-> common
+grising/gri168	Metagross GX	-> ultra_rare
+grising/gri185	Decidueye GX	-> ultra_rare
+grising/gri186	Turtonator GX	-> ultra_rare
+grising/gri187	Alolan Ninetales GX	-> ultra_rare
+grising/gri188	Lycanroc GX	-> ultra_rare
+grising/gri189	Sylveon GX	-> ultra_rare
+grising/gri190	Drampa GX	-> ultra_rare
+grising/gri193	Tapu Koko GX	-> ultra_rare
+grising/gri194	Tapu Lele GX	-> ultra_rare
+jtogether/jtg191	Zorua ETB	-> promo
+mew151/mew040	Wigglytuffex ex	-> double_rare
+paldeanevolved/pal172	Boss's Orders [Ghetsis]	-> common
+pflames/pfl132	MA Charizard X ex UPC	-> promo
+porder/por080	Spewpa	-> common
+porder/por082	Rowlet	-> common
+porder/por084	Decidueye ex	-> double_rare
+porder/por086	Talonflame	-> common
+porder/por088	Salazzle ex	-> double_rare
+rclash/rcl172	Horror Psychic Energy	-> common
+rclash/rcl173	Speed Lightning Energy	-> common
+rrivals/rir103	Alakazam 4 LV.X	-> holo_rare
+rrivals/rir106	Gallade 4 LV.X	-> holo_rare
+rrivals/rir108	Infernape 4 LV.X	-> holo_rare
+rskies/ros078	Shaymin EX	-> ultra_rare
+rskies/ros082	Unfezant	-> double_rare
+rskies/ros096	Wally	-> common
+rskies/ros098	Winona	-> common
+rskies/ros100	Thundurus EX	-> ultra_rare
+rskies/ros101	Gallade EX	-> ultra_rare
+rskies/ros102	Mega Gallade EX	-> ultra_rare
+rskies/ros103	Latios EX	-> ultra_rare
+rskies/ros104	Mega Latios EX	-> ultra_rare
+rskies/ros105	Hydreigon EX	-> ultra_rare
+rskies/ros106	Rayquaza EX	-> ultra_rare
+rskies/ros107	Mega Rayquaza EX	-> ultra_rare
+rskies/ros108	Shaymin EX	-> ultra_rare
+smoon/sum169	Espeon GX	-> ultra_rare
+smoon/sum170	Umbreon GX	-> ultra_rare
+ubounds/unb183	Pokégear 3.0	-> common
+ubounds/unb184	Pokégear 3.0	-> common
+ubounds/unb192	Welder	-> common
+ubounds/unb199	Dedenne GX	-> ultra_rare
+uminds/unm193	Cherish Ball	-> common
