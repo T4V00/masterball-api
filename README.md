@@ -2,6 +2,15 @@
 
 The Pokémon TCG card library behind **MasterBall Traders Co.** (Fabric and NeoForge, Minecraft 1.21.1). MasterBall Traders Co. requires it. It works without ScalperTCG and replaces it.
 
+**Download:**
+
+| Loader | MasterBall Traders Co. | MasterBall Traders API |
+|---|---|---|
+| Fabric 1.21.1 | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/masterball-traders-co) | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/masterball-traders-api) |
+| NeoForge 1.21.1 | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/masterball-traders-co-neoforge) | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/masterball-traders-api-neoforge) |
+
+Source and jars: [GitHub releases](https://github.com/T4V00/masterball-api/releases).
+
 ## What it provides
 - **11,767 cards and 272 packs** from 68 sets (Base Set 1999 to Delta Reign and 30th Celebration 2026) as items. Only physically sold TCG products are included: `masterball:<set>/cards/<id>`, `masterball:<set>/sealed_<name>`, `riped2_`/`riped3_`/`riped4_` (normal, semi-god, god).
 - **Official rarities** (42, from Common to Mega Hyper Rare and RGB Rare), each card's era holo pattern, numeric Secret Rare and **print variants** (reverse holo, Poké Ball/Master Ball/Love/Friend/Quick/Dusk Ball reverse, 1st Edition, Shadowless, 4th print). Data comes from TCGplayer via tcgcsv.com.
