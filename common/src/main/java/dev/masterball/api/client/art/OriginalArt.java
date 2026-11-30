@@ -13,6 +13,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -29,13 +31,15 @@ import net.minecraft.server.packs.resources.IoSupplier;
  * <p>Card facts (kind, type, HP) come from data/masterball/cards/art.json (tools/gen_card_art_data.py). Faces are served
  * as PNGs by the image pack ({@link dev.masterball.api.client.images.ImageResourcePack}) under the same texture ids as
  * the official images, so every place that draws a card picks them up; the textures themselves are freed by the usual
- * LRU ({@link dev.masterball.api.client.images.CardTextures}). The encoded PNGs are also kept in a small LRU here, so a
- * face that is unloaded and needed again is not painted twice.
+ * LRU ({@link dev.masterball.api.client.images.CardTextures}). The encoded PNGs are also kept in an LRU here, so a
+ * face that is unloaded and needed again is not painted twice, and (1.4.0) in a disk cache filled in the background, so
+ * the first draw reads a small file instead of painting on the render thread.
  */
 public final class OriginalArt {
     /** Image size: 63:88 like a real card, small enough to stay crisp pixel art. */
     public static final int W = 144, H = 201;
-    private static final int PNG_CACHE = 96;
+    /** At least the texture LRU (CardTextures.MAX_LOADED), so a face freed from the GPU is never painted again (1.4.0; ~5-15 KB each). */
+    private static final int PNG_CACHE = dev.masterball.api.client.images.CardTextures.MAX_LOADED;
 
     private static final LinkedHashMap<String, byte[]> PNG = new LinkedHashMap<>(128, 0.75f, true) {
         @Override
@@ -93,7 +97,7 @@ public final class OriginalArt {
         }
     }
 
-    /** PNG bytes of the original face (painted once, then cached). */
+    /** PNG bytes of the original face (painted once, then cached in memory and, by ImagePrewarmer, on disk). */
     public static byte[] png(String rel) throws IOException {
         synchronized (PNG) {
             byte[] b = PNG.get(rel);
@@ -101,8 +105,23 @@ public final class OriginalArt {
         }
         String[] k = key(rel);
         if (k == null) throw new IOException("not a card image: " + rel);
-        Canvas c = paint(k[0], k[1]);
-        byte[] out;
+        Path f = diskFile(k[0], k[1]);
+        byte[] out = f == null ? null : readDisk(f);
+        if (out == null) out = encode(paint(k[0], k[1]));
+        synchronized (PNG) {
+            PNG.put(rel, out);
+        }
+        return out;
+    }
+
+    /** {@link #png} without any cache: paints and encodes the face (selftests compare it with the disk cache). */
+    public static byte[] pngUncached(String rel) throws IOException {
+        String[] k = key(rel);
+        if (k == null) throw new IOException("not a card image: " + rel);
+        return encode(paint(k[0], k[1]));
+    }
+
+    private static byte[] encode(Canvas c) throws IOException {
         try (NativeImage img = new NativeImage(W, H, false)) {
             for (int y = 0; y < H; y++)
                 for (int x = 0; x < W; x++) {
@@ -110,12 +129,224 @@ public final class OriginalArt {
                     // NativeImage takes ABGR
                     img.setPixelRGBA(x, y, (argb & 0xFF00FF00) | ((argb >> 16) & 0xFF) | ((argb & 0xFF) << 16));
                 }
-            out = img.asByteArray();
+            return img.asByteArray();
         }
-        synchronized (PNG) {
-            PNG.put(rel, out);
+    }
+
+    // ------------------------------------------------------------------ disk cache (1.4.0)
+
+    /*
+     * The painter is deterministic: the picture only depends on the card id (the Random seed), the card data (catalog.json,
+     * art.json), the translated labels and the painter code itself. So a face painted once is saved as
+     * <game>/masterball/cache/original/<painter fingerprint>/<labels fingerprint>/<set>/<leaf>.png and read back instead
+     * of painted again (byte-identical). The painter fingerprint hashes the painter classes, the two data files, the
+     * Minecraft version (PNG encoder) and the Java version (text normalization), so any change there uses a new folder
+     * (the old ones are deleted by the prewarm). ImagePrewarmer fills it in the background in original mode.
+     */
+    /** Every translated label the painter prints (key, fallback): part of the disk cache key. Keep in sync with label(). */
+    private static final String[][] LABELS = {{"hp", "HP"}, {"trainer", "TRAINER"}, {"supporter", "SUPPORTER"}, {"item", "ITEM"},
+            {"tool", "POKEMON TOOL"}, {"stadium", "STADIUM"}, {"energy", "ENERGY"}};
+    private static final String[] PAINTER_FILES = {"dev/masterball/api/client/art/OriginalArt.class", "dev/masterball/api/client/art/Canvas.class",
+            "dev/masterball/api/client/art/PixelFont.class", "dev/masterball/api/client/art/PixelFont$Glyph.class",
+            "dev/masterball/api/client/art/Silhouette.class", "dev/masterball/api/client/art/Silhouette$Body.class",
+            "data/masterball/cards/art.json", "data/masterball/cards/catalog.json"};
+    private static final Object DISK_LOCK = new Object();
+    /** Face writes failing in a row before the prewarm gives up (read-only folder, full disk). */
+    private static final int MAX_WRITE_FAILURES = 8;
+    private static volatile boolean painterDone;
+    @Nullable
+    private static volatile String painterHash;
+    /** Last labels -> folder answer (the printed labels, so a language change gives a new folder). */
+    @Nullable
+    private static volatile Object[] lastDir;
+
+    private static String hex(byte[] d, int bytes) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < bytes; i++) sb.append(String.format("%02x", d[i] & 0xFF));
+        return sb.toString();
+    }
+
+    /** Fingerprint of the painter code and data, or null if any part cannot be read (then there is no disk cache). */
+    @Nullable
+    private static String painterHash() {
+        if (painterDone) return painterHash;
+        synchronized (DISK_LOCK) {
+            if (painterDone) return painterHash;
+            String h = null;
+            try {
+                java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256");
+                md.update((net.minecraft.SharedConstants.getCurrentVersion().getName() + "|" + System.getProperty("java.version") + "|" + W + "x" + H)
+                        .getBytes(StandardCharsets.UTF_8));
+                ClassLoader cl = OriginalArt.class.getClassLoader();
+                boolean ok = true;
+                for (String f : PAINTER_FILES) {
+                    try (InputStream in = cl.getResourceAsStream(f)) {
+                        if (in == null) { ok = false; break; }
+                        md.update(f.getBytes(StandardCharsets.UTF_8));
+                        md.update(in.readAllBytes());
+                    }
+                }
+                if (ok) h = hex(md.digest(), 8);
+            } catch (Exception e) {
+                MasterballApi.LOGGER.warn("Original card art disk cache disabled", e);
+            }
+            painterHash = h;
+            painterDone = true;
+            return h;
         }
-        return out;
+    }
+
+    /** Folder of the faces for the current painter and labels, or null (no disk cache). */
+    @Nullable
+    static Path diskDir() {
+        String ph = painterHash();
+        if (ph == null) return null;
+        StringBuilder raw = new StringBuilder();
+        for (String[] l : LABELS) raw.append(label(l[0], l[1])).append('\u0000');
+        String key = raw.toString();
+        Object[] last = lastDir;
+        if (last != null && last[0].equals(key)) return (Path) last[1];
+        Path dir;
+        try {
+            java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256");
+            dir = diskRoot().resolve(ph).resolve(hex(md.digest(key.getBytes(StandardCharsets.UTF_8)), 8));
+        } catch (Exception e) {
+            return null;
+        }
+        lastDir = new Object[]{key, dir};
+        return dir;
+    }
+
+    private static Path diskRoot() {
+        return dev.masterball.api.client.images.ImageSources.gameDir().resolve("masterball").resolve("cache").resolve("original");
+    }
+
+    /** Disk cache file of a catalog card's face, or null (no disk cache, or not a catalog card). */
+    @Nullable
+    private static Path diskFile(String set, String leaf) {
+        // the fingerprint (hashing ~1 MB) is computed by the prewarm thread, never on the render thread
+        if (!painterDone || CardCatalog.card(set, leaf) == null) return null;
+        Path dir = diskDir();
+        return dir == null ? null : dir.resolve(set).resolve(leaf + ".png");
+    }
+
+    /** A saved face if it is there and is a W x H PNG; null otherwise (then it is painted). */
+    @Nullable
+    private static byte[] readDisk(Path f) {
+        try {
+            if (!Files.isRegularFile(f)) return null;
+            byte[] b = Files.readAllBytes(f);
+            if (b.length < 24 || (b[0] & 0xFF) != 0x89 || b[1] != 'P' || b[2] != 'N' || b[3] != 'G') return null;
+            int w = ((b[16] & 0xFF) << 24) | ((b[17] & 0xFF) << 16) | ((b[18] & 0xFF) << 8) | (b[19] & 0xFF);
+            int h = ((b[20] & 0xFF) << 24) | ((b[21] & 0xFF) << 16) | ((b[22] & 0xFF) << 8) | (b[23] & 0xFF);
+            return w == W && h == H ? b : null;
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /**
+     * Background (ImagePrewarmer, original mode): saves every catalog face missing from the disk cache. Stops when
+     * keepGoing turns false; if the labels change while it runs (language reload) it starts over in the new folder.
+     * Returns how many faces it wrote.
+     */
+    public static int prewarmDisk(java.util.function.BooleanSupplier keepGoing) throws InterruptedException {
+        synchronized (DISK_LOCK) {
+            int n = 0, failures = 0;
+            Path dir;
+            while ((dir = diskDir()) != null && keepGoing.getAsBoolean()) {
+                deleteStale(dir.getParent());
+                pruneLabelDirs(dir);
+                boolean restart = false;
+                for (CardCatalog.SetInfo s : CardCatalog.sets()) {
+                    Path sd = dir.resolve(s.id());
+                    java.util.Set<String> have = new java.util.HashSet<>();
+                    if (Files.isDirectory(sd)) try (java.util.stream.Stream<Path> st = Files.list(sd)) {
+                        for (Path p : st.toList()) {
+                            String fn = p.getFileName().toString();
+                            if (fn.endsWith(".tmp")) { // left by a failed write or a game exit mid-write
+                                try { Files.deleteIfExists(p); } catch (IOException ignored) {}
+                            } else have.add(fn);
+                        }
+                    } catch (IOException ignored) {}
+                    for (String leaf : s.cards().keySet()) {
+                        String name = leaf + ".png";
+                        if (have.contains(name)) continue;
+                        if (!keepGoing.getAsBoolean()) return n;
+                        byte[] png;
+                        try {
+                            png = encode(paint(s.id(), leaf));
+                        } catch (IOException e) {
+                            continue; // png() paints it when needed, as before
+                        }
+                        if (!dir.equals(diskDir())) { restart = true; break; } // labels changed while painting
+                        Path f = sd.resolve(name), tmp = sd.resolve(name + "." + Thread.currentThread().getId() + ".tmp");
+                        boolean saved = false;
+                        try {
+                            Files.createDirectories(sd);
+                            Files.write(tmp, png);
+                            Files.move(tmp, f, java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE);
+                            saved = true;
+                        } catch (Exception e) {
+                            // one face can fail briefly (an antivirus holding the new file): skip it and go on
+                        } finally {
+                            if (!saved) try { Files.deleteIfExists(tmp); } catch (Exception ignored) {}
+                        }
+                        if (saved) {
+                            n++;
+                            failures = 0;
+                        } else if (++failures >= MAX_WRITE_FAILURES) {
+                            return n; // read-only folder, full disk...: works without the disk cache
+                        }
+                        Thread.sleep(2); // do not hog the disk or the CPU
+                    }
+                    if (restart) break;
+                }
+                if (!restart) break;
+            }
+            return n;
+        }
+    }
+
+    /** Deletes the folders of other painter fingerprints (older or newer mod versions) under cache/original. */
+    private static void deleteStale(Path current) {
+        Path root = current.getParent();
+        if (root == null || !Files.isDirectory(root)) return;
+        try (java.util.stream.Stream<Path> st = Files.list(root)) {
+            for (Path p : st.filter(p -> !p.equals(current) && Files.isDirectory(p)).toList()) deleteTree(p);
+        } catch (Exception ignored) {}
+    }
+
+    /**
+     * Keeps the current labels folder plus the most recently used other one (switching back and forth between two
+     * languages does not repaint) and deletes the rest, so the cache does not grow with every language tried.
+     * The current folder's time is set to now, which makes "most recently used" the last language played.
+     */
+    private static void pruneLabelDirs(Path current) {
+        Path parent = current.getParent();
+        if (parent == null || !Files.isDirectory(parent)) return;
+        try {
+            if (Files.isDirectory(current)) Files.setLastModifiedTime(current, java.nio.file.attribute.FileTime.fromMillis(System.currentTimeMillis()));
+        } catch (Exception ignored) {}
+        try (java.util.stream.Stream<Path> st = Files.list(parent)) {
+            java.util.List<Path> others = new java.util.ArrayList<>(st.filter(p -> !p.equals(current) && Files.isDirectory(p)).toList());
+            others.sort(java.util.Comparator.comparingLong(OriginalArt::modifiedMillis).reversed());
+            for (int i = 1; i < others.size(); i++) deleteTree(others.get(i));
+        } catch (Exception ignored) {}
+    }
+
+    private static long modifiedMillis(Path p) {
+        try {
+            return Files.getLastModifiedTime(p).toMillis();
+        } catch (Exception e) {
+            return 0L;
+        }
+    }
+
+    private static void deleteTree(Path p) {
+        try (java.util.stream.Stream<Path> w = Files.walk(p)) {
+            for (Path q : w.sorted(java.util.Comparator.reverseOrder()).toList()) Files.deleteIfExists(q);
+        } catch (Exception ignored) {}
     }
 
     // ------------------------------------------------------------------ painting

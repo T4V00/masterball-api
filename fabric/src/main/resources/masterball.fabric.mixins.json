@@ -4,11 +4,7 @@
   "package": "dev.masterball.api.fabric.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "SimpleRegistryMixin",
-    "SimpleDefaultedRegistryMixin",
-    "ItemStackMixin",
-    "WorldChunkMixin",
-    "ChunkSerializerMixin"
+    "ItemStackMixin"
   ],
   "client": [
     "client.ResourcePackManagerMixin"

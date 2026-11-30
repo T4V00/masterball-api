@@ -4,7 +4,8 @@
   "package": "dev.masterball.api.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "TagGroupLoaderMixin"
+    "TagGroupLoaderMixin",
+    "EntityLoadMixin"
   ],
   "client": [
     "client.TextureManagerMixin"

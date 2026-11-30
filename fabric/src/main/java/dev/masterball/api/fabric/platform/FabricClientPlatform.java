@@ -16,12 +16,14 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.block.BlockModelShaper;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
@@ -33,10 +35,13 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Collection;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
 
@@ -59,6 +64,18 @@ public final class FabricClientPlatform implements ClientPlatform {
     }
 
     @Override public void blockRenderType(RenderType type, Block... blocks) { BlockRenderLayerMap.INSTANCE.putBlocks(type, blocks); }
+
+    @Override
+    public void emissiveFaces(Block... blocks) {
+        // the top-level (block state) models of every state of those blocks get the emissive wrapper after baking
+        Set<ModelResourceLocation> ids = new HashSet<>();
+        for (Block b : blocks)
+            for (BlockState s : b.getStateDefinition().getPossibleStates()) ids.add(BlockModelShaper.stateToModelLocation(s));
+        ModelLoadingPlugin.register(ctx -> ctx.modifyModelAfterBake().register((model, c) -> {
+            ModelResourceLocation id = c.topLevelId();
+            return id != null && ids.contains(id) ? FabricEmissiveModel.wrap(model) : model;
+        }));
+    }
 
     @Override
     public <E extends Entity> void entityRenderer(EntityType<? extends E> type, EntityRendererProvider<E> provider) {

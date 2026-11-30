@@ -34,6 +34,14 @@ neoForge {
 
 // Mixin and MixinExtras are provided by NeoForge itself
 
+repositories { maven { name = 'Shedaniel'; url = 'https://maven.shedaniel.me/' } }
+
+dependencies {
+    // REI only to compile the plugin that hides cards/packs (compat/rei); not bundled and not needed to play.
+    // REI scans for @REIPluginClient only when it is installed, so there is no hard dependency.
+    compileOnly('me.shedaniel:RoughlyEnoughItems-neoforge:16.0.799') { transitive = false }
+}
+
 processResources {
     inputs.property 'version', project.version
     filesMatching('META-INF/neoforge.mods.toml') { expand 'version': project.version }

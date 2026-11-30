@@ -1,7 +1,5 @@
-package dev.masterball.api.migrate;
+package dev.masterball.legacy;
 
-import dev.masterball.api.MasterballApi;
-import dev.masterball.api.card.CardInfo;
 import dev.masterball.api.platform.event.ServerEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -30,7 +28,7 @@ public final class LegacyRescue {
     private LegacyRescue() {}
 
     public static boolean isLegacy(CompoundTag blockEntityNbt) {
-        return blockEntityNbt.getString("id").startsWith(CardInfo.LEGACY_NS + ":");
+        return blockEntityNbt.getString("id").startsWith(MasterballLegacy.SCALPER_NS + ":");
     }
 
     /** All items saved inside that data (recursive). */
@@ -77,7 +75,7 @@ public final class LegacyRescue {
         ServerEvents.TICK_END.register(server -> processQueue());
         ServerEvents.STOPPING.register(server -> {
             if (!QUEUE.isEmpty())
-                MasterballApi.LOGGER.warn("{} ScalperTCG rescues were still waiting for their chunk when the server stopped", QUEUE.size());
+                MasterballLegacy.LOGGER.warn("{} ScalperTCG rescues were still waiting for their chunk when the server stopped", QUEUE.size());
             QUEUE.clear();
         });
     }
@@ -113,7 +111,7 @@ public final class LegacyRescue {
             p = p.above();
         }
         for (ItemStack st : left) world.addFreshEntity(new ItemEntity(world, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, st));
-        MasterballApi.LOGGER.info("ScalperTCG block at {} {}: {} items rescued into {} barrels ({} dropped on the ground)",
+        MasterballLegacy.LOGGER.info("ScalperTCG block at {} {}: {} items rescued into {} barrels ({} dropped on the ground)",
                 world.dimension().location(), pos.toShortString(), stacks.size(), barrels, left.size());
     }
 }

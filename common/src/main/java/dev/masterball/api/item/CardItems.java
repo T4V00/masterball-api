@@ -34,7 +34,12 @@ public final class CardItems {
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, ResourceLocation.fromNamespaceAndPath(MasterballApi.MOD_ID, "packs"), Platform.INSTANCE.creativeTab()
                 .title(Component.translatable("itemGroup.masterball.packs"))
                 .icon(() -> PACKS.isEmpty() ? ItemStack.EMPTY : new ItemStack(PACKS.get(0)))
-                .displayItems((ctx, entries) -> { for (Item i : PACKS) entries.accept(i); })
+                // 0.4.0: with packs hidden (default option) the tab is empty, so the game hides it and the packs are
+                // not in the creative search either (see PackVisibility).
+                .displayItems((ctx, entries) -> {
+                    if (PackVisibility.hidden()) return;
+                    for (Item i : PACKS) entries.accept(i);
+                })
                 .build());
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, ResourceLocation.fromNamespaceAndPath(MasterballApi.MOD_ID, "cards"), Platform.INSTANCE.creativeTab()
                 .title(Component.translatable("itemGroup.masterball.cards"))

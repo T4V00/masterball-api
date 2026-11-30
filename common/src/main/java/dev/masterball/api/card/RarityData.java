@@ -76,7 +76,24 @@ public final class RarityData {
         }
     }
 
+    /**
+     * card() per item id (1.4.0): Rarity.of and the prices call it thousands of times per screen refresh, and key() builds
+     * three strings each time. The data is static (read once from the jar) and item ids are canonical, so the memo never
+     * goes stale; {@link #MEMO_MAX} bounds it against callers that build arbitrary ids.
+     */
+    private static final int MEMO_MAX = 65536;
+    private static final java.util.concurrent.ConcurrentHashMap<ResourceLocation, CardData> BY_ID = new java.util.concurrent.ConcurrentHashMap<>();
+
     public static CardData card(ResourceLocation id) {
+        CardData d = BY_ID.get(id);
+        if (d != null) return d;
+        d = cardUncached(id);
+        if (BY_ID.size() < MEMO_MAX) BY_ID.putIfAbsent(id, d);
+        return d;
+    }
+
+    /** {@link #card} without the memo (selftests compare the two). */
+    public static CardData cardUncached(ResourceLocation id) {
         load();
         return cards.getOrDefault(key(id), NONE);
     }

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "masterball_legacy",
+  "version": "${version}",
+  "name": "MasterBall Traders ScalperTCG Migration",
+  "description": "Optional add-on for MasterBall Traders API. Only needed to convert old worlds that used ScalperTCG/CobbleTCG: items saved as cobbletcg:* load as the API's masterball:* cards and packs, and the contents of placed ScalperTCG albums and pack boxes are rescued into barrels. Remove ScalperTCG before using it (while ScalperTCG is installed it does nothing).",
+  "authors": [
+    "destr"
+  ],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/masterball_legacy/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.masterball.legacy.MasterballLegacy"
+    ]
+  },
+  "mixins": [
+    "masterball_legacy.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "masterball": ">=0.4.0"
+  }
+}

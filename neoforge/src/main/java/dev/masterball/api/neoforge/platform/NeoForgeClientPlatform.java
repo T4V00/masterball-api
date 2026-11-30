@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.block.BlockModelShaper;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -36,6 +37,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
@@ -89,9 +91,33 @@ public final class NeoForgeClientPlatform implements ClientPlatform {
     private static final List<EntityRendererEntry<?>> ENTITY_RENDERERS = new ArrayList<>();
     private static final List<BlockEntityRendererEntry<?>> BLOCK_ENTITY_RENDERERS = new ArrayList<>();
     private static final Set<ResourceLocation> EXTRA_MODELS = new LinkedHashSet<>();
+    private static final Set<Block> EMISSIVE_BLOCKS = new LinkedHashSet<>();
     private static final List<BiFunction<PlayerRenderer, EntityRendererProvider.Context,
             RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>>>> PLAYER_LAYERS = new ArrayList<>();
     private static final List<ResourceManagerReloadListener> RELOAD_LISTENERS = new ArrayList<>();
+
+    /**
+     * NeoForge registration events that already fired. Fabric accepts registrations at any time; here a registration
+     * made after its event would be lost (once-only events) or wait for the next resource reload (per-reload events),
+     * so it is logged instead of disappearing silently.
+     */
+    private static final Set<String> FIRED = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    private static void fired(String event) { FIRED.add(event); }
+
+    /** Warns when {@code what} is registered after its once-only NeoForge event: it will never be applied. */
+    private static void checkLate(String event, String what) {
+        if (FIRED.contains(event))
+            MasterballApi.LOGGER.warn("{} registered after NeoForge's {} already fired; it is ignored on NeoForge (register it from client init)",
+                    what, event, new IllegalStateException("late client registration"));
+    }
+
+    /** Warns when {@code what} is registered after its per-reload NeoForge event: it applies from the next resource reload. */
+    private static void checkLateReload(String event, String what) {
+        if (FIRED.contains(event))
+            MasterballApi.LOGGER.warn("{} registered after NeoForge's {} already fired; it applies from the next resource reload (register it from client init)",
+                    what, event);
+    }
 
     /**
      * Queues client init code (call it from a {@code @Mod(dist = Dist.CLIENT)} constructor). It runs once, before any
@@ -126,6 +152,7 @@ public final class NeoForgeClientPlatform implements ClientPlatform {
         });
         modBus.addListener(RegisterClientExtensionsEvent.class, event -> {
             runClientInit();
+            fired("RegisterClientExtensionsEvent");
             synchronized (ITEM_RENDERERS) {
                 for (Map.Entry<ItemRenderer, List<Item>> e : ITEM_RENDERERS.entrySet())
                     event.registerItem(extensions(e.getKey()), e.getValue().toArray(Item[]::new));
@@ -133,12 +160,14 @@ public final class NeoForgeClientPlatform implements ClientPlatform {
         });
         modBus.addListener(RegisterClientReloadListenersEvent.class, event -> {
             runClientInit();
+            fired("RegisterClientReloadListenersEvent");
             synchronized (RELOAD_LISTENERS) {
                 for (ResourceManagerReloadListener l : RELOAD_LISTENERS) event.registerReloadListener(l);
             }
         });
         modBus.addListener(EntityRenderersEvent.RegisterRenderers.class, event -> {
             runClientInit();
+            fired("EntityRenderersEvent.RegisterRenderers");
             synchronized (ENTITY_RENDERERS) {
                 for (EntityRendererEntry<?> e : ENTITY_RENDERERS) e.apply(event);
                 for (BlockEntityRendererEntry<?> e : BLOCK_ENTITY_RENDERERS) e.apply(event);
@@ -146,15 +175,28 @@ public final class NeoForgeClientPlatform implements ClientPlatform {
         });
         modBus.addListener(RegisterKeyMappingsEvent.class, event -> {
             runClientInit();
+            fired("RegisterKeyMappingsEvent");
             synchronized (KEYS) {
                 for (KeyMapping k : KEYS) event.register(k);
             }
         });
         modBus.addListener(ModelEvent.RegisterAdditional.class, event -> {
             runClientInit();
+            fired("ModelEvent.RegisterAdditional");
             synchronized (EXTRA_MODELS) {
                 for (ResourceLocation id : EXTRA_MODELS) event.register(ModelResourceLocation.standalone(id));
             }
+        });
+        modBus.addListener(ModelEvent.ModifyBakingResult.class, event -> {
+            runClientInit();
+            List<Block> blocks;
+            synchronized (EMISSIVE_BLOCKS) { blocks = List.copyOf(EMISSIVE_BLOCKS); }
+            Map<ModelResourceLocation, BakedModel> models = event.getModels();
+            Map<BakedModel, BakedModel> wrapped = new IdentityHashMap<>(); // states sharing a model share its wrapper
+            for (Block b : blocks)
+                for (BlockState s : b.getStateDefinition().getPossibleStates())
+                    models.computeIfPresent(BlockModelShaper.stateToModelLocation(s), (id, m) -> m instanceof NeoForgeEmissiveModel ? m
+                            : wrapped.computeIfAbsent(m, NeoForgeEmissiveModel::new));
         });
         modBus.addListener(EntityRenderersEvent.AddLayers.class, NeoForgeClientPlatform::addLayers);
         modBus.addListener(FMLClientSetupEvent.class, event -> event.enqueueWork(() -> {
@@ -171,6 +213,7 @@ public final class NeoForgeClientPlatform implements ClientPlatform {
     @SuppressWarnings({"unchecked", "rawtypes"})
     private static void addLayers(EntityRenderersEvent.AddLayers event) {
         runClientInit();
+        fired("EntityRenderersEvent.AddLayers");
         synchronized (PLAYER_LAYERS) {
             for (PlayerSkin.Model skin : event.getSkins()) {
                 EntityRenderer<? extends Player> renderer = event.getSkin(skin);
@@ -223,12 +266,14 @@ public final class NeoForgeClientPlatform implements ClientPlatform {
 
     @Override
     public KeyMapping registerKey(KeyMapping key) {
+        checkLate("RegisterKeyMappingsEvent", "Key mapping " + key.getName());
         synchronized (KEYS) { KEYS.add(key); }
         return key;
     }
 
     @Override
     public void itemRenderer(Item item, ItemRenderer renderer) {
+        checkLate("RegisterClientExtensionsEvent", "Item renderer for " + item);
         synchronized (ITEM_RENDERERS) { ITEM_RENDERERS.computeIfAbsent(renderer, r -> new ArrayList<>()).add(item); }
     }
 
@@ -244,17 +289,25 @@ public final class NeoForgeClientPlatform implements ClientPlatform {
     }
 
     @Override
+    public void emissiveFaces(Block... blocks) {
+        synchronized (EMISSIVE_BLOCKS) { EMISSIVE_BLOCKS.addAll(List.of(blocks)); }
+    }
+
+    @Override
     public <E extends Entity> void entityRenderer(EntityType<? extends E> type, EntityRendererProvider<E> provider) {
+        checkLate("EntityRenderersEvent.RegisterRenderers", "Entity renderer for " + type);
         synchronized (ENTITY_RENDERERS) { ENTITY_RENDERERS.add(new EntityRendererEntry<>(type, provider)); }
     }
 
     @Override
     public <E extends BlockEntity> void blockEntityRenderer(BlockEntityType<? extends E> type, BlockEntityRendererProvider<E> provider) {
+        checkLate("EntityRenderersEvent.RegisterRenderers", "Block entity renderer for " + type);
         synchronized (ENTITY_RENDERERS) { BLOCK_ENTITY_RENDERERS.add(new BlockEntityRendererEntry<>(type, provider)); }
     }
 
     @Override
     public void extraModels(Collection<ResourceLocation> models) {
+        checkLateReload("ModelEvent.RegisterAdditional", "Extra models " + models);
         synchronized (EXTRA_MODELS) { EXTRA_MODELS.addAll(models); }
     }
 
@@ -268,11 +321,13 @@ public final class NeoForgeClientPlatform implements ClientPlatform {
     @Override
     public void playerLayer(BiFunction<PlayerRenderer, EntityRendererProvider.Context,
             RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>>> factory) {
+        checkLateReload("EntityRenderersEvent.AddLayers", "A player render layer");
         synchronized (PLAYER_LAYERS) { PLAYER_LAYERS.add(factory); }
     }
 
     @Override
     public void clientReloadListener(ResourceLocation id, ResourceManagerReloadListener listener) {
+        checkLate("RegisterClientReloadListenersEvent", "Client reload listener " + id);
         synchronized (RELOAD_LISTENERS) { RELOAD_LISTENERS.add(listener); }
     }
 }

@@ -55,6 +55,15 @@ public interface ClientPlatform {
 
     void blockRenderType(RenderType type, Block... blocks);
 
+    /**
+     * Emissive faces for those blocks: in their block models, every element marked {@code "shade": false} is drawn at
+     * full brightness whatever the world light (glow inlays, flames, lamp panes). Vanilla 1.21.1 models have no light
+     * value per element; on Fabric this goes through the Fabric Renderer API (Indigo, Sodium...; nothing changes if no
+     * renderer implements it), on NeoForge the quads get the maximum baked light (like an element's neoforge_data).
+     * Item models are not affected.
+     */
+    void emissiveFaces(Block... blocks);
+
     <E extends Entity> void entityRenderer(EntityType<? extends E> type, EntityRendererProvider<E> provider);
 
     <E extends BlockEntity> void blockEntityRenderer(BlockEntityType<? extends E> type, BlockEntityRendererProvider<E> provider);

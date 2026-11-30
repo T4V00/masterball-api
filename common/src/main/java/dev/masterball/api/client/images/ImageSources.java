@@ -11,7 +11,12 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Stream;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
@@ -28,8 +33,23 @@ import java.util.zip.ZipFile;
  * Folder layout: cards/&lt;set&gt;/&lt;leaf&gt;.png and packs/&lt;set&gt;/&lt;sealed|riped&gt;_&lt;name&gt;.png.
  */
 public final class ImageSources {
-    /** Folders and zips in search order; replaced as a whole by {@link #refresh()} (other threads keep their copy). */
-    private record Sources(List<Path> folders, List<ZipFile> legacyZips) {}
+    /**
+     * Folders and zips in search order; replaced as a whole by {@link #refresh()} (other threads keep their copy).
+     * 1.4.0: only folders that exist, and a lazy index per folder, kind and set ({@link Listing}).
+     */
+    private record Sources(List<Path> folders, List<ZipFile> legacyZips, List<Map<String, Listing>> index) {}
+
+    /**
+     * Regular files directly inside &lt;folder&gt;/&lt;kind&gt;/&lt;set&gt;/ (exact names and lower-case names). One directory
+     * listing per set and folder replaces a file check per image: about 12,500 cards x every folder at each launch
+     * (ImagePrewarmer), and a check per new texture on the render thread. Rebuilt by {@link #refresh()} (reloads,
+     * downloads, config changes).
+     */
+    private record Listing(Set<String> exact, Set<String> lower) {}
+
+    private static final Listing EMPTY = new Listing(Set.of(), Set.of());
+    /** The folder could not be listed: fall back to a file check per image (the pre-1.4.0 behaviour). */
+    private static final Listing UNLISTED = new Listing(Set.of(), Set.of());
 
     @Nullable
     private static volatile Sources sources;
@@ -73,6 +93,8 @@ public final class ImageSources {
         if (cfg != null && !cfg.isBlank()) folders.add(gameDir().resolve(cfg.trim()));
         Path local = gameDir().resolve("PNGS POKEMOMN");
         if (Files.isDirectory(local)) folders.add(local);
+        // a folder that does not exist has no image: skip it (refresh() rebuilds this after downloads and reloads)
+        folders.removeIf(f -> !Files.isDirectory(f));
         List<ZipFile> legacyZips = new ArrayList<>();
         if (ApiConfig.INSTANCE.useScalperResourcePacks) {
             Path rp = gameDir().resolve("resourcepacks");
@@ -85,7 +107,9 @@ public final class ImageSources {
             }
         }
         MasterballApi.LOGGER.info("Card images: folders {}, {} ScalperTCG resource packs", folders, legacyZips.size());
-        return new Sources(List.copyOf(folders), List.copyOf(legacyZips));
+        List<Map<String, Listing>> index = new ArrayList<>();
+        for (int i = 0; i < folders.size() * 2; i++) index.add(new ConcurrentHashMap<>());
+        return new Sources(List.copyOf(folders), List.copyOf(legacyZips), List.copyOf(index));
     }
 
     /** Rescans the folders (after a download or config change). */
@@ -108,9 +132,9 @@ public final class ImageSources {
     @Nullable
     public static IoSupplier<InputStream> find(String kind, String rel) {
         Sources s = init();
-        for (Path dir : s.folders()) {
-            Path f = resolve(dir, kind, rel);
-            if (Files.isRegularFile(f)) return IoSupplier.create(f);
+        for (int i = 0; i < s.folders().size(); i++) {
+            Path dir = s.folders().get(i);
+            if (inFolder(s, i, dir, kind, rel)) return IoSupplier.create(resolve(dir, kind, rel));
         }
         String legacy = "assets/cobbletcg/texturas/" + (kind.equals("cards") ? "cards" : "sobres") + "/" + rel;
         for (ZipFile z : s.legacyZips()) {
@@ -123,11 +147,44 @@ public final class ImageSources {
     /** Source file if the image is in a folder (not in a zip), to compare dates with the cache. */
     @Nullable
     public static Path findFile(String kind, String rel) {
-        for (Path dir : init().folders()) {
-            Path f = resolve(dir, kind, rel);
-            if (Files.isRegularFile(f)) return f;
+        Sources s = init();
+        for (int i = 0; i < s.folders().size(); i++) {
+            Path dir = s.folders().get(i);
+            if (inFolder(s, i, dir, kind, rel)) return resolve(dir, kind, rel);
         }
         return null;
+    }
+
+    /**
+     * Is resolve(dir, kind, rel) a regular file? Same answer as Files.isRegularFile, from the folder's listing when rel is
+     * "&lt;set&gt;/&lt;file&gt;" of cards or packs. A name that only matches in another letter case is left to the file system
+     * (case-insensitive on Windows, not on Linux), so the answer stays the same everywhere.
+     */
+    private static boolean inFolder(Sources s, int folder, Path dir, String kind, String rel) {
+        int k = "cards".equals(kind) ? 0 : "packs".equals(kind) ? 1 : -1;
+        int slash = rel.indexOf('/');
+        if (k < 0 || slash <= 0 || slash == rel.length() - 1 || rel.indexOf('/', slash + 1) >= 0) return Files.isRegularFile(resolve(dir, kind, rel));
+        String set = rel.substring(0, slash), name = rel.substring(slash + 1);
+        Listing l = s.index().get(folder * 2 + k).computeIfAbsent(set, x -> listing(dir.resolve(kind).resolve(x)));
+        if (l == UNLISTED) return Files.isRegularFile(resolve(dir, kind, rel));
+        if (l.exact().contains(name)) return true;
+        return l.lower().contains(name.toLowerCase(Locale.ROOT)) && Files.isRegularFile(resolve(dir, kind, rel));
+    }
+
+    private static Listing listing(Path setDir) {
+        if (!Files.isDirectory(setDir)) return EMPTY;
+        Set<String> exact = new HashSet<>(), lower = new HashSet<>();
+        try (java.nio.file.DirectoryStream<Path> ds = Files.newDirectoryStream(setDir)) {
+            for (Path p : ds) {
+                if (!Files.isRegularFile(p)) continue;
+                String n = p.getFileName().toString();
+                exact.add(n);
+                lower.add(n.toLowerCase(Locale.ROOT));
+            }
+        } catch (Exception e) {
+            return UNLISTED;
+        }
+        return new Listing(exact, lower);
     }
 
     /** Saved downscaled version: &lt;game&gt;/masterball/cache/&lt;height&gt;/&lt;kind&gt;/&lt;rel&gt;. */

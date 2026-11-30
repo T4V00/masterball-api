@@ -14,13 +14,13 @@ import org.jetbrains.annotations.Nullable;
  *  sealed pack:    masterball:&lt;set&gt;/sealed_&lt;name&gt;
  *  opened pack:    masterball:&lt;set&gt;/riped2_&lt;name&gt;  (normal) · riped3 (demigod) · riped4 (god)
  * </pre>
- * The paths are the same ones ScalperTCG used (namespace "cobbletcg"), so converting an old id only means
- * changing the namespace ({@link #migrate}). Images: masterball:textures/cards/&lt;set&gt;/&lt;leaf&gt;.png and
+ * Text ids saved in an older namespace can be normalized with {@link #migrate} (a pure string helper: the API itself
+ * does not alias any registry; converting old worlds is the job of the optional migration add-on). Images: masterball:textures/cards/&lt;set&gt;/&lt;leaf&gt;.png and
  * masterball:textures/packs/&lt;set&gt;/&lt;sealed|riped&gt;_&lt;name&gt;.png (image pack, see client.images).
  */
 public final class CardInfo {
     public static final String NS = "masterball";
-    /** ScalperTCG namespace: ids saved with it are converted to {@link #NS}. */
+    /** Older namespace of the same card/pack paths; {@link #migrate} rewrites it to {@link #NS} (text helper only). */
     public static final String LEGACY_NS = "cobbletcg";
 
     private CardInfo() {}
@@ -69,8 +69,35 @@ public final class CardInfo {
         try { return Integer.parseInt(c.substring(start, end)); } catch (NumberFormatException e) { return -1; }
     }
 
+    /**
+     * Texture ids are asked for per card per frame by every grid, so they are memoized per item id (1.4.0): the same
+     * ResourceLocation value, without the substrings, concat and path validation each time. Item ids are canonical
+     * registry keys, so the maps hold one entry per card / pack; {@link #MEMO_MAX} bounds them anyway against callers
+     * that build arbitrary ids. The results only depend on the id, so they never go stale.
+     */
+    private static final int MEMO_MAX = 65536;
+    private static final java.util.concurrent.ConcurrentHashMap<ResourceLocation, ResourceLocation> TEXTURE = new java.util.concurrent.ConcurrentHashMap<>(),
+            PACK_TEXTURE = new java.util.concurrent.ConcurrentHashMap<>(), SEALED_TEXTURE = new java.util.concurrent.ConcurrentHashMap<>();
+    /** Same patterns String.replaceAll compiled on every call. */
+    private static final java.util.regex.Pattern RIPED_N = java.util.regex.Pattern.compile("riped\\d+"),
+            RIPED_N_UNDERSCORE = java.util.regex.Pattern.compile("riped\\d+_");
+
+    private static ResourceLocation memo(java.util.concurrent.ConcurrentHashMap<ResourceLocation, ResourceLocation> map, ResourceLocation id,
+                                         java.util.function.Function<ResourceLocation, ResourceLocation> f) {
+        ResourceLocation r = map.get(id);
+        if (r != null) return r;
+        r = f.apply(id);
+        if (map.size() < MEMO_MAX) map.putIfAbsent(id, r);
+        return r;
+    }
+
     /** Card image (served by the API's image pack). */
     public static ResourceLocation texture(ResourceLocation id) {
+        return memo(TEXTURE, id, CardInfo::textureUncached);
+    }
+
+    /** {@link #texture} without the memo (selftests compare the two). */
+    public static ResourceLocation textureUncached(ResourceLocation id) {
         return ResourceLocation.fromNamespaceAndPath(NS, "textures/cards/" + setId(id) + "/" + cardId(id) + ".png");
     }
 
@@ -99,14 +126,24 @@ public final class CardInfo {
      * masterball:mew151/riped3_mew151 -> textures/packs/mew151/riped_mew151.png (torn version)
      */
     public static ResourceLocation packTexture(ResourceLocation id) {
+        return memo(PACK_TEXTURE, id, CardInfo::packTextureUncached);
+    }
+
+    /** {@link #packTexture} without the memo (selftests compare the two). */
+    public static ResourceLocation packTextureUncached(ResourceLocation id) {
         String[] parts = id.getPath().split("/");
-        String leaf = parts[parts.length - 1].replaceAll("riped\\d+", "riped");
+        String leaf = RIPED_N.matcher(parts[parts.length - 1]).replaceAll("riped");
         return ResourceLocation.fromNamespaceAndPath(NS, "textures/packs/" + parts[0] + "/" + leaf + ".png");
     }
 
     /** Image of the sealed pack of the same set (to draw the whole pack before cutting it). */
     public static ResourceLocation sealedTexture(ResourceLocation id) {
-        return packTexture(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), id.getPath().replaceAll("riped\\d+_", "sealed_")));
+        return memo(SEALED_TEXTURE, id, CardInfo::sealedTextureUncached);
+    }
+
+    /** {@link #sealedTexture} without the memo (selftests compare the two). */
+    public static ResourceLocation sealedTextureUncached(ResourceLocation id) {
+        return packTextureUncached(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), RIPED_N_UNDERSCORE.matcher(id.getPath()).replaceAll("sealed_")));
     }
 
     /** Id of a set's sealed pack (or null if the set does not exist). */

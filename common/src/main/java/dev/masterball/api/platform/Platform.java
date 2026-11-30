@@ -49,6 +49,13 @@ public interface Platform {
     /** A file inside a mod's jar (or its dev resources), if it exists. */
     Optional<Path> modFile(String modId, String path);
 
+    /**
+     * 0.4.0 (diag.RegistryAudit, read-only): true when the loader sends this registry's raw ids to joining clients as an
+     * id map that the client remaps to (Fabric: registries with the SYNCED and MODDED attributes). Default false: the
+     * audit then skips its "left out of the sync map" check for that loader.
+     */
+    default boolean registryIdsSynced(ResourceKey<? extends net.minecraft.core.Registry<?>> registry) { return false; }
+
     // ------------------------------------------------------------------ registration helpers
 
     /** A creative tab builder (call .build() and register it in BuiltInRegistries.CREATIVE_MODE_TAB). */

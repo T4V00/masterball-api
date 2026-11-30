@@ -38,7 +38,10 @@ public final class FabricEventBridge {
         LootTableEvents.MODIFY.register((key, builder, source, registries) ->
                 ServerEvents.fireLootTable(key, source.isBuiltin(), registries, builder::withPool));
 
-        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> PlayerEvents.fireJoin(handler.player));
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+            dev.masterball.api.platform.PlayerDataMigration.applyPending(handler.player); // PlayerData saved by NeoForge
+            PlayerEvents.fireJoin(handler.player);
+        });
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> PlayerEvents.fireLeave(handler.player));
         ServerPlayerEvents.AFTER_RESPAWN.register(PlayerEvents::fireRespawn);
         ServerEntityWorldChangeEvents.AFTER_PLAYER_CHANGE_WORLD.register(PlayerEvents::fireChangeLevel);

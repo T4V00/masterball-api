@@ -27,7 +27,14 @@ public final class ClientEvents {
     public static final Event<Consumer<Minecraft>> STARTED = new Event<>();
     /** Joined a world / server (the connection is ready). */
     public static final Event<Consumer<Minecraft>> JOIN = new Event<>();
-    /** Left a world / server. */
+    /**
+     * Left a world / server. 0.4.0: always delivered exactly once on the render (client main) thread. When Fabric
+     * reports it from the network thread (it does on remote servers) the bridge queues it and also delivers it on the
+     * next client tick or the next {@link #JOIN}, whichever comes first, so it survives Minecraft.disconnect dropping
+     * queued tasks; NeoForge's LoggingOut fires from the game's own disconnect on the render thread. A listener that
+     * throws is logged and the other listeners still run. Delivery can therefore lag the actual disconnect by up to a
+     * tick, but it always happens before the next world's JOIN listeners run.
+     */
     public static final Event<Consumer<Minecraft>> DISCONNECT = new Event<>();
     public static final Event<Tooltip> TOOLTIP = new Event<>();
     /** HUD drawing, after the vanilla HUD. */
@@ -63,7 +70,11 @@ public final class ClientEvents {
 
     public static void fireJoin(Minecraft mc) { for (var l : JOIN.listeners()) l.accept(mc); }
 
-    public static void fireDisconnect(Minecraft mc) { for (var l : DISCONNECT.listeners()) l.accept(mc); }
+    /**
+     * 0.4.0: every listener runs inside its own try/catch (see {@link Event#fireSafely}): one failing listener is logged
+     * and never crashes the game nor skips the rest. The loader bridges call this on the render (client main) thread.
+     */
+    public static void fireDisconnect(Minecraft mc) { DISCONNECT.fireSafely("client disconnect", l -> l.accept(mc)); }
 
     public static void fireTooltip(ItemStack stack, Item.TooltipContext context, TooltipFlag flag, List<Component> lines) {
         for (var l : TOOLTIP.listeners()) l.append(stack, context, flag, lines);

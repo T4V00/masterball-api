@@ -59,6 +59,8 @@ public final class MasterballApiClient {
         ClientEvents.STARTED.register(client -> {
             ImageDownloader.start(); // never downloads by itself: only resumes a download the player agreed to
             dev.masterball.api.client.images.ImagePrewarmer.start(); // downscaled versions in the background
+            // 0.4.0: read-only registry consistency check, once after the game has loaded (see diag.RegistryAudit)
+            dev.masterball.api.diag.RegistryAudit.runLogged("client");
         });
         ClientEvents.TICK_END.register(dev.masterball.api.client.images.CardTextures::endTick);
         // first title screen once the game has finished loading: ask whether to download the official card art
@@ -69,9 +71,13 @@ public final class MasterballApiClient {
         // after F3+T or a reload, check again which images are available
         ClientPlatform.INSTANCE.clientReloadListener(ResourceLocation.fromNamespaceAndPath(CardInfo.NS, "card_images"), manager -> {
             dev.masterball.api.client.images.ImageSources.refresh();
-            dev.masterball.api.client.images.CardTextures.forgetLoaded();
+            // 1.4.0: free the card / pack textures (they load again on their next draw) instead of only forgetting them:
+            // the vanilla reload would decode them all again and they would stay in VRAM out of the LRU's reach
+            dev.masterball.api.client.images.CardTextures.releaseAll(net.minecraft.client.Minecraft.getInstance());
             // generated faces print a few translated words (HP, TRAINER...): repaint them after a language change
             dev.masterball.api.client.art.OriginalArt.clearCache();
+            // original mode: save the faces of the (possibly new) language to the disk cache in the background
+            dev.masterball.api.client.images.ImagePrewarmer.startOriginal();
         });
         // official art download status on the main menu (and "images missing" in official mode without images)
         ClientEvents.SCREEN_RENDER.register((s, ctx, mx, my, delta) -> {

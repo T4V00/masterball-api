@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.masterball.legacy.mixin",
+  "plugin": "dev.masterball.legacy.LegacyMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "SimpleRegistryMixin",
+    "SimpleDefaultedRegistryMixin",
+    "WorldChunkMixin",
+    "ChunkSerializerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

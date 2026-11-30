@@ -31,8 +31,8 @@ public final class CardCatalog {
 
     /**
      * TCG Pocket sets (digital-only game) removed in 0.9: only cards sold physically remain. Their items are no longer
-     * registered, and anything saved with those ids (masterball:&lt;set&gt;/... or cobbletcg:&lt;set&gt;/...) is discarded without
-     * flooding the error log (mixin.ItemStackMixin).
+     * registered, and anything saved with those ids (masterball:&lt;set&gt;/..., plus any namespace an add-on registers with
+     * RemovedItems.registerRemovedNamespace) is discarded without flooding the error log (mixin.ItemStackMixin).
      */
     public static final Set<String> REMOVED_SETS = Set.of("gapex", "misland", "mrising", "cblaze");
 
@@ -83,13 +83,17 @@ public final class CardCatalog {
         return s == null ? null : s.cards().get(leaf);
     }
 
-    /** Is this a card or pack id from a removed set (TCG Pocket)? Accepts "masterball:" and "cobbletcg:". */
+    /**
+     * Is this a card or pack id from a removed set (TCG Pocket)? Only "masterball:" ids, plus any namespace an add-on
+     * registered with {@link dev.masterball.api.migrate.RemovedItems#registerRemovedNamespace} (the API never acts on
+     * another mod's items by itself).
+     */
     public static boolean isRemovedId(@Nullable String id) {
         if (id == null) return false;
         int colon = id.indexOf(':');
         if (colon < 0) return false;
         String ns = id.substring(0, colon);
-        if (!CardInfo.NS.equals(ns) && !CardInfo.LEGACY_NS.equals(ns)) return false;
+        if (!CardInfo.NS.equals(ns) && !dev.masterball.api.migrate.RemovedItems.isRemovedNamespace(ns)) return false;
         int slash = id.indexOf('/', colon + 1);
         return slash > colon + 1 && REMOVED_SETS.contains(id.substring(colon + 1, slash));
     }

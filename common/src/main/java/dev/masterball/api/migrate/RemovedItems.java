@@ -8,6 +8,7 @@ import dev.masterball.api.MasterballApi;
 import dev.masterball.api.card.CardCatalog;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 import net.minecraft.nbt.CompoundTag;
@@ -20,15 +21,30 @@ import net.minecraft.world.item.ItemStack;
  * mods use, e.g. the held items of Cobblemon Pokémon): a removed item is read as empty instead of giving
  * "Unknown registry key" and breaking everything that contains it.
  * <p>
- * Besides the id itself (masterball:&lt;set&gt;/..., cobbletcg:&lt;set&gt;/...), other mods can register their own
+ * Besides the id itself (masterball:&lt;set&gt;/... only, unless an add-on registers another namespace that holds the
+ * same card/pack paths with {@link #registerRemovedNamespace}), other mods can register their own
  * items that store the set in a text component ({@link #registerSetComponent}), such as the shop's booster box.
  */
 public final class RemovedItems {
     private static final AtomicInteger DROPPED = new AtomicInteger();
     /** item id -> id of the (text) component that stores its set. */
     private static final Map<String, String> SET_COMPONENTS = new ConcurrentHashMap<>();
+    /** Extra namespaces (besides masterball) whose &lt;set&gt;/... ids are treated as removed-set items. */
+    private static final Set<String> EXTRA_NAMESPACES = ConcurrentHashMap.newKeySet();
 
     private RemovedItems() {}
+
+    /**
+     * Ids "namespace:&lt;removed set&gt;/..." are also discarded from now on. For add-ons that map another namespace onto
+     * the API's card/pack paths (e.g. a world-conversion add-on); the API itself registers none.
+     */
+    public static void registerRemovedNamespace(String namespace) {
+        if (namespace != null && !namespace.isEmpty()) EXTRA_NAMESPACES.add(namespace);
+    }
+
+    public static boolean isRemovedNamespace(String namespace) {
+        return namespace != null && !EXTRA_NAMESPACES.isEmpty() && EXTRA_NAMESPACES.contains(namespace);
+    }
 
     /** The item itemId (e.g. "tcgshop:booster_box") is discarded if its componentId component names a removed set. */
     public static void registerSetComponent(String itemId, String componentId) {

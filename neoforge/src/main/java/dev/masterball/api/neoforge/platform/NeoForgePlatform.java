@@ -162,6 +162,16 @@ public final class NeoForgePlatform implements Platform {
         return p != null && Files.exists(p) ? Optional.of(p) : Optional.empty();
     }
 
+    /**
+     * 0.4.0: what NeoForge's RegistryManager.generateRegistryPackets puts in the raw-id snapshot sent to remote clients
+     * (every registry whose doesSync() is true).
+     */
+    @Override
+    public boolean registryIdsSynced(ResourceKey<? extends Registry<?>> registry) {
+        Registry<?> r = net.minecraft.core.registries.BuiltInRegistries.REGISTRY.get(registry.location());
+        return r != null && r.doesSync();
+    }
+
     @Override public CreativeModeTab.Builder creativeTab() { return CreativeModeTab.builder(); }
 
     @Override
@@ -196,11 +206,13 @@ public final class NeoForgePlatform implements Platform {
         if (copyOnDeath) builder = builder.copyOnDeath();
         AttachmentType<T> type = builder.build();
         register(NeoForgeRegistries.ATTACHMENT_TYPES, id, type);
-        return new PlayerData<>() {
+        PlayerData<T> data = new PlayerData<>() {
             @Override public T get(Player player) { return player.getData(type); }
 
             @Override public void set(Player player, T value) { player.setData(type, value); }
         };
+        dev.masterball.api.platform.PlayerDataMigration.register(dev.masterball.api.platform.PlayerDataMigration.NEOFORGE_KEY, id, codec, data);
+        return data;
     }
 
     // ------------------------------------------------------------------ biome modifier

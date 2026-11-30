@@ -1,0 +1,25 @@
+// Optional Fabric-only add-on: MasterBall Traders ScalperTCG Migration (modid masterball_legacy).
+// Converts old ScalperTCG/CobbleTCG worlds (cobbletcg:* items, placed albums and pack boxes). Distributed on GitHub only.
+// Compiled against the Fabric API jar of this repo (:fabric); it is NOT bundled into it.
+plugins { id 'fabric-loom' }
+
+version = rootProject.legacy_version
+base { archivesName = 'masterball-traders-scalpertcg-migration' }
+
+dependencies {
+    minecraft "com.mojang:minecraft:${rootProject.minecraft_version}"
+    // same mappings as :fabric (Mojang official names + Parchment)
+    mappings loom.layered {
+        officialMojangMappings()
+        parchment("org.parchmentmc.data:parchment-${rootProject.parchment_minecraft}:${rootProject.parchment_version}@zip")
+    }
+    modImplementation "net.fabricmc:fabric-loader:${rootProject.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${rootProject.fabric_version}"
+    // MasterBall Traders API (Fabric): compile only, players install it separately (fabric.mod.json depends on it)
+    compileOnly project(path: ':fabric', configuration: 'namedElements')
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand 'version': project.version }
+}

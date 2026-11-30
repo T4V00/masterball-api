@@ -30,14 +30,19 @@ import net.minecraft.world.item.ItemStack;
  * Ultra 9 · Illustration 4.6 · Special Illustration 1.9 · Hyper 0.9; MID 10 % Double Rare) and are only used by
  * {@link #expectedValue}, which MasterBall Traders Co. builds pack and box prices on. Keeping them apart means prices did
  * not drop when hits got rarer, so a whole booster box (36 packs) only rarely beats its price: calibrated by simulation
- * (MasterBall Traders Co. selftest step "box_odds") to a typical P(profit) of ~5-10 % and at most ~25 % for any set.
+ * (MasterBall Traders Co. selftest step "box_odds") to a typical P(profit) of ~5-10 % and at most ~25 % for any set
+ * (0.3.1: with the 1 % Special Illustration / Hyper / god pack odds, ~25 % typical for content-priced modern sets and
+ * ~45 % at most).
  *
  * <pre>
- * Sealed -> opened (pull): normal 99.05 %, demigod 0.8 % (1 in 125), god 0.15 % (about 1 in 667).
+ * Sealed -> opened (pull): normal 98.2 %, demigod 0.8 % (1 in 125), god 1 % (1 in 100).
  * Normal:     3 × (Common 63 · Uncommon 31 · plain Rare 6)
  *             1 × (Common/Uncommon 76 · plain Rare 18 · Double Rare and mechanics 6)
- *             1 × luck slot: plain Rare 26.6 · Holo Rare 14 · Double 44 · Ultra 9 · Illustration 5.2 ·
- *                 Special Illustration 0.85 · Hyper 0.35   (missing families: plain Rares)
+ *             1 × luck slot: plain Rare ~25.9 · Holo Rare 14 · Double 44 · Ultra 9 · Illustration 5.2 ·
+ *                 Special Illustration ~0.91 · Hyper ~0.97   (missing families: plain Rares)
+ *             (0.3.1: the Special Illustration and Hyper weights are derived from {@link #SIR_PACK_CHANCE} and
+ *             {@link #HYPER_PACK_CHANCE}, so that a sealed pack gives at least one of each with 1 % chance counting
+ *             normal + demigod packs; god packs are their own 1 %. The plain Rare weight absorbs the difference.)
  * Demigod:    3 × like normal + 2 × (Double 50 · Ultra 25 · Illustration 15 · Special Illustration 7 · Hyper 3)
  * God:        5 × FULL ART ONLY (Ultra 35 · Illustration 30 · Special Illustration 22 · Hyper 13)
  * </pre>
@@ -58,8 +63,13 @@ import net.minecraft.world.item.ItemStack;
  * Each card can come out with a print variant ({@link PrintVariant#roll}). Promos do not appear in packs.
  */
 public final class PackContents {
-    /** ACTUAL pull odds of a sealed pack: semi-god and god chance used by {@link #rollTier} (1 in 125 and about 1 in 667). */
-    public static final double SEMIGOD_CHANCE = 0.008, GOD_CHANCE = 0.0015;
+    /** ACTUAL pull odds of a sealed pack: semi-god and god chance used by {@link #rollTier} (1 in 125 and, since 0.3.1, 1 in 100). */
+    public static final double SEMIGOD_CHANCE = 0.008, GOD_CHANCE = 0.01;
+    /**
+     * 0.3.1 pull targets: chance that one opened sealed pack (any type: normal, demigod or god) holds at least one
+     * Special Illustration Rare / one Hyper Rare. The luck-slot weights are solved from these (see {@link #luckWeight}).
+     */
+    public static final double SIR_PACK_CHANCE = 0.01, HYPER_PACK_CHANCE = 0.01;
     /**
      * PRICING reference odds used by {@link #expectedValue} (what pack and box prices are built from). They are the
      * original, generous odds and are deliberately kept apart from the pull odds: prices stay put while hits got rarer,
@@ -84,12 +94,18 @@ public final class PackContents {
     // ---- actual pull tables (open): hits much rarer than the pricing reference
     private static final W[] BASIC = {w(Rarity.COMMON, 63, Fallback.LOWEST), w(Rarity.UNCOMMON, 31, Fallback.LOWEST), w(Pool.PLAIN_RARE, 6, Fallback.PLAIN)};
     private static final W[] MID = {w(Rarity.Family.COMMON, 76, Fallback.LOWEST), w(Pool.PLAIN_RARE, 18, Fallback.PLAIN), w(Rarity.Family.DOUBLE_RARE, 6, Fallback.PLAIN)};
-    private static final W[] LUCK = {w(Pool.PLAIN_RARE, 26.6, Fallback.PLAIN), w(Pool.HOLO_RARE, 14, Fallback.PLAIN), w(Rarity.Family.DOUBLE_RARE, 44, Fallback.PLAIN),
-            w(Rarity.Family.ULTRA_RARE, 9, Fallback.PLAIN), w(Rarity.Family.ILLUSTRATION_RARE, 5.2, Fallback.PLAIN),
-            w(Rarity.Family.SPECIAL_ILLUSTRATION_RARE, 0.85, Fallback.PLAIN), w(Rarity.Family.HYPER_RARE, 0.35, Fallback.PLAIN)};
+    /** Demigod slot weights (out of 100) of the two chase families; also used to solve the luck-slot weights. */
+    private static final double SEMI_SIR = 7, SEMI_HYPER = 3;
+    /** God slot weights per family (out of GOD_TOTAL); also used to solve the luck-slot weights. */
+    private static final double GOD_UR = 35, GOD_IR = 30, GOD_SIR = 22, GOD_HYPER = 13, GOD_TOTAL = GOD_UR + GOD_IR + GOD_SIR + GOD_HYPER;
     private static final W[] SEMIGOD = {w(Rarity.Family.DOUBLE_RARE, 50, Fallback.PLAIN), w(Rarity.Family.ULTRA_RARE, 25, Fallback.PLAIN),
-            w(Rarity.Family.ILLUSTRATION_RARE, 15, Fallback.PLAIN), w(Rarity.Family.SPECIAL_ILLUSTRATION_RARE, 7, Fallback.PLAIN),
-            w(Rarity.Family.HYPER_RARE, 3, Fallback.PLAIN)};
+            w(Rarity.Family.ILLUSTRATION_RARE, 15, Fallback.PLAIN), w(Rarity.Family.SPECIAL_ILLUSTRATION_RARE, SEMI_SIR, Fallback.PLAIN),
+            w(Rarity.Family.HYPER_RARE, SEMI_HYPER, Fallback.PLAIN)};
+    /** Luck-slot weights (out of 100) of Special Illustration and Hyper Rares, solved from the per-pack targets. */
+    public static final double LUCK_SIR = luckWeight(SIR_PACK_CHANCE, SEMI_SIR, GOD_SIR), LUCK_HYPER = luckWeight(HYPER_PACK_CHANCE, SEMI_HYPER, GOD_HYPER);
+    private static final W[] LUCK = {w(Pool.PLAIN_RARE, 100 - 14 - 44 - 9 - 5.2 - LUCK_SIR - LUCK_HYPER, Fallback.PLAIN), w(Pool.HOLO_RARE, 14, Fallback.PLAIN),
+            w(Rarity.Family.DOUBLE_RARE, 44, Fallback.PLAIN), w(Rarity.Family.ULTRA_RARE, 9, Fallback.PLAIN), w(Rarity.Family.ILLUSTRATION_RARE, 5.2, Fallback.PLAIN),
+            w(Rarity.Family.SPECIAL_ILLUSTRATION_RARE, LUCK_SIR, Fallback.PLAIN), w(Rarity.Family.HYPER_RARE, LUCK_HYPER, Fallback.PLAIN)};
     // ---- pricing reference tables (expectedValue): the original odds, never used to open a pack
     private static final W[] PRICING_BASIC = {w(Rarity.COMMON, 60), w(Rarity.UNCOMMON, 30), w(Rarity.Family.RARE, 10)};
     private static final W[] PRICING_MID = {w(Rarity.Family.COMMON, 70), w(Rarity.Family.RARE, 20), w(Rarity.Family.DOUBLE_RARE, 10)};
@@ -98,10 +114,36 @@ public final class PackContents {
     private static final W[] PRICING_SEMIGOD = {w(Rarity.Family.DOUBLE_RARE, 35), w(Rarity.Family.ULTRA_RARE, 30), w(Rarity.Family.ILLUSTRATION_RARE, 20),
             w(Rarity.Family.SPECIAL_ILLUSTRATION_RARE, 10), w(Rarity.Family.HYPER_RARE, 5)};
     /** God slot weights per family (pull and pricing alike); only the FULL-ART cards of each family are drawn (see the class doc). */
-    private static final W[] GOD = {w(Rarity.Family.ULTRA_RARE, 35), w(Rarity.Family.ILLUSTRATION_RARE, 30),
-            w(Rarity.Family.SPECIAL_ILLUSTRATION_RARE, 22), w(Rarity.Family.HYPER_RARE, 13)};
+    private static final W[] GOD = {w(Rarity.Family.ULTRA_RARE, GOD_UR), w(Rarity.Family.ILLUSTRATION_RARE, GOD_IR),
+            w(Rarity.Family.SPECIAL_ILLUSTRATION_RARE, GOD_SIR), w(Rarity.Family.HYPER_RARE, GOD_HYPER)};
 
     private static W w(Object pool, double weight) { return new W(pool, weight, Fallback.RARE_FAMILY); }
+
+    /**
+     * Luck-slot weight (out of 100) that makes P(at least one card of a family in a sealed pack) = target, counting a
+     * normal pack (one luck slot), a demigod pack (two slots of weight semiWeight) and a god pack (five full-art slots
+     * of weight godWeight / GOD_TOTAL), i.e. every opened pack.
+     * target = normal · x + semi · (1 - (1 - semiWeight/100)^2) + god · (1 - (1 - godWeight/GOD_TOTAL)^5)  ->  x.
+     */
+    private static double luckWeight(double target, double semiWeight, double godWeight) {
+        double normal = 1 - SEMIGOD_CHANCE - GOD_CHANCE, semi = SEMIGOD_CHANCE * (1 - Math.pow(1 - semiWeight / 100, 2));
+        double god = GOD_CHANCE * (1 - Math.pow(1 - godWeight / GOD_TOTAL, 5));
+        return Math.max(0, (target - semi - god) / normal * 100);
+    }
+
+    /**
+     * Exact chance (0-1) that one SEALED pack of a set with every family holds at least one card of that family under
+     * the pull odds, with god packs (all full art) included or not. Diagnostics and selftests.
+     */
+    public static double packHitChance(Rarity.Family family, boolean includeGod) {
+        double luck = 0, semi = 0, god = 0, godTotal = 0;
+        for (W x : LUCK) if (x.pool == family) luck += x.weight / 100;
+        for (W x : SEMIGOD) if (x.pool == family) semi += x.weight / 100;
+        for (W x : GOD) { godTotal += x.weight; if (x.pool == family) god += x.weight; }
+        double p = (1 - SEMIGOD_CHANCE - GOD_CHANCE) * luck + SEMIGOD_CHANCE * (1 - Math.pow(1 - semi, 2));
+        if (includeGod) p += GOD_CHANCE * (1 - Math.pow(1 - god / godTotal, 5));
+        return p;
+    }
 
     private static W w(Object pool, double weight, Fallback fallback) { return new W(pool, weight, fallback); }
 

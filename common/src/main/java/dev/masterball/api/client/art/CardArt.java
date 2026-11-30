@@ -51,9 +51,38 @@ public final class CardArt {
         return CardInfo.texture(cardId);
     }
 
+    /**
+     * faceOrBack per card id (1.4.0: every card item draw asks for it). It only depends on CardTextures.exists, so it is
+     * cleared together with that cache ({@link CardTextures#clearExistsCache}: reloads, downloads, art mode changes). The
+     * generation counter drops an answer computed while a clear was running.
+     */
+    private static final java.util.concurrent.ConcurrentHashMap<ResourceLocation, ResourceLocation> FACE = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final java.util.concurrent.atomic.AtomicInteger FACE_GEN = new java.util.concurrent.atomic.AtomicInteger();
+
     /** Face texture, or the card back if there is no picture for it in the current mode. */
     public static ResourceLocation faceOrBack(ResourceLocation cardId) {
+        ResourceLocation r = FACE.get(cardId);
+        if (r != null) return r;
+        int gen = FACE_GEN.get();
+        r = faceOrBackUncached(cardId);
+        if (FACE.size() < 65536 && FACE.putIfAbsent(cardId, r) == null && FACE_GEN.get() != gen) FACE.remove(cardId, r);
+        return r;
+    }
+
+    /** {@link #faceOrBack} without the memo (selftests compare the two). */
+    public static ResourceLocation faceOrBackUncached(ResourceLocation cardId) {
         return CardTextures.orBack(texture(cardId), false);
+    }
+
+    /** Called by {@link CardTextures#clearExistsCache}. */
+    public static void clearFaceCache() {
+        FACE_GEN.incrementAndGet();
+        FACE.clear();
+    }
+
+    /** Memoized faceOrBack answers (selftests). */
+    public static int faceCacheSize() {
+        return FACE.size();
     }
 
     /** Card back in the current mode (jar back in original mode; official back in official mode when present). */
@@ -97,6 +126,7 @@ public final class CardArt {
         CardTextures.clearExistsCache();
         Minecraft client = Minecraft.getInstance();
         if (client != null) CardTextures.unloadCardFaces(client);
+        dev.masterball.api.client.images.ImagePrewarmer.startOriginal(); // original mode: fill the faces' disk cache
         for (Runnable r : LISTENERS) {
             try {
                 r.run();

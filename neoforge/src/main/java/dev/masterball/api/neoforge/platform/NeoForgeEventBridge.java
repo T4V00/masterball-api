@@ -59,7 +59,10 @@ public final class NeoForgeEventBridge {
             if (e.getPlayer() == null) ServerEvents.fireDatapackReloaded(e.getPlayerList().getServer(), true);
         });
         bus.addListener(RegisterCommandsEvent.class, e -> ServerEvents.fireCommands(e.getDispatcher(), e.getBuildContext(), e.getCommandSelection()));
-        bus.addListener(EntityJoinLevelEvent.class, e -> {
+        // Fabric's ENTITY_LOAD fires once the entity is in the level; EntityJoinLevelEvent fires before it is added and can
+        // still be cancelled. LOWEST runs after every other listener, and cancelled events never reach it (receiveCanceled
+        // is false), so ENTITY_LOAD only fires for an entity that really joins.
+        bus.addListener(EventPriority.LOWEST, EntityJoinLevelEvent.class, e -> {
             if (e.getLevel() instanceof ServerLevel level) ServerEvents.fireEntityLoad(e.getEntity(), level);
         });
         bus.addListener(EventPriority.LOWEST, LivingDeathEvent.class, e -> {
@@ -69,7 +72,9 @@ public final class NeoForgeEventBridge {
                 ServerEvents.fireLootTable(e.getKey(), true, e.getRegistries(), pool -> e.getTable().addPool(pool.build())));
 
         bus.addListener(PlayerEvent.PlayerLoggedInEvent.class, e -> {
-            if (e.getEntity() instanceof ServerPlayer p) PlayerEvents.fireJoin(p);
+            if (!(e.getEntity() instanceof ServerPlayer p)) return;
+            dev.masterball.api.platform.PlayerDataMigration.applyPending(p); // PlayerData saved by Fabric
+            PlayerEvents.fireJoin(p);
         });
         bus.addListener(PlayerEvent.PlayerLoggedOutEvent.class, e -> {
             if (e.getEntity() instanceof ServerPlayer p) {
@@ -91,6 +96,10 @@ public final class NeoForgeEventBridge {
             ServerLevel from = server.getLevel(e.getFrom()), to = server.getLevel(e.getTo());
             if (from != null && to != null) PlayerEvents.fireChangeLevel(p, from, to);
         });
+        // BreakEvent fires before vanilla's own checks, but CommonHooks.fireBlockBreak posts it already cancelled when
+        // vanilla would refuse the break (blockActionRestricted / adventure mode, an item that can't attack blocks such as
+        // a sword in creative, game master blocks), and cancelled events never reach this listener: BREAK_BLOCK fires for
+        // the same breaks as Fabric's PlayerBlockBreakEvents.BEFORE.
         bus.addListener(BlockEvent.BreakEvent.class, e -> {
             if (!(e.getLevel() instanceof Level level)) return;
             if (!PlayerEvents.fireBreakBlock(level, e.getPlayer(), e.getPos(), e.getState(), level.getBlockEntity(e.getPos())))
@@ -105,7 +114,9 @@ public final class NeoForgeEventBridge {
                 e.setCancellationResult(r.getResult());
             }
         });
+        // USE_BLOCK / USE_ENTITY / ATTACK_ENTITY: client side is fired by MultiPlayerGameModeMixin (before the packet)
         bus.addListener(PlayerInteractEvent.RightClickBlock.class, e -> {
+            if (e.getLevel().isClientSide()) return;
             InteractionResult r = PlayerEvents.fireUseBlock(e.getEntity(), e.getLevel(), e.getHand(), e.getHitVec());
             if (r != InteractionResult.PASS) {
                 e.setCanceled(true);
@@ -113,6 +124,7 @@ public final class NeoForgeEventBridge {
             }
         });
         bus.addListener(PlayerInteractEvent.EntityInteract.class, e -> {
+            if (e.getLevel().isClientSide()) return;
             InteractionResult r = PlayerEvents.fireUseEntity(e.getEntity(), e.getLevel(), e.getHand(), e.getTarget(), null);
             if (r != InteractionResult.PASS) {
                 e.setCanceled(true);
@@ -120,6 +132,7 @@ public final class NeoForgeEventBridge {
             }
         });
         bus.addListener(PlayerInteractEvent.EntityInteractSpecific.class, e -> {
+            if (e.getLevel().isClientSide()) return;
             Entity target = e.getTarget();
             // NeoForge gives the hit position relative to the entity; Fabric's hit result is in world coordinates
             EntityHitResult hit = new EntityHitResult(target, e.getLocalPos().add(target.position()));
@@ -130,6 +143,7 @@ public final class NeoForgeEventBridge {
             }
         });
         bus.addListener(AttackEntityEvent.class, e -> {
+            if (e.getEntity().level().isClientSide()) return;
             InteractionResult r = PlayerEvents.fireAttackEntity(e.getEntity(), e.getEntity().level(), InteractionHand.MAIN_HAND, e.getTarget(), null);
             if (r != InteractionResult.PASS) e.setCanceled(true);
         });

@@ -8,8 +8,8 @@ import org.slf4j.LoggerFactory;
 
 /**
  * MasterBall Traders API: Pokémon TCG cards and packs as items (12,500+ cards from 72 sets), their catalog,
- * official rarities, print variants, pack contents, images (downloaded or local) and conversion
- * of old ScalperTCG items. It is the foundation MasterBall Traders Co. needs.
+ * official rarities, print variants, pack contents and images (downloaded or local). It is the foundation
+ * MasterBall Traders Co. needs. (Converting old ScalperTCG worlds is a separate, optional Fabric add-on since 0.4.0.)
  */
 public class MasterballApi {
     public static final String MOD_ID = "masterball";
@@ -20,7 +20,8 @@ public class MasterballApi {
         ApiConfig.load();
         PrintVariant.init();
         CardItems.registerAll();
-        dev.masterball.api.migrate.LegacyRescue.register(); // ScalperTCG blocks are rescued once their chunk is fully loaded
+        // 0.4.0: read-only registry consistency check (holes / duplicate ids that break Fabric registry sync), logged once per server start
+        dev.masterball.api.platform.event.ServerEvents.STARTED.register(server -> dev.masterball.api.diag.RegistryAudit.runLogged("server"));
         LOGGER.info("MasterBall Traders API: {} cards and {} packs from {} sets", CardItems.cardCount(), CardItems.packCount(),
                 CardCatalog.sets().size());
     }

@@ -21,7 +21,7 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * TCG Pocket cards and packs saved before 0.9 (CardCatalog.REMOVED_SETS): when loading a saved ItemStack
- * with one of those ids (masterball: or cobbletcg:) it simply returns empty, instead of vanilla's "Tried to load invalid
+ * with one of those ids (masterball:, or a namespace an add-on registered with RemovedItems.registerRemovedNamespace) it simply returns empty, instead of vanilla's "Tried to load invalid
  * item" error for each one. If the item is something else but contains some of them (shulker box, bundle...), only
  * those are removed from a copy of the data so the container is not lost entirely.
  * <p>

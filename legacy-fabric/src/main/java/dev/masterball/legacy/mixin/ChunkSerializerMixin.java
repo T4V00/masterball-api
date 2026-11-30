@@ -1,6 +1,6 @@
-package dev.masterball.api.fabric.mixin;
+package dev.masterball.legacy.mixin;
 
-import dev.masterball.api.migrate.LegacyRescue;
+import dev.masterball.legacy.LegacyRescue;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;

@@ -78,13 +78,24 @@ public final class ImageResourcePack implements PackResources {
         if (k == null) return null;
         // card art mode: in "original" mode card faces are generated and the jar's own back is used
         if (!dev.masterball.api.client.art.CardArt.serves(k[0])) {
-            if ("cards".equals(k[0])) return dev.masterball.api.client.art.OriginalArt.supplier(k[1]);
+            if ("cards".equals(k[0])) {
+                if (!dev.masterball.api.client.art.OriginalArt.known(k[1])) return null; // as OriginalArt.supplier
+                return () -> {
+                    byte[] png = dev.masterball.api.client.art.OriginalArt.png(k[1]);
+                    CardTextures.noteSize(id, png); // texture budget (CardTextures)
+                    return new ByteArrayInputStream(png);
+                };
+            }
             // serve the jar's back explicitly: if the player enabled resourcepacks/PKMNTCGART in the resource pack menu,
             // its official back must not show up in original mode
             return BACK_FOLDER.equals(k[0]) ? jarBack() : null;
         }
         if (ImageSources.find(k[0], k[1]) == null) return null;
-        return () -> new ByteArrayInputStream(load(k[0], k[1]));
+        return () -> {
+            byte[] png = load(k[0], k[1]);
+            CardTextures.noteSize(id, png); // texture budget (CardTextures)
+            return new ByteArrayInputStream(png);
+        };
     }
 
     /** The card back shipped in the API jar. */

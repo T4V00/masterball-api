@@ -63,6 +63,14 @@ public final class FabricPlatform implements Platform {
         return FabricLoader.getInstance().getModContainer(modId).flatMap(c -> c.findPath(path));
     }
 
+    /** 0.4.0: what fabric-registry-sync's RegistrySyncManager.createAndPopulateRegistryMap puts in the sync map. */
+    @Override
+    public boolean registryIdsSynced(ResourceKey<? extends net.minecraft.core.Registry<?>> registry) {
+        var holder = net.fabricmc.fabric.api.event.registry.RegistryAttributeHolder.get(registry);
+        return holder.hasAttribute(net.fabricmc.fabric.api.event.registry.RegistryAttribute.SYNCED)
+                && holder.hasAttribute(net.fabricmc.fabric.api.event.registry.RegistryAttribute.MODDED);
+    }
+
     @Override public CreativeModeTab.Builder creativeTab() { return FabricItemGroup.builder(); }
 
     @Override
@@ -100,11 +108,13 @@ public final class FabricPlatform implements Platform {
         var builder = AttachmentRegistry.<T>builder().persistent(codec).initializer(initial);
         if (copyOnDeath) builder = builder.copyOnDeath();
         AttachmentType<T> type = builder.buildAndRegister(id);
-        return new PlayerData<>() {
+        PlayerData<T> data = new PlayerData<>() {
             @Override public T get(Player player) { return player.getAttachedOrCreate(type); }
 
             @Override public void set(Player player, T value) { player.setAttached(type, value); }
         };
+        dev.masterball.api.platform.PlayerDataMigration.register(dev.masterball.api.platform.PlayerDataMigration.FABRIC_KEY, id, codec, data);
+        return data;
     }
 
     /** Fabric needs an id on every reload listener. */

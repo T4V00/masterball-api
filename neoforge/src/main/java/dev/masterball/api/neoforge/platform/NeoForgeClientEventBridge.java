@@ -14,6 +14,8 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 /** Forwards NeoForge's client events to the shared {@link ClientEvents}. */
 public final class NeoForgeClientEventBridge {
     private static boolean installed, started;
+    /** Per-session latch: DISCONNECT is delivered at most once per JOIN, like Fabric's pending flag. */
+    private static boolean inSession;
 
     private NeoForgeClientEventBridge() {}
 
@@ -28,10 +30,16 @@ public final class NeoForgeClientEventBridge {
             }
             ClientEvents.fireTickEnd(mc);
         });
-        bus.addListener(ClientPlayerNetworkEvent.LoggingIn.class, e -> ClientEvents.fireJoin(Minecraft.getInstance()));
-        // LoggingOut also fires for connections that never reached play (no player): Fabric's DISCONNECT does not
+        bus.addListener(ClientPlayerNetworkEvent.LoggingIn.class, e -> {
+            inSession = true;
+            ClientEvents.fireJoin(Minecraft.getInstance());
+        });
+        // LoggingOut also fires for connections that never reached play (no player): Fabric's DISCONNECT does not.
+        // It is posted from Minecraft.disconnect on the render thread, and some disconnect paths call that twice.
         bus.addListener(ClientPlayerNetworkEvent.LoggingOut.class, e -> {
-            if (e.getPlayer() != null) ClientEvents.fireDisconnect(Minecraft.getInstance());
+            if (e.getPlayer() == null || !inSession) return;
+            inSession = false;
+            ClientEvents.fireDisconnect(Minecraft.getInstance());
         });
         bus.addListener(ItemTooltipEvent.class, e -> ClientEvents.fireTooltip(e.getItemStack(), e.getContext(), e.getFlags(), e.getToolTip()));
         bus.addListener(RenderGuiEvent.Post.class, e -> ClientEvents.fireHud(e.getGuiGraphics(), e.getPartialTick()));

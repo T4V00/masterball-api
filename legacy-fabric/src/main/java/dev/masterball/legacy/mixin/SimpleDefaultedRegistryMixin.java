@@ -1,6 +1,6 @@
-package dev.masterball.api.fabric.mixin;
+package dev.masterball.legacy.mixin;
 
-import dev.masterball.api.card.CardInfo;
+import dev.masterball.legacy.MasterballLegacy;
 import net.minecraft.core.DefaultedMappedRegistry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -12,8 +12,8 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 @Mixin(DefaultedMappedRegistry.class)
 public abstract class SimpleDefaultedRegistryMixin {
     private ResourceLocation masterball$fix(ResourceLocation id) {
-        if (id == null || !CardInfo.LEGACY_NS.equals(id.getNamespace())) return id;
-        return Registries.ITEM.equals(((DefaultedMappedRegistry<?>) (Object) this).key()) ? CardInfo.migrate(id) : id;
+        if (id == null || !MasterballLegacy.SCALPER_NS.equals(id.getNamespace())) return id;
+        return Registries.ITEM.equals(((DefaultedMappedRegistry<?>) (Object) this).key()) ? MasterballLegacy.migrate(id) : id;
     }
 
     @ModifyVariable(method = "get(Lnet/minecraft/resources/ResourceLocation;)Ljava/lang/Object;", at = @At("HEAD"), argsOnly = true)

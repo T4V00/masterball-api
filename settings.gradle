@@ -9,3 +9,5 @@ pluginManagement {
 rootProject.name = 'masterball-api'
 // common = shared code (vanilla Minecraft only, Mojang names); fabric / neoforge = the loader entry points and glue
 include 'common', 'fabric', 'neoforge'
+// optional Fabric-only add-on that converts old ScalperTCG/CobbleTCG worlds (GitHub only, not part of the API jar)
+include 'legacy-fabric'
