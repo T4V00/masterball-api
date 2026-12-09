@@ -29,5 +29,14 @@ public final class FabricNet implements Net {
 
     @Override public void send(ServerPlayer player, CustomPacketPayload payload) { ServerPlayNetworking.send(player, payload); }
 
-    @Override public boolean canSend(ServerPlayer player, CustomPacketPayload.Type<?> type) { return ServerPlayNetworking.canSend(player, type); }
+    @Override
+    public boolean canSend(ServerPlayer player, CustomPacketPayload.Type<?> type) {
+        // 0.4.1: fake players (Create deployers, turtles...) may have no real connection
+        if (player.connection == null) return false;
+        try {
+            return ServerPlayNetworking.canSend(player, type);
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
 }

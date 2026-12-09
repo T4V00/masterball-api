@@ -6,7 +6,7 @@ The Pokémon TCG card library behind **MasterBall Traders Co.** (Fabric and NeoF
 
 | Loader | MasterBall Traders Co. | MasterBall Traders API |
 |---|---|---|
-| Fabric 1.21.1 | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/masterball-traders-co) | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/masterball-traders-api) |
+| Fabric 1.21.1 | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/masterball-traders-co) | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/masterball-traders-api-fabric) |
 | NeoForge 1.21.1 | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/masterball-traders-co-neoforge) | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/masterball-traders-api-neoforge) |
 
 Source and jars: [GitHub releases](https://github.com/T4V00/masterball-api/releases).

@@ -7,6 +7,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
@@ -88,7 +89,23 @@ public final class NeoForgeNet implements Net {
         SERVER_HANDLERS.put(type, (payload, player) -> handler.accept((T) payload, player));
     }
 
-    @Override public void send(ServerPlayer player, CustomPacketPayload payload) { PacketDistributor.sendToPlayer(player, payload); }
+    /**
+     * 0.4.1: skips players that cannot receive the payload (fake players of Create deployers, ComputerCraft turtles...,
+     * or a client without this mod's channel) instead of throwing on the server thread.
+     */
+    @Override
+    public void send(ServerPlayer player, CustomPacketPayload payload) {
+        if (canSend(player, payload.type())) PacketDistributor.sendToPlayer(player, payload);
+    }
 
-    @Override public boolean canSend(ServerPlayer player, CustomPacketPayload.Type<?> type) { return player.connection.hasChannel(type); }
+    @Override
+    public boolean canSend(ServerPlayer player, CustomPacketPayload.Type<?> type) {
+        // 0.4.1: fake players have no real connection, and hasChannel() threw a NullPointerException for them
+        if (player instanceof FakePlayer || player.connection == null) return false;
+        try {
+            return player.connection.hasChannel(type);
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
 }

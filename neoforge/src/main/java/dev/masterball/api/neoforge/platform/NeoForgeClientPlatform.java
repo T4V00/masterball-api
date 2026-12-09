@@ -254,7 +254,11 @@ public final class NeoForgeClientPlatform implements ClientPlatform {
         NeoForgeNet.CLIENT_HANDLERS.put(type, payload -> handler.accept((T) payload));
     }
 
-    @Override public void send(CustomPacketPayload payload) { PacketDistributor.sendToServer(payload); }
+    /** 0.4.1: a server without this mod's channel is skipped instead of throwing on the client. */
+    @Override
+    public void send(CustomPacketPayload payload) {
+        if (canSend(payload.type())) PacketDistributor.sendToServer(payload);
+    }
 
     @Override
     public boolean canSend(CustomPacketPayload.Type<?> type) {
