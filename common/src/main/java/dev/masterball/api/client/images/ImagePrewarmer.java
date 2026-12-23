@@ -70,6 +70,9 @@ public final class ImagePrewarmer {
         try {
             // source first: answered from the folder index (ImageSources), so a missing image costs no file check
             if (ImageSources.find(kind, rel) == null || Files.isRegularFile(ImageSources.cachedPath(kind, rel))) return 0;
+            // art: OfficialArt's files are already at most 512 px tall: nothing to prepare (and no full read each launch)
+            java.nio.file.Path src = ImageSources.findFile(kind, rel);
+            if (src != null && src.startsWith(ImageSources.artCacheDir())) return 0;
             ImageResourcePack.load(kind, rel);
             Thread.sleep(2); // do not hog the disk or the CPU
             return 1;

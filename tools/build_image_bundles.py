@@ -34,7 +34,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "common/src/main/resources/data/masterball/cards/catalog.json"
-# TCG Pocket (digital only) is not in the game since 0.9: its images are not packaged
+# API 1.0: only the purged 0.8 Pocket ids (CardCatalog.REMOVED_SETS) are never packaged; the new tcgp_* sets are
 POCKET_SETS = {"gapex", "misland", "mrising", "cblaze"}
 FOLDER = "PKMNTCGART"
 # fixed timestamp: the same images always give the same zip (and sha256), so updates skip unchanged bundles
@@ -59,14 +59,18 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
 
     cat = json.loads(CATALOG.read_text(encoding="utf-8"))["sets"]
-    cat = {k: s for k, s in cat.items() if k not in POCKET_SETS and not s.get("pocket")}
+    cat = {k: s for k, s in cat.items() if k not in POCKET_SETS}  # API 1.0: tcgp_* Pocket sets included
     images = sorted(p for p in list((src / "cards").glob("*/*.png")) + list((src / "packs").glob("*/*.png"))
                     if p.parent.name not in POCKET_SETS)
     have_cards = {(p.parent.name, p.stem) for p in images if p.parts[-3] == "cards"}
     want = {(s, leaf) for s, info in cat.items() for leaf in info["cards"]}
-    missing, extra = sorted(want - have_cards), sorted(have_cards - want)
+    # API 1.0: cards marked "tex": false use the generated art; a missing image is only a warning for the others
+    no_tex = {(s, leaf) for s, info in cat.items() for leaf, c in info["cards"].items() if c.get("tex") is False}
+    missing, extra = sorted(want - have_cards - no_tex), sorted(have_cards - want)
     if missing:
         print(f"WARNING: {len(missing)} catalog cards without an image, e.g. {missing[:5]}")
+    if no_tex - have_cards:
+        print(f"Note: {len(no_tex - have_cards)} cards marked \"tex\": false have no image (generated art)")
     if extra:
         print(f"Warning: {len(extra)} images not in the catalog (included anyway), e.g. {extra[:5]}")
     for s, info in cat.items():

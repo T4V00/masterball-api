@@ -12,6 +12,8 @@ type letters: G grass, R fire, W water, L lightning, P psychic, F fighting, D da
               N dragon, Y fairy, C colorless.
 
 Sources, in order (no images, only card facts):
+  0. API 1.0: tools/card_facts.json, written by tools/gen_catalog_v2.py for the cards it added (TCGdex category /
+     types / HP, Pocket db element / health); the 0.x cards are not in it, so their codes do not change;
   1. the PTCG engine card definitions (vendor/twinleafgg/ptcg-server/src/sets/**/*.ts), joined through
      tcgshop's data/tcgshop/tcgshop_ptcg/cards.json (item id -> engine full name);
   2. tcgshop's data/tcgshop/tcgshop_species/cards.json (item id -> species) + the Cobblemon jar's species
@@ -33,6 +35,7 @@ OUT = ROOT / "common/src/main/resources/data/masterball/cards/art.json"
 PTCG_MAP = DEV / "tcgshop/common/src/main/resources/data/tcgshop/tcgshop_ptcg/cards.json"
 SPECIES_MAP = DEV / "tcgshop/common/src/main/resources/data/tcgshop/tcgshop_species/cards.json"
 SETS = DEV / "vendor/twinleafgg/ptcg-server/src/sets"
+FACTS = ROOT / "tools/card_facts.json"  # API 1.0: codes of the cards added by gen_catalog_v2.py
 
 TYPE_LETTER = {"GRASS": "G", "FIRE": "R", "WATER": "W", "LIGHTNING": "L", "PSYCHIC": "P", "FIGHTING": "F",
                "DARK": "D", "DARKNESS": "D", "METAL": "M", "COLORLESS": "C", "FAIRY": "Y", "DRAGON": "N",
@@ -171,15 +174,20 @@ def main():
     species = json.loads(SPECIES_MAP.read_text(encoding="utf-8")) if SPECIES_MAP.exists() else {}
     classes, by_full = parse_engine() if SETS.is_dir() else ({}, {})
     gtypes = game_types(jar)
-    print(f"engine classes {len(classes)}, full names {len(by_full)}, species types {len(gtypes)}")
+    facts = json.loads(FACTS.read_text(encoding="utf-8"))["cards"] if FACTS.exists() else {}
+    print(f"engine classes {len(classes)}, full names {len(by_full)}, species types {len(gtypes)}, facts {len(facts)}")
 
     cards = {}
-    stats = {"engine": 0, "species": 0, "name": 0}
+    stats = {"facts": 0, "engine": 0, "species": 0, "name": 0}
     for set_id, s in catalog["sets"].items():
         for leaf, c in s["cards"].items():
             item = f"masterball:{set_id}/cards/{leaf}"
             name = c.get("n") or leaf
-            code = None
+            code = facts.get(f"{set_id}/{leaf}")  # API 1.0: TCGdex / Pocket db facts of new cards
+            if code is not None:
+                cards[f"{set_id}/{leaf}"] = code
+                stats["facts"] += 1
+                continue
             full = ptcg.get(item)
             if full and full in by_full:
                 e = resolve(classes, by_full[full])

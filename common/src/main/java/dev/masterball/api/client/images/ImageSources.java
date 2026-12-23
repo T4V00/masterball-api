@@ -26,11 +26,13 @@ import java.util.zip.ZipFile;
  * <ol>
  *   <li>the official art downloaded by ImageDownloader: &lt;game&gt;/resourcepacks/PKMNTCGART/assets/masterball/textures
  *       (read directly, the pack does not need to be enabled; its card back is misc/card_back.png);</li>
+ *   <li>art: the official art downloaded on demand by {@link OfficialArt}: &lt;game&gt;/masterball/art (cards, packs and
+ *       products; new files are added to the listing with {@link #noteAdded}, without a full refresh);</li>
  *   <li>the old download cache: &lt;game&gt;/masterball/images;</li>
  *   <li>the imageFolder config folder, or &lt;game&gt;/PNGS POKEMOMN if it exists;</li>
  *   <li>ScalperTCG's CobbleTCG_ResourcePack*.zip files in resourcepacks (if useScalperResourcePacks).</li>
  * </ol>
- * Folder layout: cards/&lt;set&gt;/&lt;leaf&gt;.png and packs/&lt;set&gt;/&lt;sealed|riped&gt;_&lt;name&gt;.png.
+ * Folder layout: cards/&lt;set&gt;/&lt;leaf&gt;.png, packs/&lt;set&gt;/&lt;sealed|riped&gt;_&lt;name&gt;.png and (art:) products/&lt;set&gt;/&lt;key&gt;.png.
  */
 public final class ImageSources {
     /**
@@ -66,6 +68,18 @@ public final class ImageSources {
         return gameDir().resolve("masterball").resolve("images");
     }
 
+    /** art: &lt;game&gt;/masterball/art (OfficialArt's download cache). */
+    public static Path artCacheDir() {
+        return OfficialArt.cacheDir();
+    }
+
+    /** art: kinds with a per-set listing (index slots per folder). */
+    private static final java.util.List<String> KINDS = java.util.List.of("cards", "packs", "products");
+
+    private static int kindIndex(String kind) {
+        return KINDS.indexOf(kind);
+    }
+
     /** resourcepacks/PKMNTCGART/assets/masterball/textures (ImageDownloader). */
     public static Path artPackTextures() {
         return ImageDownloader.texturesDir();
@@ -88,6 +102,7 @@ public final class ImageSources {
     private static Sources build() {
         List<Path> folders = new ArrayList<>();
         if (!artPackHidden) folders.add(artPackTextures());
+        folders.add(artCacheDir()); // art: second, after an installed PKMNTCGART bundle
         folders.add(cacheDir());
         String cfg = ApiConfig.INSTANCE.imageFolder;
         if (cfg != null && !cfg.isBlank()) folders.add(gameDir().resolve(cfg.trim()));
@@ -108,7 +123,7 @@ public final class ImageSources {
         }
         MasterballApi.LOGGER.info("Card images: folders {}, {} ScalperTCG resource packs", folders, legacyZips.size());
         List<Map<String, Listing>> index = new ArrayList<>();
-        for (int i = 0; i < folders.size() * 2; i++) index.add(new ConcurrentHashMap<>());
+        for (int i = 0; i < folders.size() * KINDS.size(); i++) index.add(new ConcurrentHashMap<>());
         return new Sources(List.copyOf(folders), List.copyOf(legacyZips), List.copyOf(index));
     }
 
@@ -161,11 +176,11 @@ public final class ImageSources {
      * (case-insensitive on Windows, not on Linux), so the answer stays the same everywhere.
      */
     private static boolean inFolder(Sources s, int folder, Path dir, String kind, String rel) {
-        int k = "cards".equals(kind) ? 0 : "packs".equals(kind) ? 1 : -1;
+        int k = kindIndex(kind);
         int slash = rel.indexOf('/');
         if (k < 0 || slash <= 0 || slash == rel.length() - 1 || rel.indexOf('/', slash + 1) >= 0) return Files.isRegularFile(resolve(dir, kind, rel));
         String set = rel.substring(0, slash), name = rel.substring(slash + 1);
-        Listing l = s.index().get(folder * 2 + k).computeIfAbsent(set, x -> listing(dir.resolve(kind).resolve(x)));
+        Listing l = s.index().get(folder * KINDS.size() + k).computeIfAbsent(set, x -> listing(dir.resolve(kind).resolve(x)));
         if (l == UNLISTED) return Files.isRegularFile(resolve(dir, kind, rel));
         if (l.exact().contains(name)) return true;
         return l.lower().contains(name.toLowerCase(Locale.ROOT)) && Files.isRegularFile(resolve(dir, kind, rel));
@@ -173,7 +188,8 @@ public final class ImageSources {
 
     private static Listing listing(Path setDir) {
         if (!Files.isDirectory(setDir)) return EMPTY;
-        Set<String> exact = new HashSet<>(), lower = new HashSet<>();
+        // art: concurrent sets, so noteAdded can add a downloaded file to a listing other threads read
+        Set<String> exact = ConcurrentHashMap.newKeySet(), lower = ConcurrentHashMap.newKeySet();
         try (java.nio.file.DirectoryStream<Path> ds = Files.newDirectoryStream(setDir)) {
             for (Path p : ds) {
                 if (!Files.isRegularFile(p)) continue;
@@ -192,7 +208,58 @@ public final class ImageSources {
         return gameDir().resolve("masterball").resolve("cache").resolve(String.valueOf(ImageResourcePack.MAX_HEIGHT)).resolve(kind).resolve(rel);
     }
 
+    /**
+     * 1.2.2: is the image in a source other than the download cache (an installed PKMNTCGART, masterball/images, the
+     * player's own folder or a legacy pack)? Those are images the player already has: OfficialArt does not fetch them again.
+     */
+    public static boolean hasElsewhere(String kind, String rel) {
+        Sources s = init();
+        Path art = artCacheDir();
+        for (int i = 0; i < s.folders().size(); i++) {
+            Path dir = s.folders().get(i);
+            if (!dir.equals(art) && inFolder(s, i, dir, kind, rel)) return true;
+        }
+        if (s.legacyZips().isEmpty()) return false;
+        String legacy = "assets/cobbletcg/texturas/" + (kind.equals("cards") ? "cards" : "sobres") + "/" + rel;
+        for (ZipFile z : s.legacyZips()) if (z.getEntry(legacy) != null) return true;
+        return false;
+    }
+
     public static boolean has(String kind, String rel) {
         return find(kind, rel) != null;
+    }
+
+    /**
+     * art: OfficialArt wrote &lt;art cache&gt;/&lt;kind&gt;/&lt;rel&gt;: add it to that folder's listing (no full refresh). If the art
+     * folder was not a source yet (it did not exist when the sources were built), the sources are rebuilt once.
+     */
+    public static void noteAdded(String kind, String rel) {
+        noteAdded(kind, rel, true);
+    }
+
+    /**
+     * art: mayRefresh false = any thread (OfficialArt's art threads, right after the write): listings are updated or dropped
+     * (concurrent maps and sets); a needed full rebuild is left to the render-thread call.
+     */
+    public static void noteAdded(String kind, String rel, boolean mayRefresh) {
+        Sources s = sources;
+        if (s == null) return; // built lazily on the next lookup, with the file in it
+        int folder = s.folders().indexOf(artCacheDir());
+        if (folder < 0) {
+            if (mayRefresh) refresh();
+            return;
+        }
+        int k = kindIndex(kind), slash = rel.indexOf('/');
+        if (k < 0 || slash <= 0) return;
+        String set = rel.substring(0, slash), name = rel.substring(slash + 1);
+        Map<String, Listing> idx = s.index().get(folder * KINDS.size() + k);
+        Listing l = idx.get(set);
+        if (l == null) return; // listed on first use, with the file in it
+        if (l == EMPTY || l == UNLISTED) {
+            idx.remove(set, l); // list again on next use (concurrent map: any thread)
+            return;
+        }
+        l.exact().add(name);
+        l.lower().add(name.toLowerCase(Locale.ROOT));
     }
 }

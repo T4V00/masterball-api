@@ -44,7 +44,8 @@ EXTRA = ROOT.parent / "tcgshop/common/src/main/resources/data/tcgshop/tcgshop_pr
 RAW = ROOT / "tools/rarity_raw.json"
 # Extra groups with other print runs of the same set (Base Set Shadowless has 1st Edition and Shadowless).
 PRINT_GROUPS = {"BS": [1663]}
-# TCG Pocket (digital only) is not in the game since 0.9: skipped even if still in an old catalog
+# API 1.0: the purged 0.8 Pocket ids (CardCatalog.REMOVED_SETS). The new tcgp_* sets ("pocket": true) are skipped
+# because TCGplayer has no Pocket products; their rarities come from tools/gen_catalog_v2.py.
 POCKET_SETS = {"gapex", "misland", "mrising", "cblaze"}
 HIGH = {"Ultra Rare", "Secret Rare", "Special Illustration Rare", "Illustration Rare", "Hyper Rare", "Mega Hyper Rare",
         "Shiny Rare", "Shiny Ultra Rare", "Mega Attack Rare"}
@@ -112,7 +113,7 @@ def main():
 
     out, set_info, misses, extra_prices = {}, {}, [], {}
     for set_id, s in sorted(catalog.items()):
-        if s.get("pocket") or set_id in POCKET_SETS:
+        if s.get("pocket") or set_id in POCKET_SETS:  # Pocket: no TCGplayer products
             continue
         code, gids = s["code"], s["tcg_groups"]
         info = {"code": code, "name": s["name"], "pocket": s.get("pocket", False), "tcg_group": "", "published": "",

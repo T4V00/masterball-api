@@ -29,6 +29,10 @@ import java.util.Map;
  *       register in item.PackVisibility) in the creative menu and in recipe viewers. Default false: packs are hidden
  *       and are obtained by playing or via command (they still work).</li>
  *   <li>cardArt: "original" (default) or "official" card faces and back on this client (see client.art.CardArt).</li>
+ *   <li>art: officialArt: may the client download the official card / pack / product art on demand from public image
+ *       CDNs (client.images.OfficialArt)? "ask" (default: off until the player answers), "all", "sets" (only
+ *       officialArtSets) or "off". officialArtProducts: include booster pack and sealed product photos (default true).
+ *       officialArtCacheMB: disk cap of &lt;game&gt;/masterball/art in MB (default 16384, or 2048 with little free space; 0 = no cap).</li>
  *   <li>registryAudit (0.4.0): run the read-only registry consistency check (diag.RegistryAudit) once on server start
  *       and once on the client after loading, logging registries with empty / duplicate raw ids. Default true.</li>
  * </ul>
@@ -56,6 +60,20 @@ public final class ApiConfig {
      * Changed in game from MasterBall Traders Co.'s options screen (client.art.CardArt).
      */
     public String cardArt = "original";
+    /**
+     * art: "ask" | "all" | "sets" | "off" (client.images.OfficialArt.Consent). null in files written before it existed:
+     * {@link #sanitize} migrates it from officialArtPrompt ("yes" or an installed PKMNTCGART = "all", "no" = "off").
+     */
+    public String officialArt = null;
+    /** art: set ids downloaded in "sets" mode. */
+    public java.util.List<String> officialArtSets = new java.util.ArrayList<>();
+    /** art: booster pack and sealed product photos are downloaded too when official art is on. */
+    public boolean officialArtProducts = true;
+    /** art: cap of the official art cache in MB (0 = no cap). Whole sets are removed, least recently used first. */
+    public int officialArtCacheMB = OLD_CACHE_MB;
+    /** 1.2.2: the cap was raised once from the old default (null = not looked at yet); a cap chosen afterwards is never changed. */
+    public Boolean officialArtCacheRaised = null;
+    private static final int OLD_CACHE_MB = 2048, CACHE_MB = 16384;
     /** 0.4.0: true (default) = diag.RegistryAudit logs registry holes / duplicate ids once on server start and once on the client. */
     public boolean registryAudit = true;
 
@@ -104,9 +122,35 @@ public final class ApiConfig {
         if (officialArtPrompt == null || officialArtPrompt.isBlank()) officialArtPrompt = "ask";
         if (imageFolder == null) imageFolder = "";
         if (cardArt == null || cardArt.isBlank()) cardArt = "original";
+        // art: official art consent, migrated once from the old bundle prompt
+        if (officialArt == null || officialArt.isBlank()) {
+            boolean bundle;
+            try {
+                bundle = Files.isDirectory(Platform.INSTANCE.gameDir().resolve("resourcepacks").resolve("PKMNTCGART"));
+            } catch (Exception e) {
+                bundle = false;
+            }
+            officialArt = "yes".equalsIgnoreCase(officialArtPrompt) || bundle ? "all" : "no".equalsIgnoreCase(officialArtPrompt) ? "off" : "ask";
+        }
+        officialArt = officialArt.trim().toLowerCase(java.util.Locale.ROOT);
+        if (!java.util.List.of("ask", "all", "sets", "off").contains(officialArt)) officialArt = "ask";
+        if (officialArtSets == null) officialArtSets = new java.util.ArrayList<>();
+        officialArtSets.removeIf(s -> s == null || s.isBlank());
+        if (officialArtCacheMB < 0) officialArtCacheMB = 0;
+        // 1.2.2: every set together is about 11 GB: with the old 2 GB, sets were deleted and downloaded over and over
+        if (officialArtCacheRaised == null) {
+            long free;
+            try {
+                free = Files.getFileStore(Platform.INSTANCE.gameDir()).getUsableSpace();
+            } catch (Exception e) {
+                free = 0;
+            }
+            if (officialArtCacheMB == OLD_CACHE_MB && free > 2L * CACHE_MB * 1024 * 1024) officialArtCacheMB = CACHE_MB;
+            officialArtCacheRaised = true;
+        }
         Map<String, String> h = new LinkedHashMap<>();
-        h.put("manifestUrl", "Address of the official art manifest. Empty = the default release.");
-        h.put("officialArtPrompt", "Answer to \"download the official card art?\": ask (ask again), yes or no.");
+        h.put("manifestUrl", "Legacy (art: no longer used): address of the old art bundle manifest.");
+        h.put("officialArtPrompt", "Legacy (art: replaced by officialArt): answer to the old 3 GB bundle question.");
         h.put("autoDownload", "Ignored (kept so old files load): nothing is downloaded without the player's consent.");
         h.put("imageFolder", "Folder with card/pack images downloaded by hand. Empty = look in masterball/images inside the game folder.");
         h.put("useScalperResourcePacks", "true = missing images are also looked for in the CobbleTCG_ResourcePack*.zip files of the resourcepacks folder.");
@@ -117,6 +161,12 @@ public final class ApiConfig {
                 + "Recipe viewers pick the change up after a restart or /reload. On a server, the server's file decides the recipe-viewer tag, "
                 + "but the creative menu and the REI plugin use this client's file.");
         h.put("cardArt", "Card art on this client: original (default) or official (the downloaded art).");
+        h.put("officialArt", "Official card, pack and product art, downloaded on demand from public image sites (TCGdex, pokemontcg.io, "
+                + "TCGplayer, Limitless) into masterball/art, per set as you view it: ask (default, off until you answer), all, "
+                + "sets (only officialArtSets) or off. Nothing is downloaded without your consent; no images ship with the mod.");
+        h.put("officialArtSets", "Set ids downloaded when officialArt is \"sets\" (also chosen in the Official art screen).");
+        h.put("officialArtProducts", "true (default) = booster pack and sealed product photos are downloaded too.");
+        h.put("officialArtCacheMB", "Disk cap of masterball/art in MB (default 16384, or 2048 on a drive with little free space; 0 = no cap): least recently viewed sets are removed first.");
         h.put("registryAudit", "true (default) = once on server start and once on the client after loading, check every game registry (read-only) "
                 + "and log ERROR lines naming registries with empty raw ids, duplicate values/keys or ids left out of the client sync map, "
                 + "with the mod namespaces involved (finds the mod behind 'crash when leaving a server' registry-sync errors). false = skip it.");

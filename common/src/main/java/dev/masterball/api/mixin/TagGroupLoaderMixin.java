@@ -43,8 +43,9 @@ public abstract class TagGroupLoaderMixin {
         // copy: the list may come from a datapack and we do not know whether it is mutable
         List<TagLoader.EntryWithSource> list = new ArrayList<>(tags.getOrDefault(MASTERBALL$HIDDEN, List.of()));
         if (cards)
-            for (Item card : CardItems.cards())
-                list.add(new TagLoader.EntryWithSource(TagEntry.element(BuiltInRegistries.ITEM.getKey(card)), "masterball-api (config)"));
+            for (List<Item> l : List.of(CardItems.cards(), CardItems.aliasCards()))
+                for (Item card : l)
+                    list.add(new TagLoader.EntryWithSource(TagEntry.element(BuiltInRegistries.ITEM.getKey(card)), "masterball-api (config)"));
         if (packs)
             for (Item pack : PackVisibility.allPacks())
                 list.add(new TagLoader.EntryWithSource(TagEntry.element(BuiltInRegistries.ITEM.getKey(pack)), "masterball-api (config)"));

@@ -51,29 +51,12 @@ jtogether/jtg191	Zorua ETB	-> promo
 mew151/mew040	Wigglytuffex ex	-> double_rare
 paldeanevolved/pal172	Boss's Orders [Ghetsis]	-> common
 pflames/pfl132	MA Charizard X ex UPC	-> promo
-porder/por080	Spewpa	-> common
-porder/por082	Rowlet	-> common
-porder/por084	Decidueye ex	-> double_rare
-porder/por086	Talonflame	-> common
-porder/por088	Salazzle ex	-> double_rare
 rclash/rcl172	Horror Psychic Energy	-> common
 rclash/rcl173	Speed Lightning Energy	-> common
 rrivals/rir103	Alakazam 4 LV.X	-> holo_rare
 rrivals/rir106	Gallade 4 LV.X	-> holo_rare
 rrivals/rir108	Infernape 4 LV.X	-> holo_rare
-rskies/ros078	Shaymin EX	-> ultra_rare
-rskies/ros082	Unfezant	-> double_rare
-rskies/ros096	Wally	-> common
-rskies/ros098	Winona	-> common
-rskies/ros100	Thundurus EX	-> ultra_rare
-rskies/ros101	Gallade EX	-> ultra_rare
-rskies/ros102	Mega Gallade EX	-> ultra_rare
-rskies/ros103	Latios EX	-> ultra_rare
-rskies/ros104	Mega Latios EX	-> ultra_rare
-rskies/ros105	Hydreigon EX	-> ultra_rare
-rskies/ros106	Rayquaza EX	-> ultra_rare
-rskies/ros107	Mega Rayquaza EX	-> ultra_rare
-rskies/ros108	Shaymin EX	-> ultra_rare
+rskies/ros078	Shaymin EX	-> rare_holo_ex
 smoon/sum169	Espeon GX	-> ultra_rare
 smoon/sum170	Umbreon GX	-> ultra_rare
 ubounds/unb183	Pokégear 3.0	-> common

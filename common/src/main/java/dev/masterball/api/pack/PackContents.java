@@ -61,6 +61,11 @@ import net.minecraft.world.item.ItemStack;
  * Mysterious Treasures: its single Ultra Rare + its Lv.X + its Holo Rares.
  * <p>
  * Each card can come out with a print variant ({@link PrintVariant#roll}). Promos do not appear in packs.
+ *
+ * <h2>TCG Pocket sets (API 1.0)</h2>
+ * Everything above is for physical sets. Pocket sets ({@code pocket: true}) follow the real game's per-slot tables
+ * instead (data/masterball/pack/pocket_rates.json, see the section at the end): {@link #rollTier(String, RandomSource)}
+ * picks regular / "+1" / Rare Pack by the set's rates and {@link #open} fills the table's slots (4-6 cards).
  */
 public final class PackContents {
     /** ACTUAL pull odds of a sealed pack: semi-god and god chance used by {@link #rollTier} (1 in 125 and, since 0.3.1, 1 in 100). */
@@ -165,8 +170,33 @@ public final class PackContents {
         return x < GOD_CHANCE ? 3 : x < GOD_CHANCE + SEMIGOD_CHANCE ? 2 : 1;
     }
 
-    /** The 5 cards of an opened pack of that set and type (1-3), with their print variant. */
+    /**
+     * API 1.0: opened pack type for a sealed pack OF THAT SET. Physical sets: same as {@link #rollTier(RandomSource)}.
+     * TCG Pocket sets: the set's own pack-type rates from pocket_rates.json (1 regular, 2 "+1" pack, 3 Rare Pack incl.
+     * the Themed Rare Pack). Callers that know the set should use this one.
+     */
+    public static int rollTier(String set, RandomSource r) {
+        PocketSet ps = pocket(set);
+        if (ps == null) return rollTier(r);
+        double x = r.nextDouble() * ps.totalRate;
+        if (x < ps.godRate) return 3;
+        if (x < ps.godRate + ps.plus1Rate) return 2;
+        return 1;
+    }
+
+    /**
+     * The cards of an opened pack of that set and type (1-3): 5 for physical sets, with their print variant.
+     * API 1.0: TCG Pocket sets follow their pull-rate table (pocket_rates.json): regular pack 5 cards (Deluxe 4),
+     * type 2 = "+1" pack (6 cards, Deluxe 5; a set without "+1" packs opens a regular one), type 3 = Rare Pack. No print
+     * variants for Pocket cards.
+     */
     public static List<ItemStack> open(String set, int tier, RandomSource r) {
+        PocketSet ps = pocket(set);
+        if (ps != null) {
+            List<ItemStack> out = new ArrayList<>();
+            for (Item it : openPocket(ps, tier, r)) out.add(new ItemStack(it));
+            return out;
+        }
         Pools p = pools(set);
         List<ItemStack> out = new ArrayList<>();
         if (p == null || p.all.isEmpty()) return out;
@@ -194,12 +224,15 @@ public final class PackContents {
      * the documented fallback (their highest rarities). Also false if the set does not exist.
      */
     public static boolean godIsFullArt(String set) {
+        if (pocket(set) != null) return false; // API 1.0: Pocket Rare Packs follow their table, not the full-art rule
         Pools p = pools(set);
         return p != null && p.godFullArt;
     }
 
-    /** Every card a god pack of that set can contain (empty if the set does not exist). */
+    /** Every card a god pack of that set can contain (empty if the set does not exist). Pocket: its Rare Pack cards. */
     public static List<Item> godCards(String set) {
+        PocketSet ps = pocket(set);
+        if (ps != null) return ps.godCards;
         Pools p = pools(set);
         return p == null ? List.of() : p.godCards;
     }
@@ -269,6 +302,8 @@ public final class PackContents {
 
     private static double expectedValue(String set, java.util.function.ToDoubleFunction<ResourceLocation> usd,
                                         W[] basicT, W[] midT, W[] luckT, W[] semiT, double semiChance, double godChance) {
+        PocketSet ps = pocket(set);
+        if (ps != null) return pocketExpectedValue(ps, usd); // API 1.0: Pocket pricing = its real pull table
         Pools p = pools(set);
         if (p == null || p.all.isEmpty()) return 0;
         Map<List<Item>, Double> mean = new HashMap<>();
@@ -313,12 +348,18 @@ public final class PackContents {
             Map<Rarity.Family, List<Item>> byF = new EnumMap<>(Rarity.Family.class);
             Map<Rarity.Family, List<Item>> fullArt = new EnumMap<>(Rarity.Family.class);
             List<Item> all = new ArrayList<>();
+            // API 1.0: promo-only sets (black star promos, McDonald's...) have no packs of their own, so their promos
+            // fill them; in a regular set the odd promo still never comes out of a pack
+            int promos = 0;
+            for (String leaf : info.cards().keySet())
+                if (Rarity.of(ResourceLocation.fromNamespaceAndPath(CardInfo.NS, s + "/cards/" + leaf)) == Rarity.PROMO) promos++;
+            boolean promoSet = promos * 2 >= info.cards().size();
             for (String leaf : info.cards().keySet()) {
                 ResourceLocation id = ResourceLocation.fromNamespaceAndPath(CardInfo.NS, s + "/cards/" + leaf);
                 Item it = CardInfo.item(id);
                 if (it == null) continue;
                 Rarity r = Rarity.of(id);
-                if (r == Rarity.PROMO) continue;
+                if (r == Rarity.PROMO && !promoSet) continue;
                 byR.computeIfAbsent(r, k -> new ArrayList<>()).add(it);
                 byF.computeIfAbsent(r.family, k -> new ArrayList<>()).add(it);
                 all.add(it);
@@ -367,5 +408,223 @@ public final class PackContents {
         if (!out.isEmpty()) return out;
         List<Item> rare = byF.getOrDefault(Rarity.Family.RARE, List.of());
         return rare.isEmpty() ? all : rare;
+    }
+
+    // ================================================================================================================
+    // API 1.0: TCG Pocket packs
+    // ================================================================================================================
+    // data/masterball/pack/pocket_rates.json (tools/gen_pocket_rates.py, from flibustier/pokemon-tcg-pocket-database
+    // pullRates.json, MIT): per Pocket expansion code, the pack types ("regular", "plus1", "rare", "themed_rare") with
+    // their appearance rate (%) and per-slot rarity odds (%). The number of slots is the pack size (5; "+1" 6; Deluxe
+    // A4b/B4b 4 and 5). Sets missing from the table (C1, C2, SP1, the promo sets) use its "fallback" code (B4).
+    // A rarity the set has no card of hands its weight to the set's closest rarity at or below its rank (else the
+    // closest above), so a set never gets rarer pulls than its table.
+
+    /** Pack types of pocket_rates.json, in table order. */
+    public static final List<String> POCKET_PACK_TYPES = List.of("regular", "plus1", "rare", "themed_rare");
+    private static final String POCKET_RATES = "data/masterball/pack/pocket_rates.json";
+
+    /** One pack type of a Pocket table: appearance rate (%) and per-slot rarity odds (%). */
+    public record PocketPackTable(String type, double rate, List<Map<Rarity, Double>> slots) {}
+
+    /** One pack type of a Pocket set, resolved to the set's cards; effective = the per-slot odds after the fallbacks. */
+    private record PocketPack(PocketPackTable table, List<Map<Rarity, Double>> effective, List<Map<List<Item>, Double>> slots) {}
+
+    private record PocketSet(String set, String tableCode, Map<String, PocketPack> packs, double totalRate, double godRate,
+                             double plus1Rate, List<Item> godCards) {}
+
+    private static Map<String, Map<String, PocketPackTable>> pocketRates;
+    private static String pocketFallback = "B4";
+    private static final Map<String, java.util.Optional<PocketSet>> POCKET = new HashMap<>();
+
+    private static synchronized Map<String, Map<String, PocketPackTable>> pocketRates() {
+        if (pocketRates != null) return pocketRates;
+        Map<String, Map<String, PocketPackTable>> out = new LinkedHashMap<>();
+        try (java.io.InputStream in = PackContents.class.getClassLoader().getResourceAsStream(POCKET_RATES)) {
+            if (in == null) throw new IllegalStateException("missing " + POCKET_RATES);
+            com.google.gson.JsonObject root = com.google.gson.JsonParser.parseReader(
+                    new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+            if (root.has("fallback")) pocketFallback = root.get("fallback").getAsString();
+            for (Map.Entry<String, com.google.gson.JsonElement> s : root.getAsJsonObject("sets").entrySet()) {
+                Map<String, PocketPackTable> types = new LinkedHashMap<>();
+                for (Map.Entry<String, com.google.gson.JsonElement> t : s.getValue().getAsJsonObject().entrySet()) {
+                    com.google.gson.JsonObject o = t.getValue().getAsJsonObject();
+                    List<Map<Rarity, Double>> slots = new ArrayList<>();
+                    for (com.google.gson.JsonElement slot : o.getAsJsonArray("slots")) {
+                        Map<Rarity, Double> m = new LinkedHashMap<>();
+                        for (Map.Entry<String, com.google.gson.JsonElement> x : slot.getAsJsonObject().entrySet()) {
+                            Rarity r = Rarity.byKey(x.getKey());
+                            if (r == Rarity.UNKNOWN) throw new IllegalStateException(s.getKey() + "/" + t.getKey() + ": unknown rarity " + x.getKey());
+                            m.merge(r, x.getValue().getAsDouble(), Double::sum);
+                        }
+                        slots.add(Collections.unmodifiableMap(m));
+                    }
+                    types.put(t.getKey(), new PocketPackTable(t.getKey(), o.get("rate").getAsDouble(), List.copyOf(slots)));
+                }
+                out.put(s.getKey(), Collections.unmodifiableMap(types));
+            }
+        } catch (Exception e) {
+            dev.masterball.api.MasterballApi.LOGGER.error("Could not read the TCG Pocket pull rates", e);
+        }
+        pocketRates = Collections.unmodifiableMap(out);
+        return pocketRates;
+    }
+
+    /** The embedded Pocket pull-rate tables: expansion code (e.g. "A1", "B2b") -> pack type -> table. */
+    public static Map<String, Map<String, PocketPackTable>> pocketTables() {
+        return pocketRates();
+    }
+
+    /** Code of the table used when a Pocket set is missing from pocket_rates.json ("B4"). */
+    public static String pocketFallbackCode() {
+        pocketRates();
+        return pocketFallback;
+    }
+
+    /** Is that set a TCG Pocket set (catalog "pocket": true)? */
+    public static boolean isPocket(String set) {
+        CardCatalog.SetInfo info = CardCatalog.set(set);
+        return info != null && info.pocket();
+    }
+
+    /**
+     * Table code a Pocket set uses: the catalog code or the id without "tcgp_" when the table has it (case-insensitive),
+     * else {@link #pocketFallbackCode()}. Null for physical and unknown sets.
+     */
+    @org.jetbrains.annotations.Nullable
+    public static String pocketTableCode(String set) {
+        CardCatalog.SetInfo info = CardCatalog.set(set);
+        if (info == null || !info.pocket()) return null;
+        Map<String, Map<String, PocketPackTable>> rates = pocketRates();
+        String bare = set.startsWith("tcgp_") ? set.substring(5) : set;
+        for (String code : rates.keySet())
+            if (code.equalsIgnoreCase(info.code()) || code.equalsIgnoreCase(bare)) return code;
+        return pocketFallback;
+    }
+
+    /** Appearance rate (%) of each pack type of a Pocket set (empty for physical sets). */
+    public static Map<String, Double> pocketTypeRates(String set) {
+        PocketSet ps = pocket(set);
+        if (ps == null) return Map.of();
+        Map<String, Double> out = new LinkedHashMap<>();
+        for (Map.Entry<String, PocketPack> e : ps.packs.entrySet()) out.put(e.getKey(), e.getValue().table.rate());
+        return out;
+    }
+
+    /**
+     * Effective per-slot rarity odds (%) of one pack type of a Pocket set: the table's odds after moving the weight of
+     * rarities the set has no card of (see the section comment). Empty if the set or type does not exist.
+     */
+    public static List<Map<Rarity, Double>> pocketSlots(String set, String type) {
+        PocketSet ps = pocket(set);
+        PocketPack pp = ps == null ? null : ps.packs.get(type);
+        return pp == null ? List.of() : pp.effective;
+    }
+
+    /** Pack type an opened Pocket pack of that tier draws from (for tier 3, the caller picks rare vs themed_rare). */
+    private static PocketPack pocketPack(PocketSet ps, int tier, RandomSource r) {
+        if (tier == 3) {
+            PocketPack rare = ps.packs.get("rare"), themed = ps.packs.get("themed_rare");
+            if (themed == null || rare == null) return rare != null ? rare : ps.packs.get("regular");
+            double t = rare.table.rate() + themed.table.rate();
+            return r.nextDouble() * t < themed.table.rate() ? themed : rare;
+        }
+        if (tier == 2 && ps.packs.containsKey("plus1")) return ps.packs.get("plus1");
+        return ps.packs.get("regular");
+    }
+
+    /** Card items of one opened Pocket pack (no ItemStacks: selftests run millions of these). Empty for physical sets. */
+    public static List<Item> openPocketItems(String set, int tier, RandomSource r) {
+        PocketSet ps = pocket(set);
+        return ps == null ? List.of() : openPocket(ps, tier, r);
+    }
+
+    private static List<Item> openPocket(PocketSet ps, int tier, RandomSource r) {
+        PocketPack pp = pocketPack(ps, tier, r);
+        if (pp == null) return List.of();
+        List<Item> out = new ArrayList<>(pp.slots.size());
+        for (Map<List<Item>, Double> slot : pp.slots) if (!slot.isEmpty()) out.add(pick(slot, r));
+        return out;
+    }
+
+    private static double pocketExpectedValue(PocketSet ps, java.util.function.ToDoubleFunction<ResourceLocation> usd) {
+        Map<List<Item>, Double> mean = new HashMap<>();
+        double v = 0;
+        for (PocketPack pp : ps.packs.values()) {
+            double pack = 0;
+            for (Map<List<Item>, Double> slot : pp.slots) {
+                double total = 0;
+                for (double x : slot.values()) total += x;
+                if (total <= 0) continue;
+                for (Map.Entry<List<Item>, Double> e : slot.entrySet()) {
+                    double m = mean.computeIfAbsent(e.getKey(), l -> {
+                        double sum = 0;
+                        for (Item it : l) sum += usd.applyAsDouble(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(it));
+                        return sum / l.size();
+                    });
+                    pack += e.getValue() / total * m;
+                }
+            }
+            v += pp.table.rate() / ps.totalRate * pack;
+        }
+        return v;
+    }
+
+    @org.jetbrains.annotations.Nullable
+    private static synchronized PocketSet pocket(String set) {
+        return POCKET.computeIfAbsent(set, s -> java.util.Optional.ofNullable(buildPocket(s))).orElse(null);
+    }
+
+    @org.jetbrains.annotations.Nullable
+    private static PocketSet buildPocket(String set) {
+        String code = pocketTableCode(set);
+        if (code == null) return null;
+        Map<String, PocketPackTable> table = pocketRates().get(code);
+        Pools p = pools(set);
+        Map<String, PocketPack> packs = new LinkedHashMap<>();
+        double total = 0, god = 0, plus1 = 0;
+        java.util.Set<Item> godCards = new java.util.LinkedHashSet<>();
+        if (table != null && p != null && !p.all.isEmpty()) {
+            List<Rarity> present = new ArrayList<>();
+            for (Map.Entry<Rarity, List<Item>> e : p.byRarity.entrySet()) if (!e.getValue().isEmpty()) present.add(e.getKey());
+            for (String type : POCKET_PACK_TYPES) {
+                PocketPackTable t = table.get(type);
+                if (t == null) continue;
+                List<Map<Rarity, Double>> eff = new ArrayList<>();
+                List<Map<List<Item>, Double>> slots = new ArrayList<>();
+                for (Map<Rarity, Double> slot : t.slots()) {
+                    Map<Rarity, Double> e = new LinkedHashMap<>();
+                    for (Map.Entry<Rarity, Double> w : slot.entrySet()) e.merge(pocketTarget(w.getKey(), present), w.getValue(), Double::sum);
+                    Map<List<Item>, Double> items = new LinkedHashMap<>();
+                    for (Map.Entry<Rarity, Double> w : e.entrySet()) {
+                        List<Item> l = p.byRarity.get(w.getKey());
+                        items.merge(l, w.getValue(), Double::sum);
+                        if (type.equals("rare") || type.equals("themed_rare")) godCards.addAll(l);
+                    }
+                    eff.add(Collections.unmodifiableMap(e));
+                    slots.add(Collections.unmodifiableMap(items));
+                }
+                packs.put(type, new PocketPack(t, List.copyOf(eff), List.copyOf(slots)));
+                total += t.rate();
+                if (type.equals("rare") || type.equals("themed_rare")) god += t.rate();
+                if (type.equals("plus1")) plus1 += t.rate();
+            }
+        }
+        return new PocketSet(set, code, Collections.unmodifiableMap(packs), total <= 0 ? 1 : total, god, plus1, List.copyOf(godCards));
+    }
+
+    /** Rarity that takes a table rarity's weight in a set: itself if present, else the closest present rank at or below, else above. */
+    private static Rarity pocketTarget(Rarity want, List<Rarity> present) {
+        if (present.contains(want)) return want;
+        Rarity below = null, above = null;
+        for (Rarity r : present) {
+            if (r == Rarity.UNKNOWN) continue;
+            if (r.rank <= want.rank) {
+                if (below == null || r.rank > below.rank || r.rank == below.rank && r.isPocket() && !below.isPocket()) below = r;
+            } else if (above == null || r.rank < above.rank || r.rank == above.rank && r.isPocket() && !above.isPocket()) above = r;
+        }
+        if (below != null) return below;
+        if (above != null) return above;
+        return present.get(0); // only UNKNOWN-rarity cards
     }
 }

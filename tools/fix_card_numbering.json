@@ -1,0 +1,6 @@
+{
+ "source": "tools/fix_card_numbering.py: ids whose card data changed (clients re-download their art)",
+ "refresh": {
+  "2026-12-21": []
+ }
+}

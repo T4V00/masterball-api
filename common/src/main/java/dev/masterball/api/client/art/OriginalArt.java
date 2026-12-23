@@ -149,6 +149,7 @@ public final class OriginalArt {
     private static final String[] PAINTER_FILES = {"dev/masterball/api/client/art/OriginalArt.class", "dev/masterball/api/client/art/Canvas.class",
             "dev/masterball/api/client/art/PixelFont.class", "dev/masterball/api/client/art/PixelFont$Glyph.class",
             "dev/masterball/api/client/art/Silhouette.class", "dev/masterball/api/client/art/Silhouette$Body.class",
+            "dev/masterball/api/client/art/EnergyGlyphs.class", // 2.2.0: Energy orb symbols
             "data/masterball/cards/art.json", "data/masterball/cards/catalog.json"};
     private static final Object DISK_LOCK = new Object();
     /** Face writes failing in a row before the prewarm gives up (read-only folder, full disk). */
@@ -472,11 +473,17 @@ public final class OriginalArt {
         String foot = (setCode + " " + number).trim();
         PixelFont.SMALL.draw(c, foot, 10, H - 13, 0xFF3A3A44);
 
-        // rounded corners
-        for (int y = 0; y < 5; y++)
-            for (int x = 0; x < 5; x++) {
-                float dx = 5 - (x + 0.5f), dy = 5 - (y + 0.5f);
-                if (dx * dx + dy * dy > 25) {
+        // 2.2.0: TCG Pocket cards are digital: no printed border (the panel colour runs to a thin silver-cyan rim), rounder
+        // corners and the Pocket rarity symbols at the bottom right
+        boolean pocketCard = info != null && info.pocket();
+        if (pocketCard) pocketFrame(c, pokemon ? tc : 0xFFB9BEC6, set, leaf);
+
+        // rounded corners (2.2.0: radius x1.6 on Pocket cards)
+        int cr = pocketCard ? 8 : 5;
+        for (int y = 0; y < cr; y++)
+            for (int x = 0; x < cr; x++) {
+                float dx = cr - (x + 0.5f), dy = cr - (y + 0.5f);
+                if (dx * dx + dy * dy > cr * cr) {
                     c.put(x, y, 0);
                     c.put(W - 1 - x, y, 0);
                     c.put(x, H - 1 - y, 0);
@@ -484,6 +491,51 @@ public final class OriginalArt {
                 }
             }
         return c;
+    }
+
+    /**
+     * 2.2.0: the Pocket "digital" frame over the printed border: the 5 px band takes a light tint of the panel colour,
+     * then a 1 px navy outline and a 1 px silver-cyan rim; the rarity symbols sit at the bottom right.
+     */
+    private static void pocketFrame(Canvas c, int tint, String set, String leaf) {
+        int band = Canvas.lighten(tint, 0.62f);
+        for (int y = 0; y < H; y++)
+            for (int x = 0; x < W; x++) {
+                if (x >= 5 && x < W - 5 && y >= 5 && y < H - 5) continue;
+                c.put(x, y, Canvas.mix(Canvas.lighten(band, 0.15f), band, y / (float) H));
+            }
+        c.border(0, 0, W, H, 0xFF2A3E66);
+        c.border(1, 1, W - 1, H - 1, 0xFFCFF4FF);
+        c.border(2, 2, W - 2, H - 2, Canvas.alpha(0xFFFFFFFF, 0.5f));
+        dev.masterball.api.card.Rarity r = dev.masterball.api.card.Rarity.of(
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(dev.masterball.api.card.CardInfo.NS, set + "/cards/" + leaf));
+        int n = dev.masterball.api.item.CardItem.pocketSymbolCount(r);
+        if (n == 0) return;
+        String k = r.key;
+        float step = 9f, cy = H - 10.5f, x = W - 12f;
+        // a dark pill behind the symbols so they read on any art
+        int px0 = Math.round(x - step * (n - 1) - 6), px1 = Math.round(x + 6);
+        c.pill(px0, Math.round(cy - 6), px1, Math.round(cy + 6), Canvas.alpha(0xFF0B1330, 0.72f));
+        for (int i = 0; i < n; i++) {
+            float cx = x - step * (n - 1 - i);
+            float[] shape;
+            int fill;
+            if (k.startsWith("pocket_diamond")) {
+                shape = new float[]{cx, cy - 4.5f, cx + 3.6f, cy, cx, cy + 4.5f, cx - 3.6f, cy};
+                fill = 0xFFD6F0FF;
+            } else if (k.startsWith("pocket_star")) {
+                shape = EnergyGlyphs.starAt(cx, cy + 0.4f, 5, 4.6f, 1.9f);
+                fill = 0xFFFFD64A;
+            } else if (k.startsWith("pocket_shiny")) {
+                shape = EnergyGlyphs.starAt(cx, cy, 4, 4.8f, 1.6f);
+                fill = 0xFFFFF0D0;
+            } else {
+                shape = new float[]{cx - 4.5f, cy + 3.5f, cx - 4.5f, cy - 2f, cx - 2f, cy + 0.5f, cx, cy - 4f, cx + 2f, cy + 0.5f,
+                        cx + 4.5f, cy - 2f, cx + 4.5f, cy + 3.5f};
+                fill = 0xFFFFCE3C;
+            }
+            EnergyGlyphs.fillPoly(c, shape, fill);
+        }
     }
 
     /** Card name: big font if it fits, else the small one, else two small lines, else cut with dots. */
@@ -682,7 +734,7 @@ public final class OriginalArt {
      * the energy icon from basic Energy cards (u 0.5 / v 0.4928, radius 0.226 x 0.1625 of the card).
      */
     private static void energy(Canvas c, char type, Random r) {
-        int tc = typeColor(type);
+        int tc = EnergyGlyphs.color(type); // 2.2.0: same colours and symbols as the generated Energy packs
         c.fill(12, 23, W - 12, 178, Canvas.darken(GREY, 0.45f));
         c.gradientV(13, 24, W - 13, 177, Canvas.lighten(tc, 0.7f), Canvas.lighten(tc, 0.3f));
         float cx = 72, cy = 99;
@@ -693,12 +745,8 @@ public final class OriginalArt {
                 if (x > 13 && x < W - 13 && y > 24 && y < 177) c.set(x, y, 0x50FFFFFF);
             }
         }
-        c.disc(cx, cy, 33.5f, Canvas.darken(tc, 0.5f));
-        c.disc(cx, cy, 32, Canvas.darken(tc, 0.15f));
-        c.disc(cx, cy, 29.5f, tc);
-        c.disc(cx - 8, cy - 9, 14, Canvas.alpha(0xFFFFFFFF, 0.22f));
-        boolean light = Canvas.luma(tc) > 190;
-        glyph(c, type, Math.round(cx - 17.5f), Math.round(cy - 17.5f), 5, light ? 0xFF4A4A55 : 0xFFFFFFFF, tc);
+        // 2.2.0: the round Energy logo shared with the Energy packs (EnergyGlyphs), white rim included
+        EnergyGlyphs.emblem(c, cx, cy, 33.5f, type, true);
         String en = label("energy", "ENERGY");
         int w = PixelFont.SMALL.width(en) + 6;
         c.pill(Math.round(cx - w / 2f), 162, Math.round(cx + w / 2f), 171, 0xFF4A4F5A);

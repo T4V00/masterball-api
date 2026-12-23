@@ -2,7 +2,11 @@
 """All MasterBall Traders API texts (assets/masterball/lang/es_es.json and en_us.json, generated in full):
 card, pack and set names (from the catalog; official TCGplayer name where the catalog's does not match),
 rarities (dev.masterball.api.card.Rarity), families, foil patterns, print variants and the image download.
-Usage: python tools/gen_api_lang.py   (after gen_card_catalog.py and fetch_rarities.py)"""
+Usage: python tools/gen_api_lang.py   (after gen_catalog_v2.py and fetch_rarities.py)
+API 1.0: TCG Pocket sets (tcgp_*) get texts too; Spanish names of the sets/cards added by gen_catalog_v2.py come from
+tools/catalog_es_names.json. NOTE: gen_catalog_v2.py already merges those names into the lang files; this script
+rewrites the files in full (dropping keys of gen_api_lang_10c_art.py / 10d_download.py and the series names), so run
+those again afterwards."""
 import json
 from pathlib import Path
 
@@ -13,8 +17,9 @@ R = ROOT / "common/src/main/resources/assets/masterball/lang"
 CATALOG = ROOT / "common/src/main/resources/data/masterball/cards/catalog.json"
 RAW = ROOT / "tools/rarity_raw.json"
 BASE_LANG = ROOT.parent / "tcgshop/common/src/main/resources/assets/tcgshop/lang"  # set names already translated in the base mod
-# TCG Pocket (digital only) is not in the game since 0.9: no texts even if it remains in an old catalog
+# API 1.0: only the purged 0.8 Pocket ids (CardCatalog.REMOVED_SETS) get no texts; the new tcgp_* sets do
 POCKET_SETS = {"gapex", "misland", "mrising", "cblaze"}
+ES_NAMES = ROOT / "tools/catalog_es_names.json"
 
 # key: (es name, es description, en name, en description)
 RARITY = {
@@ -218,18 +223,19 @@ def names(lang):
                     base["tcgshop.set." + k[len("masterball.set."):]] = v
                 elif k.startswith("tcgshop.set."):
                     base[k] = v
+    es = json.loads(ES_NAMES.read_text(encoding="utf-8")) if lang == "es" and ES_NAMES.exists() else {"sets": {}, "cards": {}}
     out = {}
     for set_id, s in cat.items():
-        if s.get("pocket") or set_id in POCKET_SETS:
+        if set_id in POCKET_SETS:  # API 1.0: Pocket sets are back (tcgp_*)
             continue
-        set_name = base.get(f"tcgshop.set.{set_id}", s["name"])
+        set_name = base.get(f"tcgshop.set.{set_id}", es["sets"].get(set_id, s["name"]))
         out[f"masterball.set.{set_id}"] = set_name
         for tier, (es, en) in PACKS.items():
             leaf = ("sealed_" if tier == 0 else f"riped{tier + 1}_") + s["pack"]
             out[f"item.masterball.{set_id}.{leaf}"] = (es if lang == "es" else en) % set_name
         for leaf, c in s["cards"].items():
             r = raw.get(f"{set_id}/{leaf}", {})
-            name = c.get("n")
+            name = es["cards"].get(f"{set_id}/{leaf}") or c.get("n")
             if (not name or r.get("fixed")) and r.get("tcg_name"):
                 name = clean_tcg(r["tcg_name"])
             name = (name or leaf).strip()

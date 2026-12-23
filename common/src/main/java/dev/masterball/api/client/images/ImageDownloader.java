@@ -62,7 +62,12 @@ import net.minecraft.resources.ResourceLocation;
  * only; each zip is deleted once extracted; PKMNTCGART/masterball-art.json records the finished bundles and versions
  * so an interrupted download continues on the next launch (only if the player had said yes); a free-space check;
  * cancel support. A newer manifest version is only offered (status / toast), never downloaded by itself.
+ *
+ * <p>art (2.0 art contract): deprecated. The bundle is no longer offered: {@link #requestDownload()} now turns on the
+ * on-demand official art ({@link OfficialArt}), {@link #shouldPrompt()} is always false and {@link #checkManifest()} does
+ * nothing. An already installed PKMNTCGART keeps being read by {@link ImageSources} and can still be deleted.
  */
+@Deprecated // art: replaced by OfficialArt (on-demand per-set download); kept to read / delete an installed PKMNTCGART
 public final class ImageDownloader {
     /** MISSING is no longer used (0.2.1); kept for compatibility. */
     public enum State { IDLE, CHECKING, DOWNLOADING, EXTRACTING, DONE, MISSING, FAILED, CANCELLED, UNAVAILABLE, DELETING }
@@ -273,12 +278,14 @@ public final class ImageDownloader {
     public static Component overlayStatus() {
         return switch (state()) {
             case CHECKING, DOWNLOADING, EXTRACTING, DELETING, FAILED, UNAVAILABLE -> status();
-            default -> !CardArt.original() && !CardTextures.exists(SAMPLE) ? Component.translatable(K + "overlay.missing") : Component.empty();
+            default -> Component.empty(); // art: missing official images now show generated art while OfficialArt fetches them
         };
     }
 
     /** Should the first-launch question be shown now? (title screen; once per session) */
+    @Deprecated
     public static boolean shouldPrompt() {
+        if (true) return false; // art: the bundle question is gone (OfficialArt.promptIfNeeded asks instead)
         return ready && !promptHandled && !deleting && PROMPT_ASK.equals(prompt()) && !ApiConfig.INSTANCE.manifest().isEmpty()
                 && !isInstalled() && !isRunning();
     }
@@ -304,11 +311,11 @@ public final class ImageDownloader {
      * The player agreed (prompt "Download" or an options button): remembered in the config, then download, resume or
      * update in the background. Render thread.
      */
+    @Deprecated
     public static void requestDownload() {
         promptHandled = true;
-        ApiConfig.INSTANCE.officialArtPrompt = PROMPT_YES;
-        ApiConfig.save();
-        startWorker();
+        // art: the player agreed to official art: turn on the on-demand per-set download instead of the old 3 GB bundle
+        OfficialArt.setConsent(OfficialArt.Consent.ALL);
     }
 
     /** Stops the running download. The .part files are kept, so "Download" resumes later. Render thread. */
@@ -345,7 +352,7 @@ public final class ImageDownloader {
         cancel();
         promptHandled = true;
         ApiConfig.INSTANCE.officialArtPrompt = PROMPT_NO; // they removed it on purpose: do not ask again
-        CardArt.setMode(CardArt.Mode.ORIGINAL);
+        if (!OfficialArt.enabled()) CardArt.setMode(CardArt.Mode.ORIGINAL); // art: on-demand art keeps official mode
         ApiConfig.save();
         deleting = true;
         progress = 0;
@@ -408,6 +415,7 @@ public final class ImageDownloader {
      * Game start: reads what is installed, checks the manifest in the background (only to show the size / offer
      * updates) and resumes a download the player had already agreed to. Never starts a new download by itself.
      */
+    @Deprecated
     public static void start() {
         Thread t = new Thread(ImageDownloader::startup, "MasterBall art startup");
         t.setDaemon(true);
@@ -417,6 +425,11 @@ public final class ImageDownloader {
     private static void startup() {
         installed = readProgress();
         Progress p = installed;
+        if (true) { // art: only read what is installed (for "delete old bundle"); never resume or check the manifest
+            if (p != null && !p.installedVersion.isEmpty()) state = State.DONE;
+            ready = true;
+            return;
+        }
         String answer = prompt();
         if (PROMPT_YES.equals(answer) && p == null) {
             // they said yes before but the folder is gone (deleted by hand, or the download never started): ask again
@@ -435,7 +448,9 @@ public final class ImageDownloader {
     }
 
     /** Reads the manifest in the background if it is not known yet (small JSON; never downloads the art). */
+    @Deprecated
     public static synchronized void checkManifest() {
+        if (true) return; // art: no bundle manifest is fetched any more
         if (checker != null && checker.isAlive()) return;
         long now = System.currentTimeMillis();
         if (manifestStatus == ManifestStatus.OK || ApiConfig.INSTANCE.manifest().isEmpty() || now - lastCheck < 30_000) {

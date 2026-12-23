@@ -102,7 +102,8 @@ def parse_num(n):
     return (m.group(1), int(m.group(2)), int(m.group(4))) if m else None
 
 
-# TCG Pocket (digital only) is not in the game since 0.9: skipped even if still in an old rarity_raw.json
+# API 1.0: only the purged 0.8 Pocket ids (CardCatalog.REMOVED_SETS) are skipped. The new tcgp_* Pocket sets have no
+# TCGplayer data (no rarity_raw entry): their rarities come from tools/gen_catalog_v2.py and are kept by the merge below.
 POCKET_SETS = {"gapex", "misland", "mrising", "cblaze"}
 POCKET_YEAR = {"gapex": 2024, "misland": 2024, "mrising": 2025, "cblaze": 2025}
 
@@ -202,7 +203,7 @@ def classify(short, e, sinfo, old):
 
 def main():
     raw = json.loads(RAW.read_text(encoding="utf-8"))
-    sets = {k: s for k, s in raw["sets"].items() if k not in POCKET_SETS and not s.get("pocket")}
+    sets = {k: s for k, s in raw["sets"].items() if k not in POCKET_SETS and not s.get("pocket")}  # Pocket: no TCGplayer
     cards = {k: e for k, e in raw["cards"].items() if k.split("/")[0] in sets}
     old = {k: e["tag"] for k, e in cards.items() if e.get("tag")}  # ScalperTCG tags, stored in the catalog
     out_cards, out_sets, unmatched = {}, {}, []
@@ -253,6 +254,16 @@ def main():
     ratios = {var: {fam: round(statistics.median(vals), 3) for fam, vals in fams.items() if len(vals) >= 3}
               for var, fams in ratio_samples.items()}
 
+    # API 1.0: keep the entries this run did not produce (tcgp_* Pocket cards and any card without a rarity_raw entry,
+    # written by tools/gen_catalog_v2.py), so a re-run never drops cards of the v2 catalog
+    if OUT.exists():
+        prev = json.loads(OUT.read_text(encoding="utf-8"))
+        for k, e in prev.get("cards", {}).items():
+            if k not in out_cards and k.split("/")[0] not in POCKET_SETS:
+                out_cards[k] = e
+        for k, e in prev.get("sets", {}).items():
+            if k not in out_sets and k not in POCKET_SETS:
+                out_sets[k] = e
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({"source": "TCGplayer via tcgcsv.com (tools/fetch_rarities.py)",
                                "cards": out_cards, "sets": out_sets, "ratios": ratios},

@@ -118794,7 +118794,7 @@
    "card_type": "",
    "variants": {
     "Normal": 0.07,
-    "Reverse Holofoil": 0.17
+    "Reverse Holofoil": 0.18
    },
    "group": 24587
   },
@@ -118810,8 +118810,8 @@
    "number": "002/088",
    "card_type": "",
    "variants": {
-    "Reverse Holofoil": 0.2,
-    "Normal": 0.09
+    "Reverse Holofoil": 0.17,
+    "Normal": 0.07
    },
    "group": 24587
   },
@@ -118821,14 +118821,14 @@
    "no": "3",
    "num": 3,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Shaymin",
    "rarity": "Uncommon",
    "number": "003/088",
    "card_type": "",
    "variants": {
-    "Normal": 0.09,
-    "Reverse Holofoil": 0.19
+    "Normal": 0.14,
+    "Reverse Holofoil": 0.22
    },
    "group": 24587
   },
@@ -118844,8 +118844,8 @@
    "number": "004/088",
    "card_type": "",
    "variants": {
-    "Reverse Holofoil": 0.23,
-    "Normal": 0.11
+    "Reverse Holofoil": 0.17,
+    "Normal": 0.08
    },
    "group": 24587
   },
@@ -118862,7 +118862,7 @@
    "card_type": "",
    "variants": {
     "Normal": 0.1,
-    "Reverse Holofoil": 0.25
+    "Reverse Holofoil": 0.19
    },
    "group": 24587
   },
@@ -118872,14 +118872,14 @@
    "no": "6",
    "num": 6,
    "promo": false,
-   "tag": "common",
+   "tag": "rare",
    "tcg_name": "Serperior",
    "rarity": "Rare",
    "number": "006/088",
    "card_type": "",
    "variants": {
-    "Holofoil": 0.14,
-    "Reverse Holofoil": 0.23
+    "Holofoil": 0.22,
+    "Reverse Holofoil": 0.18
    },
    "group": 24587
   },
@@ -118895,8 +118895,8 @@
    "number": "007/088",
    "card_type": "",
    "variants": {
-    "Normal": 0.1,
-    "Reverse Holofoil": 0.24
+    "Normal": 0.09,
+    "Reverse Holofoil": 0.21
    },
    "group": 24587
   },
@@ -118912,8 +118912,8 @@
    "number": "008/088",
    "card_type": "",
    "variants": {
-    "Reverse Holofoil": 0.24,
-    "Normal": 0.1
+    "Reverse Holofoil": 0.22,
+    "Normal": 0.13
    },
    "group": 24587
   },
@@ -118923,14 +118923,14 @@
    "no": "9",
    "num": 9,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Vivillon",
    "rarity": "Uncommon",
    "number": "009/088",
    "card_type": "",
    "variants": {
-    "Reverse Holofoil": 0.2,
-    "Normal": 0.18
+    "Reverse Holofoil": 0.23,
+    "Normal": 0.08
    },
    "group": 24587
   },
@@ -118946,8 +118946,8 @@
    "number": "010/088",
    "card_type": "",
    "variants": {
-    "Reverse Holofoil": 0.23,
-    "Normal": 0.14
+    "Reverse Holofoil": 0.22,
+    "Normal": 0.09
    },
    "group": 24587
   },
@@ -118963,8 +118963,8 @@
    "number": "011/088",
    "card_type": "",
    "variants": {
-    "Reverse Holofoil": 0.24,
-    "Normal": 0.11
+    "Reverse Holofoil": 0.18,
+    "Normal": 0.17
    },
    "group": 24587
   },
@@ -118996,8 +118996,8 @@
    "number": "013/088",
    "card_type": "",
    "variants": {
-    "Normal": 0.08,
-    "Reverse Holofoil": 0.2
+    "Normal": 0.1,
+    "Reverse Holofoil": 0.23
    },
    "group": 24587
   },
@@ -119007,14 +119007,14 @@
    "no": "14",
    "num": 14,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Talonflame - 014/088",
    "rarity": "Uncommon",
    "number": "014/088",
    "card_type": "",
    "variants": {
-    "Reverse Holofoil": 0.23,
-    "Normal": 0.18
+    "Reverse Holofoil": 0.2,
+    "Normal": 0.11
    },
    "group": 24587
   },
@@ -119030,8 +119030,8 @@
    "number": "015/088",
    "card_type": "",
    "variants": {
-    "Reverse Holofoil": 0.21,
-    "Normal": 0.15
+    "Reverse Holofoil": 0.24,
+    "Normal": 0.11
    },
    "group": 24587
   },
@@ -119047,7 +119047,7 @@
    "number": "016/088",
    "card_type": "",
    "variants": {
-    "Holofoil": 0.45
+    "Holofoil": 0.44
    },
    "group": 24587
   },
@@ -119057,14 +119057,14 @@
    "no": "17",
    "num": 17,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Turtonator",
    "rarity": "Uncommon",
    "number": "017/088",
    "card_type": "",
    "variants": {
-    "Reverse Holofoil": 0.21,
-    "Normal": 0.1
+    "Reverse Holofoil": 0.22,
+    "Normal": 0.07
    },
    "group": 24587
   },
@@ -119081,7 +119081,7 @@
    "card_type": "",
    "variants": {
     "Reverse Holofoil": 0.22,
-    "Normal": 0.11
+    "Normal": 0.1
    },
    "group": 24587
   },
@@ -119091,14 +119091,14 @@
    "no": "19",
    "num": 19,
    "promo": false,
-   "tag": "common",
+   "tag": "rare",
    "tcg_name": "Dewgong",
    "rarity": "Rare",
    "number": "019/088",
    "card_type": "",
    "variants": {
-    "Holofoil": 0.16,
-    "Reverse Holofoil": 0.22
+    "Holofoil": 0.18,
+    "Reverse Holofoil": 0.19
    },
    "group": 24587
   },
@@ -119114,8 +119114,8 @@
    "number": "020/088",
    "card_type": "",
    "variants": {
-    "Reverse Holofoil": 0.28,
-    "Normal": 0.17
+    "Reverse Holofoil": 0.18,
+    "Normal": 0.16
    },
    "group": 24587
   },
@@ -119131,7 +119131,7 @@
    "number": "021/088",
    "card_type": "",
    "variants": {
-    "Holofoil": 0.7
+    "Holofoil": 0.67
    },
    "group": 24587
   },
@@ -119147,7 +119147,7 @@
    "number": "022/088",
    "card_type": "",
    "variants": {
-    "Holofoil": 0.51
+    "Holofoil": 0.56
    },
    "group": 24587
   },
@@ -119163,8 +119163,8 @@
    "number": "023/088",
    "card_type": "",
    "variants": {
-    "Reverse Holofoil": 0.25,
-    "Normal": 0.13
+    "Reverse Holofoil": 0.2,
+    "Normal": 0.15
    },
    "group": 24587
   },
@@ -119174,14 +119174,14 @@
    "no": "24",
    "num": 24,
    "promo": false,
-   "tag": "common",
+   "tag": "rare",
    "tcg_name": "Aurorus - 024/088",
    "rarity": "Rare",
    "number": "024/088",
    "card_type": "",
    "variants": {
-    "Reverse Holofoil": 0.23,
-    "Holofoil": 0.17
+    "Reverse Holofoil": 0.2,
+    "Holofoil": 0.16
    },
    "group": 24587
   },
@@ -119191,14 +119191,14 @@
    "no": "25",
    "num": 25,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Volcanion",
    "rarity": "Uncommon",
    "number": "025/088",
    "card_type": "",
    "variants": {
-    "Normal": 0.06,
-    "Reverse Holofoil": 0.25
+    "Normal": 0.14,
+    "Reverse Holofoil": 0.2
    },
    "group": 24587
   },
@@ -119214,8 +119214,8 @@
    "number": "026/088",
    "card_type": "",
    "variants": {
-    "Normal": 0.14,
-    "Reverse Holofoil": 0.23
+    "Normal": 0.13,
+    "Reverse Holofoil": 0.21
    },
    "group": 24587
   },
@@ -119225,14 +119225,14 @@
    "no": "27",
    "num": 27,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Luxio",
    "rarity": "Uncommon",
    "number": "027/088",
    "card_type": "",
    "variants": {
-    "Reverse Holofoil": 0.18,
-    "Normal": 0.08
+    "Reverse Holofoil": 0.23,
+    "Normal": 0.16
    },
    "group": 24587
   },
@@ -119242,14 +119242,14 @@
    "no": "28",
    "num": 28,
    "promo": false,
-   "tag": "common",
+   "tag": "rare",
    "tcg_name": "Luxray",
    "rarity": "Rare",
    "number": "028/088",
    "card_type": "",
    "variants": {
-    "Reverse Holofoil": 0.22,
-    "Holofoil": 0.17
+    "Reverse Holofoil": 0.23,
+    "Holofoil": 0.18
    },
    "group": 24587
   },
@@ -119265,8 +119265,8 @@
    "number": "029/088",
    "card_type": "",
    "variants": {
-    "Normal": 0.13,
-    "Reverse Holofoil": 0.25
+    "Normal": 0.08,
+    "Reverse Holofoil": 0.24
    },
    "group": 24587
   },
@@ -119282,13 +119282,13 @@
    "number": "030/088",
    "card_type": "",
    "variants": {
-    "Normal": 0.15,
-    "Reverse Holofoil": 0.24
+    "Normal": 0.14,
+    "Reverse Holofoil": 0.19
    },
    "group": 24587
   },
   "porder/por031": {
-   "cobble_name": "Mega Clefableex",
+   "cobble_name": "Mega Clefable ex",
    "code": "POR",
    "no": "31",
    "num": 31,
@@ -119299,7 +119299,7 @@
    "number": "031/088",
    "card_type": "",
    "variants": {
-    "Holofoil": 0.47
+    "Holofoil": 0.46
    },
    "group": 24587
   },
@@ -119315,8 +119315,8 @@
    "number": "032/088",
    "card_type": "",
    "variants": {
-    "Normal": 0.16,
-    "Reverse Holofoil": 0.24
+    "Normal": 0.14,
+    "Reverse Holofoil": 0.18
    },
    "group": 24587
   },
@@ -119332,8 +119332,8 @@
    "number": "033/088",
    "card_type": "",
    "variants": {
-    "Normal": 0.17,
-    "Reverse Holofoil": 0.25
+    "Normal": 0.13,
+    "Reverse Holofoil": 0.2
    },
    "group": 24587
   },
@@ -119343,14 +119343,14 @@
    "no": "34",
    "num": 34,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Meowstic",
    "rarity": "Uncommon",
    "number": "034/088",
    "card_type": "",
    "variants": {
-    "Normal": 0.11,
-    "Reverse Holofoil": 0.28
+    "Normal": 0.07,
+    "Reverse Holofoil": 0.2
    },
    "group": 24587
   },
@@ -119366,8 +119366,8 @@
    "number": "035/088",
    "card_type": "",
    "variants": {
-    "Reverse Holofoil": 0.2,
-    "Normal": 0.12
+    "Reverse Holofoil": 0.22,
+    "Normal": 0.17
    },
    "group": 24587
   },
@@ -119377,14 +119377,14 @@
    "no": "36",
    "num": 36,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Aromatisse",
    "rarity": "Uncommon",
    "number": "036/088",
    "card_type": "",
    "variants": {
-    "Reverse Holofoil": 0.25,
-    "Normal": 0.14
+    "Reverse Holofoil": 0.3,
+    "Normal": 0.12
    },
    "group": 24587
   },
@@ -119400,7 +119400,7 @@
    "number": "037/088",
    "card_type": "",
    "variants": {
-    "Reverse Holofoil": 0.2,
+    "Reverse Holofoil": 0.21,
     "Normal": 0.09
    },
    "group": 24587
@@ -119417,8 +119417,8 @@
    "number": "038/088",
    "card_type": "",
    "variants": {
-    "Reverse Holofoil": 0.2,
-    "Normal": 0.13
+    "Reverse Holofoil": 0.22,
+    "Normal": 0.04
    },
    "group": 24587
   },
@@ -119434,8 +119434,8 @@
    "number": "039/088",
    "card_type": "",
    "variants": {
-    "Reverse Holofoil": 0.22,
-    "Normal": 0.12
+    "Reverse Holofoil": 0.18,
+    "Normal": 0.07
    },
    "group": 24587
   },
@@ -119445,14 +119445,14 @@
    "no": "40",
    "num": 40,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Hippowdon",
    "rarity": "Uncommon",
    "number": "040/088",
    "card_type": "",
    "variants": {
-    "Reverse Holofoil": 0.21,
-    "Normal": 0.08
+    "Reverse Holofoil": 0.18,
+    "Normal": 0.07
    },
    "group": 24587
   },
@@ -119462,14 +119462,14 @@
    "no": "41",
    "num": 41,
    "promo": false,
-   "tag": "common",
+   "tag": "rare",
    "tcg_name": "Landorus",
    "rarity": "Rare",
    "number": "041/088",
    "card_type": "",
    "variants": {
-    "Holofoil": 0.09,
-    "Reverse Holofoil": 0.2
+    "Holofoil": 0.07,
+    "Reverse Holofoil": 0.18
    },
    "group": 24587
   },
@@ -119485,7 +119485,7 @@
    "number": "042/088",
    "card_type": "",
    "variants": {
-    "Normal": 0.16,
+    "Normal": 0.11,
     "Reverse Holofoil": 0.25
    },
    "group": 24587
@@ -119496,14 +119496,14 @@
    "no": "43",
    "num": 43,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Barbaracle",
    "rarity": "Uncommon",
    "number": "043/088",
    "card_type": "",
    "variants": {
-    "Reverse Holofoil": 0.21,
-    "Normal": 0.13
+    "Reverse Holofoil": 0.26,
+    "Normal": 0.08
    },
    "group": 24587
   },
@@ -119519,8 +119519,8 @@
    "number": "044/088",
    "card_type": "",
    "variants": {
-    "Reverse Holofoil": 0.26,
-    "Normal": 0.19
+    "Reverse Holofoil": 0.21,
+    "Normal": 0.16
    },
    "group": 24587
   },
@@ -119530,14 +119530,14 @@
    "no": "45",
    "num": 45,
    "promo": false,
-   "tag": "common",
+   "tag": "rare",
    "tcg_name": "Tyrantrum",
    "rarity": "Rare",
    "number": "045/088",
    "card_type": "",
    "variants": {
-    "Holofoil": 0.19,
-    "Reverse Holofoil": 0.21
+    "Holofoil": 0.2,
+    "Reverse Holofoil": 0.27
    },
    "group": 24587
   },
@@ -119553,8 +119553,8 @@
    "number": "046/088",
    "card_type": "",
    "variants": {
-    "Normal": 0.15,
-    "Reverse Holofoil": 0.22
+    "Normal": 0.11,
+    "Reverse Holofoil": 0.21
    },
    "group": 24587
   },
@@ -119570,7 +119570,7 @@
    "number": "047/088",
    "card_type": "",
    "variants": {
-    "Holofoil": 0.47
+    "Holofoil": 0.41
    },
    "group": 24587
   },
@@ -119586,8 +119586,8 @@
    "number": "048/088",
    "card_type": "",
    "variants": {
-    "Normal": 0.18,
-    "Reverse Holofoil": 0.24
+    "Normal": 0.16,
+    "Reverse Holofoil": 0.18
    },
    "group": 24587
   },
@@ -119603,8 +119603,8 @@
    "number": "049/088",
    "card_type": "",
    "variants": {
-    "Reverse Holofoil": 0.26,
-    "Normal": 0.17
+    "Reverse Holofoil": 0.24,
+    "Normal": 0.18
    },
    "group": 24587
   },
@@ -119614,14 +119614,14 @@
    "no": "50",
    "num": 50,
    "promo": false,
-   "tag": "common",
+   "tag": "rare",
    "tcg_name": "Gengar",
    "rarity": "Rare",
    "number": "050/088",
    "card_type": "",
    "variants": {
-    "Holofoil": 0.51,
-    "Reverse Holofoil": 0.73
+    "Holofoil": 0.39,
+    "Reverse Holofoil": 0.8
    },
    "group": 24587
   },
@@ -119637,8 +119637,8 @@
    "number": "051/088",
    "card_type": "",
    "variants": {
-    "Normal": 0.13,
-    "Reverse Holofoil": 0.2
+    "Normal": 0.11,
+    "Reverse Holofoil": 0.21
    },
    "group": 24587
   },
@@ -119648,14 +119648,14 @@
    "no": "52",
    "num": 52,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Drapion - 052/088",
    "rarity": "Uncommon",
    "number": "052/088",
    "card_type": "",
    "variants": {
-    "Normal": 0.09,
-    "Reverse Holofoil": 0.24
+    "Normal": 0.12,
+    "Reverse Holofoil": 0.21
    },
    "group": 24587
   },
@@ -119671,7 +119671,7 @@
    "number": "053/088",
    "card_type": "",
    "variants": {
-    "Holofoil": 0.62
+    "Holofoil": 0.54
    },
    "group": 24587
   },
@@ -119681,14 +119681,14 @@
    "no": "54",
    "num": 54,
    "promo": false,
-   "tag": "common",
+   "tag": "holo_rare",
    "tcg_name": "Chien-Pao",
    "rarity": "Rare",
    "number": "054/088",
    "card_type": "",
    "variants": {
-    "Holofoil": 0.11,
-    "Reverse Holofoil": 0.19
+    "Holofoil": 0.16,
+    "Reverse Holofoil": 0.18
    },
    "group": 24587
   },
@@ -119704,7 +119704,7 @@
    "number": "055/088",
    "card_type": "",
    "variants": {
-    "Holofoil": 0.53
+    "Holofoil": 0.54
    },
    "group": 24587
   },
@@ -119720,8 +119720,8 @@
    "number": "056/088",
    "card_type": "",
    "variants": {
-    "Reverse Holofoil": 0.2,
-    "Normal": 0.09
+    "Reverse Holofoil": 0.19,
+    "Normal": 0.1
    },
    "group": 24587
   },
@@ -119737,8 +119737,8 @@
    "number": "057/088",
    "card_type": "",
    "variants": {
-    "Reverse Holofoil": 0.25,
-    "Normal": 0.14
+    "Reverse Holofoil": 0.22,
+    "Normal": 0.12
    },
    "group": 24587
   },
@@ -119748,13 +119748,13 @@
    "no": "58",
    "num": 58,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Aegislash",
    "rarity": "Uncommon",
    "number": "058/088",
    "card_type": "",
    "variants": {
-    "Normal": 0.15,
+    "Normal": 0.12,
     "Reverse Holofoil": 0.24
    },
    "group": 24587
@@ -119771,8 +119771,8 @@
    "number": "059/088",
    "card_type": "",
    "variants": {
-    "Normal": 0.06,
-    "Reverse Holofoil": 0.17
+    "Normal": 0.09,
+    "Reverse Holofoil": 0.19
    },
    "group": 24587
   },
@@ -119788,8 +119788,8 @@
    "number": "060/088",
    "card_type": "",
    "variants": {
-    "Reverse Holofoil": 0.21,
-    "Normal": 0.09
+    "Reverse Holofoil": 0.2,
+    "Normal": 0.16
    },
    "group": 24587
   },
@@ -119799,14 +119799,14 @@
    "no": "61",
    "num": 61,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Raticate - 061/088",
    "rarity": "Uncommon",
    "number": "061/088",
    "card_type": "",
    "variants": {
-    "Normal": 0.05,
-    "Reverse Holofoil": 0.21
+    "Normal": 0.06,
+    "Reverse Holofoil": 0.22
    },
    "group": 24587
   },
@@ -119822,7 +119822,7 @@
    "number": "062/088",
    "card_type": "",
    "variants": {
-    "Holofoil": 1.76
+    "Holofoil": 1.39
    },
    "group": 24587
   },
@@ -119838,8 +119838,8 @@
    "number": "063/088",
    "card_type": "",
    "variants": {
-    "Normal": 0.17,
-    "Reverse Holofoil": 0.29
+    "Normal": 0.21,
+    "Reverse Holofoil": 0.25
    },
    "group": 24587
   },
@@ -119855,8 +119855,8 @@
    "number": "064/088",
    "card_type": "",
    "variants": {
-    "Normal": 0.07,
-    "Reverse Holofoil": 0.2
+    "Normal": 0.13,
+    "Reverse Holofoil": 0.19
    },
    "group": 24587
   },
@@ -119866,13 +119866,13 @@
    "no": "65",
    "num": 65,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Diggersby",
    "rarity": "Uncommon",
    "number": "065/088",
    "card_type": "",
    "variants": {
-    "Normal": 0.06,
+    "Normal": 0.05,
     "Reverse Holofoil": 0.18
    },
    "group": 24587
@@ -119889,8 +119889,8 @@
    "number": "066/088",
    "card_type": "",
    "variants": {
-    "Normal": 0.11,
-    "Reverse Holofoil": 0.14
+    "Normal": 0.09,
+    "Reverse Holofoil": 0.17
    },
    "group": 24587
   },
@@ -119907,7 +119907,7 @@
    "card_type": "",
    "variants": {
     "Reverse Holofoil": 0.17,
-    "Normal": 0.06
+    "Normal": 0.08
    },
    "group": 24587
   },
@@ -119940,8 +119940,8 @@
    "number": "069/088",
    "card_type": "",
    "variants": {
-    "Reverse Holofoil": 0.19,
-    "Normal": 0.16
+    "Reverse Holofoil": 0.26,
+    "Normal": 0.1
    },
    "group": 24587
   },
@@ -119951,7 +119951,7 @@
    "no": "70",
    "num": 70,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Core Memory",
    "rarity": "Uncommon",
    "number": "070/088",
@@ -119974,8 +119974,8 @@
    "number": "071/088",
    "card_type": "",
    "variants": {
-    "Normal": 0.18,
-    "Reverse Holofoil": 0.27
+    "Normal": 0.17,
+    "Reverse Holofoil": 0.24
    },
    "group": 24587
   },
@@ -119991,863 +119991,872 @@
    "number": "072/088",
    "card_type": "",
    "variants": {
-    "Normal": 0.18,
-    "Reverse Holofoil": 0.24
+    "Normal": 0.13,
+    "Reverse Holofoil": 0.22
    },
    "group": 24587
   },
   "porder/por073": {
-   "cobble_name": "Spinarak",
+   "cobble_name": "Energy Swatter",
    "code": "POR",
    "no": "73",
    "num": 73,
    "promo": false,
-   "tag": "common",
-   "tcg_name": "Spinarak",
-   "rarity": "Common",
-   "number": "001/088",
+   "tag": "uncommon",
+   "tcg_name": "Energy Swatter",
+   "rarity": "Uncommon",
+   "number": "073/088",
    "card_type": "",
    "variants": {
-    "Normal": 0.07,
-    "Reverse Holofoil": 0.17
+    "Normal": 0.08,
+    "Reverse Holofoil": 0.18
    },
    "group": 24587
   },
   "porder/por074": {
-   "cobble_name": "Ariados",
+   "cobble_name": "Hole-Digging Shovel",
    "code": "POR",
    "no": "74",
    "num": 74,
    "promo": false,
    "tag": "common",
-   "tcg_name": "Ariados",
+   "tcg_name": "Hole-Digging Shovel",
    "rarity": "Common",
-   "number": "002/088",
+   "number": "074/088",
    "card_type": "",
    "variants": {
-    "Reverse Holofoil": 0.2,
-    "Normal": 0.09
-   },
-   "group": 24587
-  },
-  "porder/por075": {
-   "cobble_name": "Shaymin",
-   "code": "POR",
-   "no": "75",
-   "num": 75,
-   "promo": false,
-   "tag": "common",
-   "tcg_name": "Shaymin",
-   "rarity": "Uncommon",
-   "number": "003/088",
-   "card_type": "",
-   "variants": {
-    "Normal": 0.09,
-    "Reverse Holofoil": 0.19
-   },
-   "group": 24587
-  },
-  "porder/por076": {
-   "cobble_name": "Snivy",
-   "code": "POR",
-   "no": "76",
-   "num": 76,
-   "promo": false,
-   "tag": "common",
-   "tcg_name": "Snivy",
-   "rarity": "Common",
-   "number": "004/088",
-   "card_type": "",
-   "variants": {
-    "Reverse Holofoil": 0.23,
-    "Normal": 0.11
-   },
-   "group": 24587
-  },
-  "porder/por077": {
-   "cobble_name": "Servine",
-   "code": "POR",
-   "no": "77",
-   "num": 77,
-   "promo": false,
-   "tag": "common",
-   "tcg_name": "Servine",
-   "rarity": "Common",
-   "number": "005/088",
-   "card_type": "",
-   "variants": {
-    "Normal": 0.1,
-    "Reverse Holofoil": 0.25
-   },
-   "group": 24587
-  },
-  "porder/por078": {
-   "cobble_name": "Serperior",
-   "code": "POR",
-   "no": "78",
-   "num": 78,
-   "promo": false,
-   "tag": "common",
-   "tcg_name": "Serperior",
-   "rarity": "Rare",
-   "number": "006/088",
-   "card_type": "",
-   "variants": {
-    "Holofoil": 0.14,
-    "Reverse Holofoil": 0.23
-   },
-   "group": 24587
-  },
-  "porder/por079": {
-   "cobble_name": "Scatterbug",
-   "code": "POR",
-   "no": "79",
-   "num": 79,
-   "promo": false,
-   "tag": "common",
-   "tcg_name": "Scatterbug",
-   "rarity": "Common",
-   "number": "007/088",
-   "card_type": "",
-   "variants": {
-    "Normal": 0.1,
+    "Normal": 0.05,
     "Reverse Holofoil": 0.24
    },
    "group": 24587
   },
+  "porder/por075": {
+   "cobble_name": "Jacinthe",
+   "code": "POR",
+   "no": "75",
+   "num": 75,
+   "promo": false,
+   "tag": "uncommon",
+   "tcg_name": "Jacinthe - 075/088",
+   "rarity": "Uncommon",
+   "number": "075/088",
+   "card_type": "",
+   "variants": {
+    "Normal": 0.13,
+    "Reverse Holofoil": 0.23
+   },
+   "group": 24587
+  },
+  "porder/por076": {
+   "cobble_name": "Judge",
+   "code": "POR",
+   "no": "76",
+   "num": 76,
+   "promo": false,
+   "tag": "uncommon",
+   "tcg_name": "Judge",
+   "rarity": "Uncommon",
+   "number": "076/088",
+   "card_type": "",
+   "variants": {
+    "Normal": 0.08,
+    "Reverse Holofoil": 0.27
+   },
+   "group": 24587
+  },
+  "porder/por077": {
+   "cobble_name": "Lumiose City",
+   "code": "POR",
+   "no": "77",
+   "num": 77,
+   "promo": false,
+   "tag": "uncommon",
+   "tcg_name": "Lumiose City - 077/088",
+   "rarity": "Uncommon",
+   "number": "077/088",
+   "card_type": "",
+   "variants": {
+    "Normal": 0.1,
+    "Reverse Holofoil": 0.19
+   },
+   "group": 24587
+  },
+  "porder/por078": {
+   "cobble_name": "Lumiose Galette",
+   "code": "POR",
+   "no": "78",
+   "num": 78,
+   "promo": false,
+   "tag": "uncommon",
+   "tcg_name": "Lumiose Galette",
+   "rarity": "Uncommon",
+   "number": "078/088",
+   "card_type": "",
+   "variants": {
+    "Reverse Holofoil": 0.23,
+    "Normal": 0.06
+   },
+   "group": 24587
+  },
+  "porder/por079": {
+   "cobble_name": "Naveen",
+   "code": "POR",
+   "no": "79",
+   "num": 79,
+   "promo": false,
+   "tag": "uncommon",
+   "tcg_name": "Naveen - 079/088",
+   "rarity": "Uncommon",
+   "number": "079/088",
+   "card_type": "",
+   "variants": {
+    "Normal": 0.12,
+    "Reverse Holofoil": 0.21
+   },
+   "group": 24587
+  },
   "porder/por080": {
-   "cobble_name": "Spewpa",
+   "cobble_name": "Poké Ball",
    "code": "POR",
    "no": "80",
    "num": 80,
    "promo": false,
-   "tag": "common"
+   "tag": "common",
+   "tcg_name": "Poke Ball",
+   "rarity": "Common",
+   "number": "080/088",
+   "card_type": "",
+   "variants": {
+    "Reverse Holofoil": 0.21,
+    "Normal": 0.1
+   },
+   "group": 24587
   },
   "porder/por081": {
-   "cobble_name": "Vivillon",
+   "cobble_name": "Poké Pad",
    "code": "POR",
    "no": "81",
    "num": 81,
    "promo": false,
-   "tag": "common",
-   "tcg_name": "Vivillon",
+   "tag": "uncommon",
+   "tcg_name": "Poke Pad - 081/088",
    "rarity": "Uncommon",
-   "number": "009/088",
+   "number": "081/088",
    "card_type": "",
    "variants": {
-    "Reverse Holofoil": 0.2,
-    "Normal": 0.18
+    "Reverse Holofoil": 0.31,
+    "Normal": 0.16
    },
    "group": 24587
   },
   "porder/por082": {
-   "cobble_name": "Rowlet",
+   "cobble_name": "Pokémon Catcher",
    "code": "POR",
    "no": "82",
    "num": 82,
    "promo": false,
-   "tag": "common"
+   "tag": "common",
+   "tcg_name": "Pokemon Catcher",
+   "rarity": "Common",
+   "number": "082/088",
+   "card_type": "",
+   "variants": {
+    "Reverse Holofoil": 0.22,
+    "Normal": 0.15
+   },
+   "group": 24587
   },
   "porder/por083": {
-   "cobble_name": "Dartrix",
+   "cobble_name": "Potion",
    "code": "POR",
    "no": "83",
    "num": 83,
    "promo": false,
    "tag": "common",
-   "tcg_name": "Dartrix",
+   "tcg_name": "Potion",
    "rarity": "Common",
-   "number": "011/088",
+   "number": "083/088",
    "card_type": "",
    "variants": {
-    "Reverse Holofoil": 0.24,
-    "Normal": 0.11
+    "Normal": 0.1,
+    "Reverse Holofoil": 0.21
    },
    "group": 24587
   },
   "porder/por084": {
-   "cobble_name": "Decidueye ex",
+   "cobble_name": "Rosa's Encouragement",
    "code": "POR",
    "no": "84",
    "num": 84,
    "promo": false,
-   "tag": "common"
+   "tag": "uncommon",
+   "tcg_name": "Rosa's Encouragement - 084/088",
+   "rarity": "Uncommon",
+   "number": "084/088",
+   "card_type": "",
+   "variants": {
+    "Normal": 0.2,
+    "Reverse Holofoil": 0.23
+   },
+   "group": 24587
   },
   "porder/por085": {
-   "cobble_name": "Fletchinder",
+   "cobble_name": "Tarragon",
    "code": "POR",
    "no": "85",
    "num": 85,
    "promo": false,
-   "tag": "common",
-   "tcg_name": "Fletchinder",
-   "rarity": "Common",
-   "number": "013/088",
+   "tag": "uncommon",
+   "tcg_name": "Tarragon - 085/088",
+   "rarity": "Uncommon",
+   "number": "085/088",
    "card_type": "",
    "variants": {
-    "Normal": 0.08,
-    "Reverse Holofoil": 0.2
+    "Reverse Holofoil": 0.21,
+    "Normal": 0.17
    },
    "group": 24587
   },
   "porder/por086": {
-   "cobble_name": "Talonflame",
+   "cobble_name": "Growing Grass Energy",
    "code": "POR",
    "no": "86",
    "num": 86,
    "promo": false,
-   "tag": "common"
+   "tag": "rare",
+   "tcg_name": "Growing Grass Energy",
+   "rarity": "Rare",
+   "number": "086/088",
+   "card_type": "",
+   "variants": {
+    "Reverse Holofoil": 0.29,
+    "Holofoil": 0.26
+   },
+   "group": 24587
   },
   "porder/por087": {
-   "cobble_name": "Salandit",
+   "cobble_name": "Rocky Fighting Energy",
    "code": "POR",
    "no": "87",
    "num": 87,
    "promo": false,
-   "tag": "common",
-   "tcg_name": "Salandit",
-   "rarity": "Common",
-   "number": "015/088",
+   "tag": "rare",
+   "tcg_name": "Rocky Fighting Energy",
+   "rarity": "Rare",
+   "number": "087/088",
    "card_type": "",
    "variants": {
-    "Reverse Holofoil": 0.21,
-    "Normal": 0.15
+    "Reverse Holofoil": 0.25,
+    "Holofoil": 0.24
    },
    "group": 24587
   },
   "porder/por088": {
-   "cobble_name": "Salazzle ex",
+   "cobble_name": "Telepathic Psychic Energy",
    "code": "POR",
    "no": "88",
    "num": 88,
    "promo": false,
-   "tag": "common"
+   "tag": "rare",
+   "tcg_name": "Telepathic Psychic Energy",
+   "rarity": "Rare",
+   "number": "088/088",
+   "card_type": "",
+   "variants": {
+    "Reverse Holofoil": 0.36,
+    "Holofoil": 0.3
+   },
+   "group": 24587
   },
   "porder/por089": {
-   "cobble_name": "Turtonator",
+   "cobble_name": "Spewpa",
    "code": "POR",
    "no": "89",
    "num": 89,
    "promo": false,
-   "tag": "ultra_rare",
-   "fixed": true,
+   "tag": "illustration_rare",
    "tcg_name": "Spewpa - 089/088",
    "rarity": "Illustration Rare",
    "number": "089/088",
-   "card_type": "",
-   "variants": {
-    "Holofoil": 1.28
-   },
-   "group": 24587
-  },
-  "porder/por090": {
-   "cobble_name": "Seel",
-   "code": "POR",
-   "no": "90",
-   "num": 90,
-   "promo": false,
-   "tag": "ultra_rare",
-   "fixed": true,
-   "tcg_name": "Rowlet - 090/088",
-   "rarity": "Illustration Rare",
-   "number": "090/088",
-   "card_type": "",
-   "variants": {
-    "Holofoil": 2.94
-   },
-   "group": 24587
-  },
-  "porder/por091": {
-   "cobble_name": "Dewgong",
-   "code": "POR",
-   "no": "91",
-   "num": 91,
-   "promo": false,
-   "tag": "ultra_rare",
-   "fixed": true,
-   "tcg_name": "Talonflame - 091/088",
-   "rarity": "Illustration Rare",
-   "number": "091/088",
-   "card_type": "",
-   "variants": {
-    "Holofoil": 1.79
-   },
-   "group": 24587
-  },
-  "porder/por092": {
-   "cobble_name": "Staryu",
-   "code": "POR",
-   "no": "92",
-   "num": 92,
-   "promo": false,
-   "tag": "ultra_rare",
-   "fixed": true,
-   "tcg_name": "Aurorus - 092/088",
-   "rarity": "Illustration Rare",
-   "number": "092/088",
-   "card_type": "",
-   "variants": {
-    "Holofoil": 2.03
-   },
-   "group": 24587
-  },
-  "porder/por093": {
-   "cobble_name": "Mega Starmie ex",
-   "code": "POR",
-   "no": "93",
-   "num": 93,
-   "promo": false,
-   "tag": "ultra_rare",
-   "fixed": true,
-   "tcg_name": "Mega Starmie ex - 118/088",
-   "rarity": "Special Illustration Rare",
-   "number": "118/088",
-   "card_type": "",
-   "variants": {
-    "Holofoil": 27.05
-   },
-   "group": 24587
-  },
-  "porder/por094": {
-   "cobble_name": "Lapras ex",
-   "code": "POR",
-   "no": "94",
-   "num": 94,
-   "promo": false,
-   "tag": "ultra_rare",
-   "fixed": true,
-   "tcg_name": "Clefairy - 094/088",
-   "rarity": "Illustration Rare",
-   "number": "094/088",
-   "card_type": "",
-   "variants": {
-    "Holofoil": 12.55
-   },
-   "group": 24587
-  },
-  "porder/por095": {
-   "cobble_name": "Amaura",
-   "code": "POR",
-   "no": "95",
-   "num": 95,
-   "promo": false,
-   "tag": "ultra_rare",
-   "fixed": true,
-   "tcg_name": "Espurr - 095/088",
-   "rarity": "Illustration Rare",
-   "number": "095/088",
-   "card_type": "",
-   "variants": {
-    "Holofoil": 2.71
-   },
-   "group": 24587
-  },
-  "porder/por096": {
-   "cobble_name": "Aurorus",
-   "code": "POR",
-   "no": "96",
-   "num": 96,
-   "promo": false,
-   "tag": "ultra_rare",
-   "fixed": true,
-   "tcg_name": "Aurorus - 092/088",
-   "rarity": "Illustration Rare",
-   "number": "092/088",
-   "card_type": "",
-   "variants": {
-    "Holofoil": 2.03
-   },
-   "group": 24587
-  },
-  "porder/por097": {
-   "cobble_name": "Volcanion",
-   "code": "POR",
-   "no": "97",
-   "num": 97,
-   "promo": false,
-   "tag": "ultra_rare",
-   "fixed": true,
-   "tcg_name": "Drapion - 097/088",
-   "rarity": "Illustration Rare",
-   "number": "097/088",
-   "card_type": "",
-   "variants": {
-    "Holofoil": 0.99
-   },
-   "group": 24587
-  },
-  "porder/por098": {
-   "cobble_name": "Shinx",
-   "code": "POR",
-   "no": "98",
-   "num": 98,
-   "promo": false,
-   "tag": "ultra_rare",
-   "fixed": true,
-   "tcg_name": "Doublade - 098/088",
-   "rarity": "Illustration Rare",
-   "number": "098/088",
-   "card_type": "",
-   "variants": {
-    "Holofoil": 1.42
-   },
-   "group": 24587
-  },
-  "porder/por099": {
-   "cobble_name": "Luxio",
-   "code": "POR",
-   "no": "99",
-   "num": 99,
-   "promo": false,
-   "tag": "ultra_rare",
-   "fixed": true,
-   "tcg_name": "Raticate - 099/088",
-   "rarity": "Illustration Rare",
-   "number": "099/088",
-   "card_type": "",
-   "variants": {
-    "Holofoil": 1.93
-   },
-   "group": 24587
-  },
-  "porder/por100": {
-   "cobble_name": "Luxray",
-   "code": "POR",
-   "no": "100",
-   "num": 100,
-   "promo": false,
-   "tag": "illustration_rare",
-   "fixed": true,
-   "tcg_name": "Decidueye ex - 100/088",
-   "rarity": "Ultra Rare",
-   "number": "100/088",
-   "card_type": "",
-   "variants": {
-    "Holofoil": 1.13
-   },
-   "group": 24587
-  },
-  "porder/por101": {
-   "cobble_name": "Dedenne",
-   "code": "POR",
-   "no": "101",
-   "num": 101,
-   "promo": false,
-   "tag": "illustration_rare",
-   "fixed": true,
-   "tcg_name": "Dedenne - 093/088",
-   "rarity": "Illustration Rare",
-   "number": "093/088",
-   "card_type": "",
-   "variants": {
-    "Holofoil": 3.52
-   },
-   "group": 24587
-  },
-  "porder/por102": {
-   "cobble_name": "Clefairy",
-   "code": "POR",
-   "no": "102",
-   "num": 102,
-   "promo": false,
-   "tag": "illustration_rare",
-   "fixed": true,
-   "tcg_name": "Clefairy - 094/088",
-   "rarity": "Illustration Rare",
-   "number": "094/088",
-   "card_type": "",
-   "variants": {
-    "Holofoil": 12.55
-   },
-   "group": 24587
-  },
-  "porder/por103": {
-   "cobble_name": "Mega Clefableex",
-   "code": "POR",
-   "no": "103",
-   "num": 103,
-   "promo": false,
-   "tag": "illustration_rare",
-   "tcg_name": "Mega Clefable ex - 103/088",
-   "rarity": "Ultra Rare",
-   "number": "103/088",
-   "card_type": "",
-   "variants": {
-    "Holofoil": 2.79
-   },
-   "group": 24587
-  },
-  "porder/por104": {
-   "cobble_name": "Mawile",
-   "code": "POR",
-   "no": "104",
-   "num": 104,
-   "promo": false,
-   "tag": "illustration_rare",
-   "fixed": true,
-   "tcg_name": "Mega Zygarde ex - 104/088",
-   "rarity": "Ultra Rare",
-   "number": "104/088",
-   "card_type": "",
-   "variants": {
-    "Holofoil": 3.76
-   },
-   "group": 24587
-  },
-  "porder/por105": {
-   "cobble_name": "Espurr",
-   "code": "POR",
-   "no": "105",
-   "num": 105,
-   "promo": false,
-   "tag": "illustration_rare",
-   "fixed": true,
-   "tcg_name": "Espurr - 095/088",
-   "rarity": "Illustration Rare",
-   "number": "095/088",
-   "card_type": "",
-   "variants": {
-    "Holofoil": 2.71
-   },
-   "group": 24587
-  },
-  "porder/por106": {
-   "cobble_name": "Meowstic",
-   "code": "POR",
-   "no": "106",
-   "num": 106,
-   "promo": false,
-   "tag": "illustration_rare",
-   "fixed": true,
-   "tcg_name": "Mega Skarmory ex - 106/088",
-   "rarity": "Ultra Rare",
-   "number": "106/088",
-   "card_type": "",
-   "variants": {
-    "Holofoil": 2.99
-   },
-   "group": 24587
-  },
-  "porder/por107": {
-   "cobble_name": "Spritzee",
-   "code": "POR",
-   "no": "107",
-   "num": 107,
-   "promo": false,
-   "tag": "illustration_rare",
-   "fixed": true,
-   "tcg_name": "Meowth ex - 107/088",
-   "rarity": "Ultra Rare",
-   "number": "107/088",
-   "card_type": "",
-   "variants": {
-    "Holofoil": 9.66
-   },
-   "group": 24587
-  },
-  "porder/por108": {
-   "cobble_name": "Aromatisse",
-   "code": "POR",
-   "no": "108",
-   "num": 108,
-   "promo": false,
-   "tag": "illustration_rare",
-   "fixed": true,
-   "tcg_name": "Energy Recycler",
-   "rarity": "Ultra Rare",
-   "number": "108/088",
-   "card_type": "",
-   "variants": {
-    "Holofoil": 1.74
-   },
-   "group": 24587
-  },
-  "porder/por109": {
-   "cobble_name": "Nosepass",
-   "code": "POR",
-   "no": "109",
-   "num": 109,
-   "promo": false,
-   "tag": "illustration_rare",
-   "fixed": true,
-   "tcg_name": "Forest of Vitality",
-   "rarity": "Ultra Rare",
-   "number": "109/088",
-   "card_type": "",
-   "variants": {
-    "Holofoil": 3.06
-   },
-   "group": 24587
-  },
-  "porder/por110": {
-   "cobble_name": "Probopass",
-   "code": "POR",
-   "no": "110",
-   "num": 110,
-   "promo": false,
-   "tag": "illustration_rare",
-   "fixed": true,
-   "tcg_name": "Probopass - 096/088",
-   "rarity": "Illustration Rare",
-   "number": "096/088",
-   "card_type": "",
-   "variants": {
-    "Holofoil": 0.9
-   },
-   "group": 24587
-  },
-  "porder/por111": {
-   "cobble_name": "Hippopotas",
-   "code": "POR",
-   "no": "111",
-   "num": 111,
-   "promo": false,
-   "tag": "illustration_rare",
-   "fixed": true,
-   "tcg_name": "Lumiose City - 111/088",
-   "rarity": "Ultra Rare",
-   "number": "111/088",
    "card_type": "",
    "variants": {
     "Holofoil": 1.36
    },
    "group": 24587
   },
-  "porder/por112": {
-   "cobble_name": "Hippowdon",
+  "porder/por090": {
+   "cobble_name": "Rowlet",
    "code": "POR",
-   "no": "112",
-   "num": 112,
+   "no": "90",
+   "num": 90,
    "promo": false,
    "tag": "illustration_rare",
-   "fixed": true,
-   "tcg_name": "Naveen - 112/088",
-   "rarity": "Ultra Rare",
-   "number": "112/088",
+   "tcg_name": "Rowlet - 090/088",
+   "rarity": "Illustration Rare",
+   "number": "090/088",
    "card_type": "",
    "variants": {
-    "Holofoil": 1.17
+    "Holofoil": 3.04
    },
    "group": 24587
   },
-  "porder/por113": {
-   "cobble_name": "Landorus",
+  "porder/por091": {
+   "cobble_name": "Talonflame",
    "code": "POR",
-   "no": "113",
-   "num": 113,
+   "no": "91",
+   "num": 91,
    "promo": false,
    "tag": "illustration_rare",
-   "fixed": true,
-   "tcg_name": "Poke Pad - 113/088",
-   "rarity": "Ultra Rare",
-   "number": "113/088",
+   "tcg_name": "Talonflame - 091/088",
+   "rarity": "Illustration Rare",
+   "number": "091/088",
    "card_type": "",
    "variants": {
-    "Holofoil": 9.64
+    "Holofoil": 1.42
    },
    "group": 24587
   },
-  "porder/por114": {
-   "cobble_name": "Binacle",
+  "porder/por092": {
+   "cobble_name": "Aurorus",
    "code": "POR",
-   "no": "114",
-   "num": 114,
+   "no": "92",
+   "num": 92,
    "promo": false,
    "tag": "illustration_rare",
-   "fixed": true,
-   "tcg_name": "Rosa's Encouragement - 114/088",
-   "rarity": "Ultra Rare",
-   "number": "114/088",
+   "tcg_name": "Aurorus - 092/088",
+   "rarity": "Illustration Rare",
+   "number": "092/088",
    "card_type": "",
    "variants": {
-    "Holofoil": 3.45
+    "Holofoil": 2.07
    },
    "group": 24587
   },
-  "porder/por115": {
-   "cobble_name": "Barbaracle",
+  "porder/por093": {
+   "cobble_name": "Dedenne",
    "code": "POR",
-   "no": "115",
-   "num": 115,
+   "no": "93",
+   "num": 93,
    "promo": false,
    "tag": "illustration_rare",
-   "fixed": true,
-   "tcg_name": "Sacred Ash",
-   "rarity": "Ultra Rare",
-   "number": "115/088",
+   "tcg_name": "Dedenne - 093/088",
+   "rarity": "Illustration Rare",
+   "number": "093/088",
    "card_type": "",
    "variants": {
-    "Holofoil": 1.49
+    "Holofoil": 3.44
    },
    "group": 24587
   },
-  "porder/por116": {
-   "cobble_name": "Tyrunt",
+  "porder/por094": {
+   "cobble_name": "Clefairy",
    "code": "POR",
-   "no": "116",
-   "num": 116,
+   "no": "94",
+   "num": 94,
    "promo": false,
    "tag": "illustration_rare",
-   "fixed": true,
-   "tcg_name": "Tarragon - 116/088",
-   "rarity": "Ultra Rare",
-   "number": "116/088",
+   "tcg_name": "Clefairy - 094/088",
+   "rarity": "Illustration Rare",
+   "number": "094/088",
    "card_type": "",
    "variants": {
-    "Holofoil": 1.13
+    "Holofoil": 12.06
    },
    "group": 24587
   },
-  "porder/por117": {
-   "cobble_name": "Tyrantrum",
+  "porder/por095": {
+   "cobble_name": "Espurr",
    "code": "POR",
-   "no": "117",
-   "num": 117,
+   "no": "95",
+   "num": 95,
    "promo": false,
    "tag": "illustration_rare",
-   "fixed": true,
-   "tcg_name": "Wondrous Patch",
-   "rarity": "Ultra Rare",
-   "number": "117/088",
+   "tcg_name": "Espurr - 095/088",
+   "rarity": "Illustration Rare",
+   "number": "095/088",
    "card_type": "",
    "variants": {
-    "Holofoil": 1.95
+    "Holofoil": 2.79
    },
    "group": 24587
   },
-  "porder/por118": {
-   "cobble_name": "Hawlucha",
+  "porder/por096": {
+   "cobble_name": "Probopass",
    "code": "POR",
-   "no": "118",
-   "num": 118,
+   "no": "96",
+   "num": 96,
    "promo": false,
-   "tag": "special_illustration_rare",
-   "fixed": true,
-   "tcg_name": "Mega Starmie ex - 118/088",
-   "rarity": "Special Illustration Rare",
-   "number": "118/088",
+   "tag": "illustration_rare",
+   "tcg_name": "Probopass - 096/088",
+   "rarity": "Illustration Rare",
+   "number": "096/088",
    "card_type": "",
    "variants": {
-    "Holofoil": 27.05
+    "Holofoil": 0.96
    },
    "group": 24587
   },
-  "porder/por119": {
-   "cobble_name": "Mega Zygarde ex",
-   "code": "POR",
-   "no": "119",
-   "num": 119,
-   "promo": false,
-   "tag": "special_illustration_rare",
-   "fixed": true,
-   "tcg_name": "Mega Zygarde ex - 124/088",
-   "rarity": "Mega Hyper Rare",
-   "number": "124/088",
-   "card_type": "",
-   "variants": {
-    "Holofoil": 81.07
-   },
-   "group": 24587
-  },
-  "porder/por120": {
-   "cobble_name": "Gastly",
-   "code": "POR",
-   "no": "120",
-   "num": 120,
-   "promo": false,
-   "tag": "special_illustration_rare",
-   "fixed": true,
-   "tcg_name": "Mega Zygarde ex - 120/088",
-   "rarity": "Special Illustration Rare",
-   "number": "120/088",
-   "card_type": "",
-   "variants": {
-    "Holofoil": 37.44
-   },
-   "group": 24587
-  },
-  "porder/por121": {
-   "cobble_name": "Haunter",
-   "code": "POR",
-   "no": "121",
-   "num": 121,
-   "promo": false,
-   "tag": "special_illustration_rare",
-   "fixed": true,
-   "tcg_name": "Meowth ex - 121/088",
-   "rarity": "Special Illustration Rare",
-   "number": "121/088",
-   "card_type": "",
-   "variants": {
-    "Holofoil": 75.47
-   },
-   "group": 24587
-  },
-  "porder/por122": {
-   "cobble_name": "Gengar",
-   "code": "POR",
-   "no": "122",
-   "num": 122,
-   "promo": false,
-   "tag": "special_illustration_rare",
-   "fixed": true,
-   "tcg_name": "Jacinthe - 122/088",
-   "rarity": "Special Illustration Rare",
-   "number": "122/088",
-   "card_type": "",
-   "variants": {
-    "Holofoil": 15.63
-   },
-   "group": 24587
-  },
-  "porder/por123": {
-   "cobble_name": "Skorupi",
-   "code": "POR",
-   "no": "123",
-   "num": 123,
-   "promo": false,
-   "tag": "special_illustration_rare",
-   "fixed": true,
-   "tcg_name": "Rosa's Encouragement - 123/088",
-   "rarity": "Special Illustration Rare",
-   "number": "123/088",
-   "card_type": "",
-   "variants": {
-    "Holofoil": 32.54
-   },
-   "group": 24587
-  },
-  "porder/por124": {
+  "porder/por097": {
    "cobble_name": "Drapion",
    "code": "POR",
-   "no": "124",
-   "num": 124,
+   "no": "97",
+   "num": 97,
    "promo": false,
-   "tag": "hyper_rare",
-   "fixed": true,
+   "tag": "illustration_rare",
    "tcg_name": "Drapion - 097/088",
    "rarity": "Illustration Rare",
    "number": "097/088",
    "card_type": "",
    "variants": {
-    "Holofoil": 0.99
+    "Holofoil": 1.11
+   },
+   "group": 24587
+  },
+  "porder/por098": {
+   "cobble_name": "Doublade",
+   "code": "POR",
+   "no": "98",
+   "num": 98,
+   "promo": false,
+   "tag": "illustration_rare",
+   "tcg_name": "Doublade - 098/088",
+   "rarity": "Illustration Rare",
+   "number": "098/088",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 1.26
+   },
+   "group": 24587
+  },
+  "porder/por099": {
+   "cobble_name": "Raticate",
+   "code": "POR",
+   "no": "99",
+   "num": 99,
+   "promo": false,
+   "tag": "illustration_rare",
+   "tcg_name": "Raticate - 099/088",
+   "rarity": "Illustration Rare",
+   "number": "099/088",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 1.45
+   },
+   "group": 24587
+  },
+  "porder/por100": {
+   "cobble_name": "Decidueye ex",
+   "code": "POR",
+   "no": "100",
+   "num": 100,
+   "promo": false,
+   "tag": "ultra_rare",
+   "tcg_name": "Decidueye ex - 100/088",
+   "rarity": "Ultra Rare",
+   "number": "100/088",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 1.2
+   },
+   "group": 24587
+  },
+  "porder/por101": {
+   "cobble_name": "Salazzle ex",
+   "code": "POR",
+   "no": "101",
+   "num": 101,
+   "promo": false,
+   "tag": "ultra_rare",
+   "tcg_name": "Salazzle ex - 101/088",
+   "rarity": "Ultra Rare",
+   "number": "101/088",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 1.0
+   },
+   "group": 24587
+  },
+  "porder/por102": {
+   "cobble_name": "Mega Starmie ex",
+   "code": "POR",
+   "no": "102",
+   "num": 102,
+   "promo": false,
+   "tag": "ultra_rare",
+   "tcg_name": "Mega Starmie ex - 102/088",
+   "rarity": "Ultra Rare",
+   "number": "102/088",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 4.7
+   },
+   "group": 24587
+  },
+  "porder/por103": {
+   "cobble_name": "Mega Clefable ex",
+   "code": "POR",
+   "no": "103",
+   "num": 103,
+   "promo": false,
+   "tag": "ultra_rare",
+   "tcg_name": "Mega Clefable ex - 103/088",
+   "rarity": "Ultra Rare",
+   "number": "103/088",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 3.49
+   },
+   "group": 24587
+  },
+  "porder/por104": {
+   "cobble_name": "Mega Zygarde ex",
+   "code": "POR",
+   "no": "104",
+   "num": 104,
+   "promo": false,
+   "tag": "ultra_rare",
+   "tcg_name": "Mega Zygarde ex - 104/088",
+   "rarity": "Ultra Rare",
+   "number": "104/088",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 5.19
+   },
+   "group": 24587
+  },
+  "porder/por105": {
+   "cobble_name": "Yveltal ex",
+   "code": "POR",
+   "no": "105",
+   "num": 105,
+   "promo": false,
+   "tag": "ultra_rare",
+   "tcg_name": "Yveltal ex - 105/088",
+   "rarity": "Ultra Rare",
+   "number": "105/088",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 4.13
+   },
+   "group": 24587
+  },
+  "porder/por106": {
+   "cobble_name": "Mega Skarmory ex",
+   "code": "POR",
+   "no": "106",
+   "num": 106,
+   "promo": false,
+   "tag": "ultra_rare",
+   "tcg_name": "Mega Skarmory ex - 106/088",
+   "rarity": "Ultra Rare",
+   "number": "106/088",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 2.98
+   },
+   "group": 24587
+  },
+  "porder/por107": {
+   "cobble_name": "Meowth ex",
+   "code": "POR",
+   "no": "107",
+   "num": 107,
+   "promo": false,
+   "tag": "ultra_rare",
+   "tcg_name": "Meowth ex - 107/088",
+   "rarity": "Ultra Rare",
+   "number": "107/088",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 10.51
+   },
+   "group": 24587
+  },
+  "porder/por108": {
+   "cobble_name": "Energy Recycler",
+   "code": "POR",
+   "no": "108",
+   "num": 108,
+   "promo": false,
+   "tag": "ultra_rare",
+   "tcg_name": "Energy Recycler",
+   "rarity": "Ultra Rare",
+   "number": "108/088",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 1.64
+   },
+   "group": 24587
+  },
+  "porder/por109": {
+   "cobble_name": "Forest of Vitality",
+   "code": "POR",
+   "no": "109",
+   "num": 109,
+   "promo": false,
+   "tag": "ultra_rare",
+   "tcg_name": "Forest of Vitality",
+   "rarity": "Ultra Rare",
+   "number": "109/088",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 3.69
+   },
+   "group": 24587
+  },
+  "porder/por110": {
+   "cobble_name": "Jacinthe",
+   "code": "POR",
+   "no": "110",
+   "num": 110,
+   "promo": false,
+   "tag": "ultra_rare",
+   "tcg_name": "Jacinthe - 110/088",
+   "rarity": "Ultra Rare",
+   "number": "110/088",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 1.66
+   },
+   "group": 24587
+  },
+  "porder/por111": {
+   "cobble_name": "Lumiose City",
+   "code": "POR",
+   "no": "111",
+   "num": 111,
+   "promo": false,
+   "tag": "ultra_rare",
+   "tcg_name": "Lumiose City - 111/088",
+   "rarity": "Ultra Rare",
+   "number": "111/088",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 1.44
+   },
+   "group": 24587
+  },
+  "porder/por112": {
+   "cobble_name": "Naveen",
+   "code": "POR",
+   "no": "112",
+   "num": 112,
+   "promo": false,
+   "tag": "ultra_rare",
+   "tcg_name": "Naveen - 112/088",
+   "rarity": "Ultra Rare",
+   "number": "112/088",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 1.04
+   },
+   "group": 24587
+  },
+  "porder/por113": {
+   "cobble_name": "Poké Pad",
+   "code": "POR",
+   "no": "113",
+   "num": 113,
+   "promo": false,
+   "tag": "ultra_rare",
+   "tcg_name": "Poke Pad - 113/088",
+   "rarity": "Ultra Rare",
+   "number": "113/088",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 8.56
+   },
+   "group": 24587
+  },
+  "porder/por114": {
+   "cobble_name": "Rosa's Encouragement",
+   "code": "POR",
+   "no": "114",
+   "num": 114,
+   "promo": false,
+   "tag": "ultra_rare",
+   "tcg_name": "Rosa's Encouragement - 114/088",
+   "rarity": "Ultra Rare",
+   "number": "114/088",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 4.67
+   },
+   "group": 24587
+  },
+  "porder/por115": {
+   "cobble_name": "Sacred Ash",
+   "code": "POR",
+   "no": "115",
+   "num": 115,
+   "promo": false,
+   "tag": "ultra_rare",
+   "tcg_name": "Sacred Ash",
+   "rarity": "Ultra Rare",
+   "number": "115/088",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 1.53
+   },
+   "group": 24587
+  },
+  "porder/por116": {
+   "cobble_name": "Tarragon",
+   "code": "POR",
+   "no": "116",
+   "num": 116,
+   "promo": false,
+   "tag": "ultra_rare",
+   "tcg_name": "Tarragon - 116/088",
+   "rarity": "Ultra Rare",
+   "number": "116/088",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 1.03
+   },
+   "group": 24587
+  },
+  "porder/por117": {
+   "cobble_name": "Wondrous Patch",
+   "code": "POR",
+   "no": "117",
+   "num": 117,
+   "promo": false,
+   "tag": "ultra_rare",
+   "tcg_name": "Wondrous Patch",
+   "rarity": "Ultra Rare",
+   "number": "117/088",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 1.83
+   },
+   "group": 24587
+  },
+  "porder/por118": {
+   "cobble_name": "Mega Starmie ex",
+   "code": "POR",
+   "no": "118",
+   "num": 118,
+   "promo": false,
+   "tag": "special_illustration_rare",
+   "tcg_name": "Mega Starmie ex - 118/088",
+   "rarity": "Special Illustration Rare",
+   "number": "118/088",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 29.62
+   },
+   "group": 24587
+  },
+  "porder/por119": {
+   "cobble_name": "Mega Clefable ex",
+   "code": "POR",
+   "no": "119",
+   "num": 119,
+   "promo": false,
+   "tag": "special_illustration_rare",
+   "tcg_name": "Mega Clefable ex - 119/088",
+   "rarity": "Special Illustration Rare",
+   "number": "119/088",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 35.42
+   },
+   "group": 24587
+  },
+  "porder/por120": {
+   "cobble_name": "Mega Zygarde ex",
+   "code": "POR",
+   "no": "120",
+   "num": 120,
+   "promo": false,
+   "tag": "special_illustration_rare",
+   "tcg_name": "Mega Zygarde ex - 120/088",
+   "rarity": "Special Illustration Rare",
+   "number": "120/088",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 38.94
+   },
+   "group": 24587
+  },
+  "porder/por121": {
+   "cobble_name": "Meowth ex",
+   "code": "POR",
+   "no": "121",
+   "num": 121,
+   "promo": false,
+   "tag": "special_illustration_rare",
+   "tcg_name": "Meowth ex - 121/088",
+   "rarity": "Special Illustration Rare",
+   "number": "121/088",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 78.95
+   },
+   "group": 24587
+  },
+  "porder/por122": {
+   "cobble_name": "Jacinthe",
+   "code": "POR",
+   "no": "122",
+   "num": 122,
+   "promo": false,
+   "tag": "special_illustration_rare",
+   "tcg_name": "Jacinthe - 122/088",
+   "rarity": "Special Illustration Rare",
+   "number": "122/088",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 17.91
+   },
+   "group": 24587
+  },
+  "porder/por123": {
+   "cobble_name": "Rosa's Encouragement",
+   "code": "POR",
+   "no": "123",
+   "num": 123,
+   "promo": false,
+   "tag": "special_illustration_rare",
+   "tcg_name": "Rosa's Encouragement - 123/088",
+   "rarity": "Special Illustration Rare",
+   "number": "123/088",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 30.21
+   },
+   "group": 24587
+  },
+  "porder/por124": {
+   "cobble_name": "Mega Zygarde ex",
+   "code": "POR",
+   "no": "124",
+   "num": 124,
+   "promo": false,
+   "tag": "mega_hyper_rare",
+   "tcg_name": "Mega Zygarde ex - 124/088",
+   "rarity": "Mega Hyper Rare",
+   "number": "124/088",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 83.39
    },
    "group": 24587
   },
   "porder/por125": {
    "cobble_name": "Yveltal ex",
    "code": "POR",
-   "no": "125",
-   "num": 125,
+   "no": "105",
+   "num": 105,
    "promo": false,
    "tag": "ultra_rare",
-   "fixed": true,
    "tcg_name": "Yveltal ex - 105/088",
    "rarity": "Ultra Rare",
    "number": "105/088",
    "card_type": "",
    "variants": {
-    "Holofoil": 3.12
+    "Holofoil": 4.13
    },
    "group": 24587
   },
@@ -135814,8 +135823,8 @@
    "number": "1/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.38,
-    "Reverse Holofoil": 2.14
+    "Normal": 0.41,
+    "Reverse Holofoil": 2.07
    },
    "group": 1534
   },
@@ -135825,14 +135834,14 @@
    "no": "2",
    "num": 2,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Exeggutor",
    "rarity": "Uncommon",
    "number": "2/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.28,
-    "Reverse Holofoil": 1.01
+    "Normal": 0.27,
+    "Reverse Holofoil": 0.96
    },
    "group": 1534
   },
@@ -135848,8 +135857,8 @@
    "number": "3/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.29,
-    "Reverse Holofoil": 0.5
+    "Normal": 0.31,
+    "Reverse Holofoil": 0.46
    },
    "group": 1534
   },
@@ -135859,13 +135868,13 @@
    "no": "4",
    "num": 4,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Silcoon",
    "rarity": "Uncommon",
    "number": "4/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.29,
+    "Normal": 0.32,
     "Reverse Holofoil": 0.55
    },
    "group": 1534
@@ -135876,14 +135885,14 @@
    "no": "5",
    "num": 5,
    "promo": false,
-   "tag": "common",
+   "tag": "rare",
    "tcg_name": "Beautifly",
    "rarity": "Holo Rare",
    "number": "5/108",
    "card_type": "",
    "variants": {
-    "Holofoil": 0.61,
-    "Reverse Holofoil": 0.59
+    "Holofoil": 0.71,
+    "Reverse Holofoil": 0.58
    },
    "group": 1534
   },
@@ -135900,7 +135909,7 @@
    "card_type": "",
    "variants": {
     "Normal": 0.16,
-    "Reverse Holofoil": 0.31
+    "Reverse Holofoil": 0.33
    },
    "group": 1534
   },
@@ -135910,14 +135919,14 @@
    "no": "7",
    "num": 7,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Dustox (7)",
    "rarity": "Uncommon",
    "number": "7/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.31,
-    "Reverse Holofoil": 0.36
+    "Normal": 0.35,
+    "Reverse Holofoil": 0.34
    },
    "group": 1534
   },
@@ -135927,14 +135936,14 @@
    "no": "8",
    "num": 8,
    "promo": false,
-   "tag": "double_rare",
+   "tag": "rare",
    "tcg_name": "Dustox (8 Delta)",
    "rarity": "Rare",
    "number": "8/108",
    "card_type": "",
    "variants": {
     "Normal": 0.52,
-    "Reverse Holofoil": 3.0
+    "Reverse Holofoil": 2.94
    },
    "group": 1534
   },
@@ -135950,8 +135959,8 @@
    "number": "9/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.25,
-    "Reverse Holofoil": 0.3
+    "Normal": 0.3,
+    "Reverse Holofoil": 0.31
    },
    "group": 1534
   },
@@ -135961,14 +135970,14 @@
    "no": "10",
    "num": 10,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Ninjask",
    "rarity": "Uncommon",
    "number": "10/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.26,
-    "Reverse Holofoil": 0.7
+    "Normal": 0.29,
+    "Reverse Holofoil": 0.68
    },
    "group": 1534
   },
@@ -135978,14 +135987,14 @@
    "no": "11",
    "num": 11,
    "promo": false,
-   "tag": "common",
+   "tag": "rare",
    "tcg_name": "Shedinja",
    "rarity": "Rare",
    "number": "11/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.4,
-    "Reverse Holofoil": 0.77
+    "Normal": 0.42,
+    "Reverse Holofoil": 0.79
    },
    "group": 1534
   },
@@ -135995,14 +136004,14 @@
    "no": "12",
    "num": 12,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Tropius",
    "rarity": "Uncommon",
    "number": "12/108",
    "card_type": "",
    "variants": {
     "Normal": 0.23,
-    "Reverse Holofoil": 0.34
+    "Reverse Holofoil": 0.32
    },
    "group": 1534
   },
@@ -136012,14 +136021,14 @@
    "no": "13",
    "num": 13,
    "promo": false,
-   "tag": "common",
+   "tag": "rare",
    "tcg_name": "Victini",
    "rarity": "Rare",
    "number": "13/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.34,
-    "Reverse Holofoil": 0.7
+    "Normal": 0.37,
+    "Reverse Holofoil": 0.83
    },
    "group": 1534
   },
@@ -136029,14 +136038,14 @@
    "no": "14",
    "num": 14,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Fletchinder",
    "rarity": "Uncommon",
    "number": "14/108",
    "card_type": "",
    "variants": {
     "Normal": 0.15,
-    "Reverse Holofoil": 0.47
+    "Reverse Holofoil": 0.45
    },
    "group": 1534
   },
@@ -136046,14 +136055,14 @@
    "no": "15",
    "num": 15,
    "promo": false,
-   "tag": "common",
+   "tag": "rare",
    "tcg_name": "Talonflame",
    "rarity": "Rare",
    "number": "15/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.31,
-    "Reverse Holofoil": 0.57
+    "Normal": 0.29,
+    "Reverse Holofoil": 0.52
    },
    "group": 1534
   },
@@ -136063,14 +136072,14 @@
    "no": "16",
    "num": 16,
    "promo": false,
-   "tag": "common",
+   "tag": "rare",
    "tcg_name": "Articuno (16)",
    "rarity": "Rare",
    "number": "16/108",
    "card_type": "",
    "variants": {
-    "Normal": 1.3,
-    "Reverse Holofoil": 2.99
+    "Normal": 1.38,
+    "Reverse Holofoil": 3.13
    },
    "group": 1534
   },
@@ -136080,14 +136089,14 @@
    "no": "17",
    "num": 17,
    "promo": false,
-   "tag": "double_rare",
+   "tag": "rare",
    "tcg_name": "Articuno (17 Delta)",
    "rarity": "Rare",
    "number": "17/108",
    "card_type": "",
    "variants": {
-    "Normal": 4.04,
-    "Reverse Holofoil": 14.38
+    "Normal": 4.4,
+    "Reverse Holofoil": 16.47
    },
    "group": 1534
   },
@@ -136103,8 +136112,8 @@
    "number": "18/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.19,
-    "Reverse Holofoil": 0.42
+    "Normal": 0.2,
+    "Reverse Holofoil": 0.41
    },
    "group": 1534
   },
@@ -136114,14 +136123,14 @@
    "no": "19",
    "num": 19,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Pelipper",
    "rarity": "Uncommon",
    "number": "19/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.24,
-    "Reverse Holofoil": 0.37
+    "Normal": 0.25,
+    "Reverse Holofoil": 0.36
    },
    "group": 1534
   },
@@ -136137,8 +136146,8 @@
    "number": "20/108",
    "card_type": "",
    "variants": {
-    "Normal": 1.46,
-    "Reverse Holofoil": 8.76
+    "Normal": 1.38,
+    "Reverse Holofoil": 8.4
    },
    "group": 1534
   },
@@ -136154,8 +136163,8 @@
    "number": "21/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.19,
-    "Reverse Holofoil": 0.44
+    "Normal": 0.16,
+    "Reverse Holofoil": 0.4
    },
    "group": 1534
   },
@@ -136165,14 +136174,14 @@
    "no": "22",
    "num": 22,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Electrode",
    "rarity": "Uncommon",
    "number": "22/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.36,
-    "Reverse Holofoil": 4.57
+    "Normal": 0.41,
+    "Reverse Holofoil": 4.82
    },
    "group": 1534
   },
@@ -136182,14 +136191,14 @@
    "no": "23",
    "num": 23,
    "promo": false,
-   "tag": "common",
+   "tag": "rare",
    "tcg_name": "Zapdos",
    "rarity": "Rare",
    "number": "23/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.87,
-    "Reverse Holofoil": 2.1
+    "Normal": 0.83,
+    "Reverse Holofoil": 2.07
    },
    "group": 1534
   },
@@ -136206,7 +136215,7 @@
    "card_type": "",
    "variants": {
     "Normal": 0.19,
-    "Reverse Holofoil": 0.33
+    "Reverse Holofoil": 0.32
    },
    "group": 1534
   },
@@ -136216,14 +136225,14 @@
    "no": "25",
    "num": 25,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Manectric",
    "rarity": "Uncommon",
    "number": "25/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.23,
-    "Reverse Holofoil": 0.42
+    "Normal": 0.24,
+    "Reverse Holofoil": 0.4
    },
    "group": 1534
   },
@@ -136233,13 +136242,13 @@
    "no": "26",
    "num": 26,
    "promo": false,
-   "tag": "ultra_rare",
+   "tag": "rare_holo_ex",
    "tcg_name": "Thundurus EX",
    "rarity": "Ultra Rare",
    "number": "26/108",
    "card_type": "",
    "variants": {
-    "Holofoil": 2.4
+    "Holofoil": 2.38
    },
    "group": 1534
   },
@@ -136255,8 +136264,8 @@
    "number": "27/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.17,
-    "Reverse Holofoil": 0.32
+    "Normal": 0.18,
+    "Reverse Holofoil": 0.34
    },
    "group": 1534
   },
@@ -136272,8 +136281,8 @@
    "number": "28/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.38,
-    "Reverse Holofoil": 1.72
+    "Normal": 0.4,
+    "Reverse Holofoil": 1.68
    },
    "group": 1534
   },
@@ -136283,14 +136292,14 @@
    "no": "29",
    "num": 29,
    "promo": false,
-   "tag": "common",
+   "tag": "rare",
    "tcg_name": "Xatu",
    "rarity": "Rare",
    "number": "29/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.3,
-    "Reverse Holofoil": 0.53
+    "Normal": 0.33,
+    "Reverse Holofoil": 0.55
    },
    "group": 1534
   },
@@ -136306,8 +136315,8 @@
    "number": "30/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.33,
-    "Reverse Holofoil": 2.37
+    "Normal": 0.36,
+    "Reverse Holofoil": 2.49
    },
    "group": 1534
   },
@@ -136317,14 +136326,14 @@
    "no": "31",
    "num": 31,
    "promo": false,
-   "tag": "common",
+   "tag": "rare",
    "tcg_name": "Banette (31)",
    "rarity": "Rare",
    "number": "31/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.49,
-    "Reverse Holofoil": 1.0
+    "Normal": 0.62,
+    "Reverse Holofoil": 1.22
    },
    "group": 1534
   },
@@ -136334,14 +136343,14 @@
    "no": "32",
    "num": 32,
    "promo": false,
-   "tag": "double_rare",
+   "tag": "rare",
    "tcg_name": "Banette (32 Delta)",
    "rarity": "Rare",
    "number": "32/108",
    "card_type": "",
    "variants": {
-    "Normal": 1.02,
-    "Reverse Holofoil": 3.84
+    "Normal": 0.95,
+    "Reverse Holofoil": 4.42
    },
    "group": 1534
   },
@@ -136351,14 +136360,14 @@
    "no": "33",
    "num": 33,
    "promo": false,
-   "tag": "common",
+   "tag": "rare",
    "tcg_name": "Deoxys",
    "rarity": "Holo Rare",
    "number": "33/108",
    "card_type": "",
    "variants": {
-    "Holofoil": 7.14,
-    "Reverse Holofoil": 5.21
+    "Holofoil": 7.45,
+    "Reverse Holofoil": 5.98
    },
    "group": 1534
   },
@@ -136368,13 +136377,13 @@
    "no": "34",
    "num": 34,
    "promo": false,
-   "tag": "ultra_rare",
+   "tag": "rare_holo_ex",
    "tcg_name": "Gallade EX",
    "rarity": "Ultra Rare",
    "number": "34/108",
    "card_type": "",
    "variants": {
-    "Holofoil": 3.0
+    "Holofoil": 3.48
    },
    "group": 1534
   },
@@ -136384,13 +136393,13 @@
    "no": "35",
    "num": 35,
    "promo": false,
-   "tag": "ultra_rare",
+   "tag": "rare_holo_ex",
    "tcg_name": "M Gallade EX",
    "rarity": "Ultra Rare",
    "number": "35/108",
    "card_type": "",
    "variants": {
-    "Holofoil": 14.69
+    "Holofoil": 14.64
    },
    "group": 1534
   },
@@ -136406,8 +136415,8 @@
    "number": "36/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.19,
-    "Reverse Holofoil": 0.37
+    "Normal": 0.18,
+    "Reverse Holofoil": 0.39
    },
    "group": 1534
   },
@@ -136417,14 +136426,14 @@
    "no": "37",
    "num": 37,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Gliscor",
    "rarity": "Uncommon",
    "number": "37/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.27,
-    "Reverse Holofoil": 0.8
+    "Normal": 0.25,
+    "Reverse Holofoil": 0.7
    },
    "group": 1534
   },
@@ -136441,7 +136450,7 @@
    "card_type": "",
    "variants": {
     "Normal": 0.17,
-    "Reverse Holofoil": 0.34
+    "Reverse Holofoil": 0.35
    },
    "group": 1534
   },
@@ -136457,8 +136466,8 @@
    "number": "39/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.24,
-    "Reverse Holofoil": 0.27
+    "Normal": 0.27,
+    "Reverse Holofoil": 0.25
    },
    "group": 1534
   },
@@ -136468,14 +136477,14 @@
    "no": "40",
    "num": 40,
    "promo": false,
-   "tag": "common",
+   "tag": "rare",
    "tcg_name": "Absol",
    "rarity": "Holo Rare",
    "number": "40/108",
    "card_type": "",
    "variants": {
-    "Holofoil": 1.5,
-    "Reverse Holofoil": 1.48
+    "Holofoil": 1.57,
+    "Reverse Holofoil": 1.77
    },
    "group": 1534
   },
@@ -136491,8 +136500,8 @@
    "number": "41/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.35,
-    "Reverse Holofoil": 2.41
+    "Normal": 0.4,
+    "Reverse Holofoil": 2.87
    },
    "group": 1534
   },
@@ -136502,14 +136511,14 @@
    "no": "42",
    "num": 42,
    "promo": false,
-   "tag": "common",
+   "tag": "rare",
    "tcg_name": "Jirachi",
    "rarity": "Holo Rare",
    "number": "42/108",
    "card_type": "",
    "variants": {
-    "Holofoil": 13.43,
-    "Reverse Holofoil": 17.98
+    "Holofoil": 13.29,
+    "Reverse Holofoil": 17.79
    },
    "group": 1534
   },
@@ -136525,8 +136534,8 @@
    "number": "43/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.51,
-    "Reverse Holofoil": 3.39
+    "Normal": 0.5,
+    "Reverse Holofoil": 3.22
    },
    "group": 1534
   },
@@ -136536,14 +136545,14 @@
    "no": "44",
    "num": 44,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Togetic",
    "rarity": "Uncommon",
    "number": "44/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.53,
-    "Reverse Holofoil": 1.11
+    "Normal": 0.49,
+    "Reverse Holofoil": 1.31
    },
    "group": 1534
   },
@@ -136553,14 +136562,14 @@
    "no": "45",
    "num": 45,
    "promo": false,
-   "tag": "common",
+   "tag": "rare",
    "tcg_name": "Togekiss (45)",
    "rarity": "Rare",
    "number": "45/108",
    "card_type": "",
    "variants": {
-    "Normal": 1.92,
-    "Reverse Holofoil": 8.32
+    "Normal": 2.04,
+    "Reverse Holofoil": 8.71
    },
    "group": 1534
   },
@@ -136570,14 +136579,14 @@
    "no": "46",
    "num": 46,
    "promo": false,
-   "tag": "double_rare",
+   "tag": "rare",
    "tcg_name": "Togekiss (46 Delta)",
    "rarity": "Holo Rare",
    "number": "46/108",
    "card_type": "",
    "variants": {
-    "Holofoil": 4.21,
-    "Reverse Holofoil": 4.89
+    "Holofoil": 4.69,
+    "Reverse Holofoil": 5.35
    },
    "group": 1534
   },
@@ -136587,14 +136596,14 @@
    "no": "47",
    "num": 47,
    "promo": false,
-   "tag": "common",
+   "tag": "rare",
    "tcg_name": "Carbink",
    "rarity": "Rare",
    "number": "47/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.48,
-    "Reverse Holofoil": 1.02
+    "Normal": 0.51,
+    "Reverse Holofoil": 1.0
    },
    "group": 1534
   },
@@ -136604,14 +136613,14 @@
    "no": "48",
    "num": 48,
    "promo": false,
-   "tag": "common",
+   "tag": "rare",
    "tcg_name": "Klefki",
    "rarity": "Rare",
    "number": "48/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.4,
-    "Reverse Holofoil": 0.65
+    "Normal": 0.38,
+    "Reverse Holofoil": 0.7
    },
    "group": 1534
   },
@@ -136628,7 +136637,7 @@
    "card_type": "",
    "variants": {
     "Normal": 0.32,
-    "Reverse Holofoil": 0.89
+    "Reverse Holofoil": 0.95
    },
    "group": 1534
   },
@@ -136638,14 +136647,14 @@
    "no": "50",
    "num": 50,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Dragonair",
    "rarity": "Uncommon",
    "number": "50/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.44,
-    "Reverse Holofoil": 1.82
+    "Normal": 0.47,
+    "Reverse Holofoil": 1.87
    },
    "group": 1534
   },
@@ -136655,14 +136664,14 @@
    "no": "51",
    "num": 51,
    "promo": false,
-   "tag": "common",
+   "tag": "rare",
    "tcg_name": "Dragonite (51)",
    "rarity": "Rare",
    "number": "51/108",
    "card_type": "",
    "variants": {
-    "Normal": 4.12,
-    "Reverse Holofoil": 13.9
+    "Normal": 4.45,
+    "Reverse Holofoil": 14.82
    },
    "group": 1534
   },
@@ -136672,14 +136681,14 @@
    "no": "52",
    "num": 52,
    "promo": false,
-   "tag": "double_rare",
+   "tag": "rare",
    "tcg_name": "Dragonite (52 Delta)",
    "rarity": "Holo Rare",
    "number": "52/108",
    "card_type": "",
    "variants": {
-    "Holofoil": 29.7,
-    "Reverse Holofoil": 30.66
+    "Holofoil": 31.89,
+    "Reverse Holofoil": 30.75
    },
    "group": 1534
   },
@@ -136689,14 +136698,14 @@
    "no": "53",
    "num": 53,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Altaria (53)",
    "rarity": "Uncommon",
    "number": "53/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.35,
-    "Reverse Holofoil": 0.7
+    "Normal": 0.41,
+    "Reverse Holofoil": 0.69
    },
    "group": 1534
   },
@@ -136712,8 +136721,8 @@
    "number": "54/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.2,
-    "Reverse Holofoil": 0.49
+    "Normal": 0.16,
+    "Reverse Holofoil": 0.48
    },
    "group": 1534
   },
@@ -136729,8 +136738,8 @@
    "number": "55/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.2,
-    "Reverse Holofoil": 0.4
+    "Normal": 0.18,
+    "Reverse Holofoil": 0.38
    },
    "group": 1534
   },
@@ -136740,7 +136749,7 @@
    "no": "56",
    "num": 56,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Shelgon",
    "rarity": "Uncommon",
    "number": "56/108",
@@ -136757,14 +136766,14 @@
    "no": "57",
    "num": 57,
    "promo": false,
-   "tag": "common",
+   "tag": "rare",
    "tcg_name": "Salamence",
    "rarity": "Holo Rare",
    "number": "57/108",
    "card_type": "",
    "variants": {
-    "Holofoil": 2.2,
-    "Reverse Holofoil": 2.24
+    "Holofoil": 2.25,
+    "Reverse Holofoil": 2.17
    },
    "group": 1534
   },
@@ -136774,13 +136783,13 @@
    "no": "58",
    "num": 58,
    "promo": false,
-   "tag": "ultra_rare",
+   "tag": "rare_holo_ex",
    "tcg_name": "Latios EX",
    "rarity": "Ultra Rare",
    "number": "58/108",
    "card_type": "",
    "variants": {
-    "Holofoil": 9.96
+    "Holofoil": 11.86
    },
    "group": 1534
   },
@@ -136790,13 +136799,13 @@
    "no": "59",
    "num": 59,
    "promo": false,
-   "tag": "ultra_rare",
+   "tag": "rare_holo_ex",
    "tcg_name": "M Latios EX",
    "rarity": "Ultra Rare",
    "number": "59/108",
    "card_type": "",
    "variants": {
-    "Holofoil": 25.8
+    "Holofoil": 26.29
    },
    "group": 1534
   },
@@ -136806,13 +136815,13 @@
    "no": "60",
    "num": 60,
    "promo": false,
-   "tag": "ultra_rare",
+   "tag": "rare_holo_ex",
    "tcg_name": "Rayquaza EX (60)",
    "rarity": "Ultra Rare",
    "number": "60/108",
    "card_type": "",
    "variants": {
-    "Holofoil": 35.11
+    "Holofoil": 35.33
    },
    "group": 1534
   },
@@ -136822,13 +136831,13 @@
    "no": "61",
    "num": 61,
    "promo": false,
-   "tag": "ultra_rare",
+   "tag": "rare_holo_ex",
    "tcg_name": "M Rayquaza EX (61)",
    "rarity": "Ultra Rare",
    "number": "61/108",
    "card_type": "",
    "variants": {
-    "Holofoil": 144.13
+    "Holofoil": 128.56
    },
    "group": 1534
   },
@@ -136838,13 +136847,13 @@
    "no": "62",
    "num": 62,
    "promo": false,
-   "tag": "ultra_rare",
+   "tag": "rare_holo_ex",
    "tcg_name": "Hydreigon EX",
    "rarity": "Ultra Rare",
    "number": "62/108",
    "card_type": "",
    "variants": {
-    "Holofoil": 6.55
+    "Holofoil": 6.42
    },
    "group": 1534
   },
@@ -136854,14 +136863,14 @@
    "no": "63",
    "num": 63,
    "promo": false,
-   "tag": "common",
+   "tag": "rare",
    "tcg_name": "Reshiram",
    "rarity": "Holo Rare",
    "number": "63/108",
    "card_type": "",
    "variants": {
-    "Holofoil": 3.62,
-    "Reverse Holofoil": 3.64
+    "Holofoil": 3.78,
+    "Reverse Holofoil": 3.67
    },
    "group": 1534
   },
@@ -136871,14 +136880,14 @@
    "no": "64",
    "num": 64,
    "promo": false,
-   "tag": "common",
+   "tag": "rare",
    "tcg_name": "Zekrom",
    "rarity": "Holo Rare",
    "number": "64/108",
    "card_type": "",
    "variants": {
-    "Holofoil": 2.57,
-    "Reverse Holofoil": 1.93
+    "Holofoil": 2.85,
+    "Reverse Holofoil": 2.12
    },
    "group": 1534
   },
@@ -136894,8 +136903,8 @@
    "number": "65/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.18,
-    "Reverse Holofoil": 0.32
+    "Normal": 0.19,
+    "Reverse Holofoil": 0.31
    },
    "group": 1534
   },
@@ -136905,13 +136914,13 @@
    "no": "66",
    "num": 66,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Fearow",
    "rarity": "Uncommon",
    "number": "66/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.15,
+    "Normal": 0.16,
     "Reverse Holofoil": 0.4
    },
    "group": 1534
@@ -136928,8 +136937,8 @@
    "number": "67/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.38,
-    "Reverse Holofoil": 5.85
+    "Normal": 0.5,
+    "Reverse Holofoil": 6.03
    },
    "group": 1534
   },
@@ -136945,8 +136954,8 @@
    "number": "68/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.52,
-    "Reverse Holofoil": 1.41
+    "Normal": 0.58,
+    "Reverse Holofoil": 1.44
    },
    "group": 1534
   },
@@ -136956,7 +136965,7 @@
    "no": "69",
    "num": 69,
    "promo": false,
-   "tag": "common",
+   "tag": "rare",
    "tcg_name": "Skarmory",
    "rarity": "Rare",
    "number": "69/108",
@@ -136979,8 +136988,8 @@
    "number": "70/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.22,
-    "Reverse Holofoil": 0.34
+    "Normal": 0.24,
+    "Reverse Holofoil": 0.35
    },
    "group": 1534
   },
@@ -136990,13 +136999,13 @@
    "no": "71",
    "num": 71,
    "promo": false,
-   "tag": "common",
+   "tag": "rare",
    "tcg_name": "Swellow (71)",
    "rarity": "Rare",
    "number": "71/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.32,
+    "Normal": 0.31,
     "Reverse Holofoil": 0.47
    },
    "group": 1534
@@ -137007,14 +137016,14 @@
    "no": "72",
    "num": 72,
    "promo": false,
-   "tag": "double_rare",
+   "tag": "rare",
    "tcg_name": "Swellow (72 Delta)",
    "rarity": "Holo Rare",
    "number": "72/108",
    "card_type": "",
    "variants": {
-    "Holofoil": 2.37,
-    "Reverse Holofoil": 3.14
+    "Holofoil": 2.33,
+    "Reverse Holofoil": 3.11
    },
    "group": 1534
   },
@@ -137030,8 +137039,8 @@
    "number": "73/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.27,
-    "Reverse Holofoil": 0.66
+    "Normal": 0.25,
+    "Reverse Holofoil": 0.64
    },
    "group": 1534
   },
@@ -137041,14 +137050,14 @@
    "no": "74",
    "num": 74,
    "promo": false,
-   "tag": "double_rare",
+   "tag": "rare",
    "tcg_name": "Altaria (74 Delta)",
    "rarity": "Rare",
    "number": "74/108",
    "card_type": "",
    "variants": {
-    "Normal": 1.5,
-    "Reverse Holofoil": 5.89
+    "Normal": 1.63,
+    "Reverse Holofoil": 7.44
    },
    "group": 1534
   },
@@ -137058,13 +137067,13 @@
    "no": "75",
    "num": 75,
    "promo": false,
-   "tag": "ultra_rare",
+   "tag": "rare_holo_ex",
    "tcg_name": "Rayquaza EX (75)",
    "rarity": "Ultra Rare",
    "number": "75/108",
    "card_type": "",
    "variants": {
-    "Holofoil": 58.85
+    "Holofoil": 55.89
    },
    "group": 1534
   },
@@ -137074,13 +137083,13 @@
    "no": "76",
    "num": 76,
    "promo": false,
-   "tag": "ultra_rare",
+   "tag": "rare_holo_ex",
    "tcg_name": "M Rayquaza EX (76)",
    "rarity": "Ultra Rare",
    "number": "76/108",
    "card_type": "",
    "variants": {
-    "Holofoil": 108.6
+    "Holofoil": 104.72
    },
    "group": 1534
   },
@@ -137090,29 +137099,29 @@
    "no": "77",
    "num": 77,
    "promo": false,
-   "tag": "ultra_rare",
+   "tag": "rare_holo_ex",
    "tcg_name": "Shaymin EX",
    "rarity": "Ultra Rare",
    "number": "77/108",
    "card_type": "",
    "variants": {
-    "Holofoil": 12.09
+    "Holofoil": 12.53
    },
    "group": 1534
   },
   "rskies/ros078": {
    "cobble_name": "Shaymin EX",
    "code": "ROS",
-   "no": "78",
-   "num": 78,
+   "no": "77a",
+   "num": 77,
    "promo": false,
-   "tag": "hyper_rare"
+   "tag": "rare_holo_ex"
   },
   "rskies/ros079": {
    "cobble_name": "Pidove",
    "code": "ROS",
-   "no": "79",
-   "num": 79,
+   "no": "78",
+   "num": 78,
    "promo": false,
    "tag": "common",
    "tcg_name": "Pidove",
@@ -137120,58 +137129,67 @@
    "number": "78/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.25,
-    "Reverse Holofoil": 0.36
+    "Normal": 0.26,
+    "Reverse Holofoil": 0.33
    },
    "group": 1534
   },
   "rskies/ros080": {
    "cobble_name": "Tranquill",
    "code": "ROS",
-   "no": "80",
-   "num": 80,
+   "no": "79",
+   "num": 79,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Tranquill",
    "rarity": "Uncommon",
    "number": "79/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.25,
-    "Reverse Holofoil": 0.45
+    "Normal": 0.23,
+    "Reverse Holofoil": 0.42
    },
    "group": 1534
   },
   "rskies/ros081": {
    "cobble_name": "Unfezant",
    "code": "ROS",
-   "no": "81",
-   "num": 81,
+   "no": "80",
+   "num": 80,
    "promo": false,
-   "tag": "common",
-   "tcg_name": "Unfezant (81 Delta)",
-   "rarity": "Rare",
-   "number": "81/108",
+   "tag": "uncommon",
+   "tcg_name": "Unfezant (80)",
+   "rarity": "Uncommon",
+   "number": "80/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.53,
-    "Reverse Holofoil": 1.41
+    "Normal": 0.19,
+    "Reverse Holofoil": 0.3
    },
    "group": 1534
   },
   "rskies/ros082": {
    "cobble_name": "Unfezant",
    "code": "ROS",
-   "no": "82",
-   "num": 82,
+   "no": "81",
+   "num": 81,
    "promo": false,
-   "tag": "double_rare"
+   "tag": "rare",
+   "tcg_name": "Unfezant (81 Delta)",
+   "rarity": "Rare",
+   "number": "81/108",
+   "card_type": "",
+   "variants": {
+    "Normal": 0.54,
+    "Reverse Holofoil": 1.66
+   },
+   "group": 1534
   },
   "rskies/ros083": {
    "cobble_name": "Fletchling",
    "code": "ROS",
-   "no": "83",
-   "num": 83,
+   "no": "82",
+   "num": 82,
    "promo": false,
    "tag": "common",
    "tcg_name": "Fletchling",
@@ -137179,400 +137197,488 @@
    "number": "82/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.17,
-    "Reverse Holofoil": 0.29
+    "Normal": 0.16,
+    "Reverse Holofoil": 0.28
    },
    "group": 1534
   },
   "rskies/ros084": {
    "cobble_name": "Gallade Spirit Link",
    "code": "ROS",
-   "no": "84",
-   "num": 84,
+   "no": "83",
+   "num": 83,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Gallade Spirit Link",
    "rarity": "Uncommon",
    "number": "83/108",
    "card_type": "",
    "variants": {
     "Normal": 0.21,
-    "Reverse Holofoil": 0.85
+    "Reverse Holofoil": 0.8
    },
    "group": 1534
   },
   "rskies/ros085": {
    "cobble_name": "Healing Scarf",
    "code": "ROS",
-   "no": "85",
-   "num": 85,
+   "no": "84",
+   "num": 84,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Healing Scarf",
    "rarity": "Uncommon",
    "number": "84/108",
    "card_type": "",
    "variants": {
     "Normal": 0.19,
-    "Reverse Holofoil": 0.57
+    "Reverse Holofoil": 0.53
    },
    "group": 1534
   },
   "rskies/ros086": {
    "cobble_name": "Latios Spirit Link",
    "code": "ROS",
-   "no": "86",
-   "num": 86,
+   "no": "85",
+   "num": 85,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Latios Spirit Link",
    "rarity": "Uncommon",
    "number": "85/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.28,
-    "Reverse Holofoil": 0.86
+    "Normal": 0.27,
+    "Reverse Holofoil": 0.89
    },
    "group": 1534
   },
   "rskies/ros087": {
    "cobble_name": "Mega Turbo",
    "code": "ROS",
-   "no": "87",
-   "num": 87,
+   "no": "86",
+   "num": 86,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Mega Turbo",
    "rarity": "Uncommon",
    "number": "86/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.2,
-    "Reverse Holofoil": 0.51
+    "Normal": 0.21,
+    "Reverse Holofoil": 0.49
    },
    "group": 1534
   },
   "rskies/ros088": {
    "cobble_name": "Rayquaza Spirit Link",
    "code": "ROS",
-   "no": "88",
-   "num": 88,
+   "no": "87",
+   "num": 87,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Rayquaza Spirit Link",
    "rarity": "Uncommon",
    "number": "87/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.67,
-    "Reverse Holofoil": 19.32
+    "Normal": 0.73,
+    "Reverse Holofoil": 19.59
    },
    "group": 1534
   },
   "rskies/ros089": {
    "cobble_name": "Revive",
    "code": "ROS",
-   "no": "89",
-   "num": 89,
+   "no": "88",
+   "num": 88,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Revive",
    "rarity": "Uncommon",
    "number": "88/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.3,
-    "Reverse Holofoil": 0.47
+    "Normal": 0.29,
+    "Reverse Holofoil": 0.48
    },
    "group": 1534
   },
   "rskies/ros090": {
    "cobble_name": "Sky Field",
    "code": "ROS",
-   "no": "90",
-   "num": 90,
+   "no": "89",
+   "num": 89,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Sky Field",
    "rarity": "Uncommon",
    "number": "89/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.68,
-    "Reverse Holofoil": 1.82
+    "Normal": 0.58,
+    "Reverse Holofoil": 1.84
    },
    "group": 1534
   },
   "rskies/ros091": {
    "cobble_name": "Steven",
    "code": "ROS",
-   "no": "91",
-   "num": 91,
+   "no": "90",
+   "num": 90,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Steven",
    "rarity": "Uncommon",
    "number": "90/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.31,
-    "Reverse Holofoil": 0.87
+    "Normal": 0.3,
+    "Reverse Holofoil": 0.79
    },
    "group": 1534
   },
   "rskies/ros092": {
    "cobble_name": "Switch",
    "code": "ROS",
-   "no": "92",
-   "num": 92,
+   "no": "91",
+   "num": 91,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Switch",
    "rarity": "Uncommon",
    "number": "91/108",
    "card_type": "",
    "variants": {
     "Normal": 0.14,
-    "Reverse Holofoil": 0.62
+    "Reverse Holofoil": 0.6
    },
    "group": 1534
   },
   "rskies/ros093": {
    "cobble_name": "Trainers' Mail",
    "code": "ROS",
-   "no": "93",
-   "num": 93,
+   "no": "92",
+   "num": 92,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Trainers' Mail",
    "rarity": "Uncommon",
    "number": "92/108",
    "card_type": "",
    "variants": {
-    "Normal": 1.7,
-    "Reverse Holofoil": 2.55
+    "Normal": 1.53,
+    "Reverse Holofoil": 2.59
    },
    "group": 1534
   },
   "rskies/ros094": {
    "cobble_name": "Trainers' Mail",
    "code": "ROS",
-   "no": "94",
-   "num": 94,
+   "no": "92a",
+   "num": 92,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Trainers' Mail",
    "rarity": "Uncommon",
    "number": "92/108",
    "card_type": "",
    "variants": {
-    "Normal": 1.7,
-    "Reverse Holofoil": 2.55
+    "Normal": 1.53,
+    "Reverse Holofoil": 2.59
    },
    "group": 1534
   },
   "rskies/ros095": {
    "cobble_name": "Ultra Ball",
    "code": "ROS",
-   "no": "95",
-   "num": 95,
+   "no": "93",
+   "num": 93,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Ultra Ball",
    "rarity": "Uncommon",
    "number": "93/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.33,
-    "Reverse Holofoil": 1.77
+    "Normal": 0.32,
+    "Reverse Holofoil": 1.83
    },
    "group": 1534
   },
   "rskies/ros096": {
    "cobble_name": "Wally",
    "code": "ROS",
-   "no": "96",
-   "num": 96,
+   "no": "94",
+   "num": 94,
    "promo": false,
-   "tag": "common"
+   "tag": "uncommon",
+   "tcg_name": "Wally",
+   "rarity": "Uncommon",
+   "number": "94/108",
+   "card_type": "",
+   "variants": {
+    "Normal": 0.28,
+    "Reverse Holofoil": 0.52
+   },
+   "group": 1534
   },
   "rskies/ros097": {
    "cobble_name": "Wide Lens",
    "code": "ROS",
-   "no": "97",
-   "num": 97,
+   "no": "95",
+   "num": 95,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Wide Lens",
    "rarity": "Uncommon",
    "number": "95/108",
    "card_type": "",
    "variants": {
-    "Normal": 0.18,
-    "Reverse Holofoil": 0.56
+    "Normal": 0.14,
+    "Reverse Holofoil": 0.5
    },
    "group": 1534
   },
   "rskies/ros098": {
    "cobble_name": "Winona",
    "code": "ROS",
-   "no": "98",
-   "num": 98,
+   "no": "96",
+   "num": 96,
    "promo": false,
-   "tag": "common"
+   "tag": "uncommon",
+   "tcg_name": "Winona",
+   "rarity": "Uncommon",
+   "number": "96/108",
+   "card_type": "",
+   "variants": {
+    "Normal": 0.34,
+    "Reverse Holofoil": 0.66
+   },
+   "group": 1534
   },
   "rskies/ros099": {
    "cobble_name": "Double Dragon Energy",
    "code": "ROS",
-   "no": "99",
-   "num": 99,
+   "no": "97",
+   "num": 97,
    "promo": false,
-   "tag": "common",
+   "tag": "uncommon",
    "tcg_name": "Double Dragon Energy",
    "rarity": "Uncommon",
    "number": "97/108",
    "card_type": "",
    "variants": {
-    "Normal": 4.19,
-    "Reverse Holofoil": 11.13
+    "Normal": 4.34,
+    "Reverse Holofoil": 11.47
    },
    "group": 1534
   },
   "rskies/ros100": {
    "cobble_name": "Thundurus EX",
    "code": "ROS",
-   "no": "100",
-   "num": 100,
+   "no": "98",
+   "num": 98,
    "promo": false,
-   "tag": "illustration_rare"
+   "tag": "ultra_rare",
+   "tcg_name": "Thundurus EX (98 Full Art)",
+   "rarity": "Ultra Rare",
+   "number": "98/108",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 19.4
+   },
+   "group": 1534
   },
   "rskies/ros101": {
    "cobble_name": "Gallade EX",
    "code": "ROS",
-   "no": "101",
-   "num": 101,
+   "no": "99",
+   "num": 99,
    "promo": false,
-   "tag": "illustration_rare"
+   "tag": "ultra_rare",
+   "tcg_name": "Gallade EX (99 Full Art)",
+   "rarity": "Ultra Rare",
+   "number": "99/108",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 22.01
+   },
+   "group": 1534
   },
   "rskies/ros102": {
    "cobble_name": "Mega Gallade EX",
    "code": "ROS",
-   "no": "102",
-   "num": 102,
+   "no": "100",
+   "num": 100,
    "promo": false,
-   "tag": "special_illustration_rare"
+   "tag": "ultra_rare",
+   "tcg_name": "M Gallade EX (100 Full Art)",
+   "rarity": "Ultra Rare",
+   "number": "100/108",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 50.97
+   },
+   "group": 1534
   },
   "rskies/ros103": {
    "cobble_name": "Latios EX",
    "code": "ROS",
-   "no": "103",
-   "num": 103,
+   "no": "101",
+   "num": 101,
    "promo": false,
-   "tag": "special_illustration_rare"
+   "tag": "ultra_rare",
+   "tcg_name": "Latios EX (101 Full Art)",
+   "rarity": "Ultra Rare",
+   "number": "101/108",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 68.11
+   },
+   "group": 1534
   },
   "rskies/ros104": {
    "cobble_name": "Mega Latios EX",
    "code": "ROS",
-   "no": "104",
-   "num": 104,
+   "no": "102",
+   "num": 102,
    "promo": false,
-   "tag": "special_illustration_rare"
+   "tag": "ultra_rare",
+   "tcg_name": "M Latios EX (102 Full Art)",
+   "rarity": "Ultra Rare",
+   "number": "102/108",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 99.73
+   },
+   "group": 1534
   },
   "rskies/ros105": {
    "cobble_name": "Hydreigon EX",
    "code": "ROS",
-   "no": "105",
-   "num": 105,
+   "no": "103",
+   "num": 103,
    "promo": false,
-   "tag": "special_illustration_rare"
+   "tag": "ultra_rare",
+   "tcg_name": "Hydreigon EX (103 Full Art)",
+   "rarity": "Ultra Rare",
+   "number": "103/108",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 44.4
+   },
+   "group": 1534
   },
   "rskies/ros106": {
    "cobble_name": "Rayquaza EX",
    "code": "ROS",
-   "no": "106",
-   "num": 106,
+   "no": "104",
+   "num": 104,
    "promo": false,
-   "tag": "special_illustration_rare"
+   "tag": "ultra_rare",
+   "tcg_name": "Rayquaza EX (104 Full Art)",
+   "rarity": "Ultra Rare",
+   "number": "104/108",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 336.32
+   },
+   "group": 1534
   },
   "rskies/ros107": {
    "cobble_name": "Mega Rayquaza EX",
    "code": "ROS",
-   "no": "107",
-   "num": 107,
+   "no": "105",
+   "num": 105,
    "promo": false,
-   "tag": "special_illustration_rare"
+   "tag": "ultra_rare",
+   "tcg_name": "M Rayquaza EX (105 Full Art)",
+   "rarity": "Ultra Rare",
+   "number": "105/108",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 707.98
+   },
+   "group": 1534
   },
   "rskies/ros108": {
    "cobble_name": "Shaymin EX",
    "code": "ROS",
-   "no": "108",
-   "num": 108,
+   "no": "106",
+   "num": 106,
    "promo": false,
-   "tag": "illustration_rare"
+   "tag": "ultra_rare",
+   "tcg_name": "Shaymin EX (106 Full Art)",
+   "rarity": "Ultra Rare",
+   "number": "106/108",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 29.71
+   },
+   "group": 1534
   },
   "rskies/ros109": {
    "cobble_name": "Wally",
    "code": "ROS",
-   "no": "109",
-   "num": 109,
+   "no": "107",
+   "num": 107,
    "promo": false,
-   "tag": "illustration_rare",
-   "fixed": true,
+   "tag": "ultra_rare",
    "tcg_name": "Wally (107 Full Art)",
    "rarity": "Ultra Rare",
    "number": "107/108",
    "card_type": "",
    "variants": {
-    "Holofoil": 16.72
+    "Holofoil": 17.16
    },
    "group": 1534
   },
   "rskies/ros110": {
    "cobble_name": "Winona",
    "code": "ROS",
-   "no": "110",
-   "num": 110,
+   "no": "108",
+   "num": 108,
    "promo": false,
-   "tag": "illustration_rare",
-   "fixed": true,
+   "tag": "ultra_rare",
    "tcg_name": "Winona (108 Full Art)",
    "rarity": "Ultra Rare",
    "number": "108/108",
    "card_type": "",
    "variants": {
-    "Holofoil": 37.35
+    "Holofoil": 37.21
    },
    "group": 1534
   },
   "rskies/ros111": {
    "cobble_name": "Energy Switch",
    "code": "ROS",
-   "no": "111",
-   "num": 111,
+   "no": "109",
+   "num": 109,
    "promo": false,
-   "tag": "hyper_rare",
+   "tag": "secret_rare",
    "tcg_name": "Energy Switch",
    "rarity": "Secret Rare",
    "number": "109/108",
    "card_type": "",
    "variants": {
-    "Holofoil": 24.98
+    "Holofoil": 24.42
    },
    "group": 1534
   },
   "rskies/ros112": {
    "cobble_name": "VS Seeker",
    "code": "ROS",
-   "no": "112",
-   "num": 112,
+   "no": "110",
+   "num": 110,
    "promo": false,
-   "tag": "hyper_rare",
+   "tag": "secret_rare",
    "tcg_name": "VS Seeker",
    "rarity": "Secret Rare",
    "number": "110/108",
    "card_type": "",
    "variants": {
-    "Holofoil": 27.36
+    "Holofoil": 29.28
    },
    "group": 1534
   },
@@ -196907,6 +197013,139 @@
     "Holofoil": 118.73
    },
    "group": 1387
+  },
+  "porder/080": {
+   "cobble_name": "Poké Ball",
+   "code": "POR",
+   "no": "80",
+   "num": 80,
+   "promo": false,
+   "tag": "common",
+   "tcg_name": "Poke Ball",
+   "rarity": "Common",
+   "number": "080/088",
+   "card_type": "",
+   "variants": {
+    "Reverse Holofoil": 0.21,
+    "Normal": 0.1
+   },
+   "group": 24587
+  },
+  "porder/082": {
+   "cobble_name": "Pokémon Catcher",
+   "code": "POR",
+   "no": "82",
+   "num": 82,
+   "promo": false,
+   "tag": "common",
+   "tcg_name": "Pokemon Catcher",
+   "rarity": "Common",
+   "number": "082/088",
+   "card_type": "",
+   "variants": {
+    "Reverse Holofoil": 0.22,
+    "Normal": 0.15
+   },
+   "group": 24587
+  },
+  "porder/084": {
+   "cobble_name": "Rosa's Encouragement",
+   "code": "POR",
+   "no": "84",
+   "num": 84,
+   "promo": false,
+   "tag": "uncommon",
+   "tcg_name": "Rosa's Encouragement - 084/088",
+   "rarity": "Uncommon",
+   "number": "084/088",
+   "card_type": "",
+   "variants": {
+    "Normal": 0.2,
+    "Reverse Holofoil": 0.23
+   },
+   "group": 24587
+  },
+  "porder/086": {
+   "cobble_name": "Growing Grass Energy",
+   "code": "POR",
+   "no": "86",
+   "num": 86,
+   "promo": false,
+   "tag": "rare",
+   "tcg_name": "Growing Grass Energy",
+   "rarity": "Rare",
+   "number": "086/088",
+   "card_type": "",
+   "variants": {
+    "Reverse Holofoil": 0.29,
+    "Holofoil": 0.26
+   },
+   "group": 24587
+  },
+  "porder/088": {
+   "cobble_name": "Telepathic Psychic Energy",
+   "code": "POR",
+   "no": "88",
+   "num": 88,
+   "promo": false,
+   "tag": "rare",
+   "tcg_name": "Telepathic Psychic Energy",
+   "rarity": "Rare",
+   "number": "088/088",
+   "card_type": "",
+   "variants": {
+    "Reverse Holofoil": 0.36,
+    "Holofoil": 0.3
+   },
+   "group": 24587
+  },
+  "porder/110": {
+   "cobble_name": "Jacinthe",
+   "code": "POR",
+   "no": "110",
+   "num": 110,
+   "promo": false,
+   "tag": "ultra_rare",
+   "tcg_name": "Jacinthe - 110/088",
+   "rarity": "Ultra Rare",
+   "number": "110/088",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 1.66
+   },
+   "group": 24587
+  },
+  "porder/119": {
+   "cobble_name": "Mega Clefable ex",
+   "code": "POR",
+   "no": "119",
+   "num": 119,
+   "promo": false,
+   "tag": "special_illustration_rare",
+   "tcg_name": "Mega Clefable ex - 119/088",
+   "rarity": "Special Illustration Rare",
+   "number": "119/088",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 35.42
+   },
+   "group": 24587
+  },
+  "porder/124": {
+   "cobble_name": "Mega Zygarde ex",
+   "code": "POR",
+   "no": "124",
+   "num": 124,
+   "promo": false,
+   "tag": "mega_hyper_rare",
+   "tcg_name": "Mega Zygarde ex - 124/088",
+   "rarity": "Mega Hyper Rare",
+   "number": "124/088",
+   "card_type": "",
+   "variants": {
+    "Holofoil": 83.39
+   },
+   "group": 24587
   }
  }
 }

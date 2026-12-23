@@ -1,0 +1,328 @@
+221 sets, 26292 cards -> common\src\main\resources\data\masterball\cards\catalog.json (2026-12-17)
+  legacy: 68 sets, 11767 golden ids kept, +21 cards added from TCGdex (11788 now)
+  new physical: 125 sets, 9781 cards
+  pocket: 28 sets, 4723 cards
+  lang keys added: {'en_us.json': 0, 'es_es.json': 0}
+
+Totals per series (sets, cards):
+  wotc      13   1198
+  ecard      3    533
+  ex        17   1722
+  dp         7    844
+  pt         5    533
+  hgss       4    414
+  col        1    106
+  bw        12   1336
+  xy        16   1716
+  sm        16   2707
+  swsh      17   3363
+  sv        17   3460
+  me         9   1398
+  promo     12   1401
+  mcd       12    166
+  pop        9    153
+  kits      21    509
+  pocket    28   4723
+  other      2     10
+
+Cards added to legacy sets (TCGdex has them, the 0.x catalog did not):
+  aquapolis            +4: 50b Golduck (50b); 74b Drowzee (74b); 95b Mr. Mime (95b); 103b Porygon (103b)
+  porder               +8: 080 Poké Ball (80); 082 Pokémon Catcher (82); 084 Rosa's Encouragement (84); 086 Growing Grass Energy (86); 088 Telepathic Psychic Energy (88); 110 Jacinthe (110); 119 Mega Clefable ex (119); 124 Mega Zygarde ex (124)
+  smoon                +9: 164 Grass Energy (164); 165 Fire Energy (165); 166 Water Energy (166); 167 Lightning Energy (167); 168 Psychic Energy (168); 169 Fighting Energy (169); 170 Darkness Energy (170); 171 Metal Energy (171); 172 Fairy Energy (172)
+
+Legacy cards TCGdex does not list (kept as they are: ETB/UPC promos, stamped or 'a' variants...):
+  ani30                 52: 30a192 None (MEP 029); 30a193 None (MEP 030); 30a194 None (MEP 031); 30a195 None (MEP 032); 30a196 None (MEP 033); 30a197 None (MEP 034); 30a198 None (MEP 035); 30a199 None (MEP 036); 30a200 None (MEP 037); 30a201 None (MEP 038); 30a202 None (MEP 039); 30a203 None (MEP 040) ...
+  ascended               1: asc296 N's Zekrom ETB (296)
+  bbolt                  1: blk173 Thundurus ETB (173)
+  crising                1: cri123 Fenekin ETB (122)
+  dreign                 2: dlr142 Kyogre (ETB 142); dlr143 Mega Rayquaza ex (DCK 143)
+  drivals                1: dri245 Team Rocket's Wobbuffet (Promo 203)
+  grising               25: gri020 Alolan Sandshrew (19a); gri023 Alolan Vulpix (21a); gri054 Garbodor (51a); gri064 Tapu Lele GX (60a); gri097 Sylveon GX (92a); gri127 Choice Band (121a); gri131 Enhanced Hammer (124a); gri133 Field Blower (125a); gri137 Max Potion (128a); gri140 Rescue Stretcher (130a); gri168 Metagross GX (157a); gri181 Alolan Vulpix (SV8) ...
+  jtogether              1: jtg191 Zorua ETB (191)
+  mevolution             2: meg189 Alakazam ETB (189); meg190 Riolu ETB (190)
+  mew151                 3: mew208 Snorlax Promo ETB (208); mew209 Mewtwo Promo UPC (209); mew210 Mew Promo UPC (210)
+  oflames                1: ofl231 Charmander ETB (231)
+  paldeanevolved         1: pal280 Mimikyu ETB Promo (280)
+  pblack                 1: pbl121 Zarude ETB (121)
+  pfates                 1: paf246 Mimikyu ETB (246)
+  pflames                3: pfl131 Charcadet ETB (131); pfl132 MA Charizard X ex UPC (132); pfl133 Oricorio ex UPC (133)
+  porder                 9: por089 Turtonator (89); por090 Seel (90); por091 Dewgong (91); por092 Staryu (92); por094 Lapras ex (94); por095 Amaura (95); por097 Volcanion (97); por100 Luxray (100); por104 Mawile (104)
+  prift                  2: par267 Scream Tail ETB (267); par268 Iron Bundle ETB (268)
+  prismaticevolutions    2: pre181 Eevee (181); pre182 Eevee ex (182)
+  scrown                 1: scr176 Noctowl ETB (176)
+  sfable                 1: sfa100 Pecharunt (100)
+  smoon                  7: sum102 Eevee (101a); sum165 Rowlet (SV2); sum166 Dartrix (SV3); sum167 Eevee (SV41); sum168 Oranguru (SV44); sum169 Espeon GX (SV60); sum170 Umbreon GX (SV69)
+  ssparks                1: ssp253 Magneton (Promo 159)
+  sviolet                2: svi259 Koraidon ETB (259); svi260 Miraidon ETB (260)
+  tforces                2: tef219 Flutter Mane ETB (219); tef220 Iron Thorns ETB (220)
+  tmasquerade            1: twm227 Teal Mask Ogerpon ETB (227)
+  ubounds                3: unb183 Pokégear 3.0 (182a); unb184 Pokégear 3.0 (182b); unb192 Welder (189a)
+  uminds                 2: unm080 Jirachi GX (79a); unm193 Cherish Ball (191a)
+  wflare                 1: wht174 Tornadus ETB (174)
+
+TCGdex sets skipped (no card list in TCGdex en):
+  wp (W Promotional, TCGdex lists 7 cards but no card entries)
+  jumbo (Jumbo cards, TCGdex lists 160 cards but no card entries)
+  sp (Sample, TCGdex lists 10 cards but no card entries)
+  rc (Radiant Collection, TCGdex lists 25 cards but no card entries)
+
+Rarity mapping used (source string -> key: cards):
+  'Amazing Rare'                     amazing_rare: 3
+  'Common'                           common: 2577
+  'Holo Rare'                        holo_rare: 188
+  'Holo Rare V'                      rare_holo_v: 38
+  'Holo Rare VMAX'                   rare_holo_vmax: 16
+  'Holo Rare VSTAR'                  rare_holo_vstar: 2
+  'LEGEND'                           legend: 8
+  'Mega Hyper Rare'                  mega_hyper_rare: 1
+  'None'                             common: 314, promo: 185
+  'pocket:AN'                        pocket_crown: 3
+  'pocket:AR'                        pocket_star_1: 377
+  'pocket:C'                         pocket_diamond_1: 1448
+  'pocket:IM'                        pocket_star_3: 41
+  'pocket:R'                         pocket_diamond_3: 588
+  'pocket:RR'                        pocket_diamond_4: 344
+  'pocket:S'                         pocket_shiny_1: 275
+  'pocket:SAR'                       pocket_star_2: 137
+  'pocket:SR'                        pocket_star_2: 300
+  'pocket:SSR'                       pocket_shiny_2: 110
+  'pocket:U'                         pocket_diamond_2: 1056
+  'pocket:UR'                        pocket_crown: 44
+  'Promo'                            promo: 1140
+  'Radiant Rare'                     radiant_rare: 3
+  'Rare'                             rare: 1387, holo_rare: 433, pokemon_ex: 129, rare_holo_ex: 78, prism_star: 23, gold_star: 22, ace_spec_bw: 12, shining: 10, rare_holo_gx: 3
+  'Rare Holo'                        holo_rare: 73
+  'Rare Holo LV.X'                   lv_x: 38
+  'Rare PRIME'                       prime: 14
+  'Secret Rare'                      secret_rare: 137, rainbow_rare: 103
+  'Shiny rare'                       shiny_rare: 104
+  'Shiny rare V'                     shiny_rare_v: 9
+  'Shiny rare VMAX'                  shiny_rare_vmax: 7
+  'Special illustration rare'        special_illustration_rare: 1
+  'Ultra Rare'                       ultra_rare: 318, rare_holo_ex: 112, rare_holo_gx: 83, rare_break: 27, shining: 6, rare_holo_v: 2, radiant_rare: 1, rare_holo_vmax: 1
+  'Uncommon'                         uncommon: 2194
+
+Unmapped rarity strings: none
+
+Per set: id, series, code, release, tcgdex, source count, catalog count, added, legacy-only, products, groups
+  ani30                me     30A     2026-09-16 30th        191  243 +0     52  booster_pack,blister_1,booster_bundle,etb,pc_etb,mini_tin,tin,collection,premium_collection,upc,deck  [24722, 24837]
+  aquapolis            ecard  AQU     2003-01-15 ecard2      186  186 +4      0  booster_pack,booster_box  [1397]
+  aradiance            swsh   ASR     2022-05-27 swsh10      246  246 +0      0  booster_pack,sleeved_pack,blister_1,blister_3,checklane,half_box,booster_box,etb,pc_etb,build_battle,collection,premium_collection  [3040, 3068]
+  ascended             me     ASC     2026-01-30 me02.5      295  296 +0      1  booster_pack,booster_bundle,etb,pc_etb,mini_tin,tin,collection,premium_collection  [24541]
+  baseset              wotc   BS      1999-01-09 base1       102  102 +0      0  booster_pack,booster_box,deck  [604]
+  bbolt                sv     BLK     2025-07-17 sv10.5b     172  173 +0      1  booster_pack,booster_bundle,etb,pc_etb,mini_tin,collection,premium_collection  [24325]
+  bset2                wotc   2BS     2000-02-24 base4       130  130 +0      0  booster_pack,booster_box,deck  [605]
+  bstars               swsh   BRS     2022-02-25 swsh9       216  216 +0      0  booster_pack,sleeved_pack,blister_1,blister_3,checklane,booster_box,etb,pc_etb,build_battle,collection  [2948, 3020]
+  bstyles              swsh   BAS     2021-03-19 swsh5       183  183 +0      0  booster_pack,sleeved_pack,blister_1,blister_3,checklane,booster_box,etb,build_battle,tin,collection  [2765]
+  bwhite               bw     BLW     2011-04-25 bw1         115  115 +0      0  booster_pack,blister_1,booster_box,tin,collection,deck  [1400]
+  celebr25             swsh   C25     2021-10-08 cel25        50   50 +0      0  booster_pack,etb,pc_etb,mini_tin,tin,collection,upc  [2867, 2931]
+  creign               swsh   CRE     2021-06-18 swsh6       233  233 +0      0  booster_pack,sleeved_pack,blister_1,blister_3,checklane,booster_box,etb,pc_etb,build_battle,collection  [2807]
+  crising              me     CRI     2026-05-22 me04        122  123 +0      1  booster_pack,sleeved_pack,blister_1,blister_3,checklane,booster_bundle,half_box,booster_box,etb,pc_etb,build_battle  [24655]
+  czenith              swsh   CRZ     2023-01-20 swsh12.5    230  230 +0      0  booster_pack,booster_bundle,etb,pc_etb,mini_tin,tin,collection,premium_collection  [17688, 17689]
+  dpearl               dp     DPE     2007-05-01 dp1         130  130 +0      0  booster_pack,booster_box,deck  [1430]
+  dreign               me     DLR     2026-11-06 me06        141  143 +0      2  booster_pack,sleeved_pack,blister_1,blister_3,checklane,booster_bundle,half_box,booster_box,etb,pc_etb,build_battle  [24831]
+  drivals              sv     DRI     2025-05-30 sv10        244  245 +0      1  booster_pack,sleeved_pack,blister_1,blister_3,checklane,booster_bundle,half_box,booster_box,etb,pc_etb,build_battle  [24269]
+  epowers              bw     EPO     2011-08-31 bw2          98   98 +0      0  booster_pack,booster_box,tin,collection,deck  [1424]
+  eskies               swsh   EVS     2021-08-27 swsh7       237  237 +0      0  booster_pack,sleeved_pack,blister_1,blister_3,checklane,half_box,booster_box,etb,pc_etb,build_battle,collection  [2848]
+  expedition           ecard  EXP     2002-09-15 ecard1      165  165 +0      0  booster_pack,booster_box,deck  [1375]
+  ffire                xy     FLF     2014-05-07 xy2         110  110 +0      0  booster_pack,sleeved_pack,blister_1,blister_3,booster_box,tin,collection,deck  [1464]
+  fossil               wotc   FOS     1999-10-10 base3        62   62 +0      0  booster_pack,blister_1,booster_box,deck  [630]
+  fstrike              swsh   FST     2021-11-12 swsh8       284  284 +0      0  booster_pack,sleeved_pack,blister_1,blister_3,checklane,booster_box,etb,pc_etb,build_battle,collection,premium_collection,deck  [2906]
+  gchallange           wotc   GYM     2000-10-16 gym2        132  132 +0      0  booster_pack,booster_box,deck  [1440]
+  gheroes              wotc   GHY     2000-08-14 gym1        132  132 +0      0  booster_pack,booster_box,deck  [1441]
+  grising              sm     GRI     2017-05-05 sm2         169  194 +0     25  booster_pack,sleeved_pack,blister_1,blister_3,booster_box,etb,tin,collection,premium_collection,deck  [1919]
+  hfates               sm     HIF     2019-08-23 sm115       163  163 +0      0  booster_pack,etb,tin,collection,upc  [2480, 2594]
+  hsilver              hgss   HGS     2010-02-10 hgss1       124  124 +0      0  booster_pack,booster_box  [1402]
+  jtogether            sv     JTG     2025-03-28 sv09        190  191 +0      1  booster_pack,sleeved_pack,blister_1,blister_3,checklane,booster_bundle,half_box,booster_box,etb,pc_etb,build_battle  [24073]
+  jungle               wotc   JUN     1999-06-16 base2        64   64 +0      0  booster_pack,booster_box,deck  [635]
+  lorigin              swsh   LOR     2022-09-09 swsh11      247  247 +0      0  booster_pack,sleeved_pack,blister_1,blister_3,checklane,booster_bundle,booster_box,etb,pc_etb,build_battle,tin,premium_collection,upc  [3118, 3172]
+  mevolution           me     MEG     2025-09-26 me01        188  190 +0      2  booster_pack,sleeved_pack,blister_1,blister_3,checklane,booster_bundle,half_box,booster_box,etb,pc_etb,build_battle,mini_tin  [24380]
+  mew151               sv     MEW     2023-09-22 sv03.5      207  210 +0      3  booster_pack,booster_bundle,etb,pc_etb,mini_tin,collection,premium_collection,upc  [23237]
+  mtreasoures          dp     MTR     2007-08-01 dp2         124  124 +0      0  booster_pack,booster_box,deck  [1368]
+  ndiscovery           wotc   NDI     2001-06-01 neo2         75   75 +0      0  booster_pack,blister_1,booster_box,deck  [1434]
+  ngenesis             wotc   NGE     2000-12-16 neo1        111  111 +0      0  booster_pack,booster_box,deck  [1396]
+  oflames              sv     OFL     2023-08-11 sv03        230  231 +0      1  booster_pack,sleeved_pack,blister_1,blister_3,booster_bundle,half_box,booster_box,etb,pc_etb,build_battle  [23228]
+  paldeanevolved       sv     PAL     2023-06-09 sv02        279  280 +0      1  booster_pack,sleeved_pack,blister_1,blister_3,checklane,booster_bundle,half_box,booster_box,etb,pc_etb,build_battle  [23120]
+  pblack               me     PBL     2026-07-17 me05        120  121 +0      1  booster_pack,sleeved_pack,blister_1,blister_3,checklane,booster_bundle,half_box,booster_box,etb,pc_etb,build_battle  [24688]
+  pfates               sv     PAF     2024-01-26 sv04.5      245  246 +0      1  booster_pack,booster_bundle,etb,pc_etb,mini_tin,tin,collection,premium_collection  [23353]
+  pflames              me     PFL     2025-11-14 me02        130  133 +0      3  booster_pack,sleeved_pack,blister_1,blister_3,checklane,booster_bundle,booster_box,etb,pc_etb,build_battle  [24448]
+  platinium            pt     PLA     2009-02-11 pl1         133  133 +0      0  booster_pack,booster_box,tin,deck  [1406]
+  porder               me     POR     2026-03-27 me03        124  133 +8      9  booster_pack,sleeved_pack,blister_1,blister_3,checklane,booster_bundle,half_box,booster_box,etb,pc_etb,build_battle  [24587]
+  prift                sv     PAR     2023-11-03 sv04        266  268 +0      2  booster_pack,sleeved_pack,blister_1,blister_3,checklane,booster_bundle,half_box,booster_box,etb,pc_etb,build_battle  [23286]
+  prismaticevolutions  sv     PRE     2025-01-17 sv08.5      180  182 +0      2  booster_pack,blister_1,booster_bundle,etb,pc_etb,mini_tin,collection,spc  [23821]
+  rclash               swsh   RCL     2020-05-01 swsh2       209  209 +0      0  booster_pack,sleeved_pack,blister_1,blister_3,checklane,booster_box,etb,build_battle,tin,collection,deck  [2626]
+  rrivals              pt     RIR     2009-05-16 pl2         120  120 +0      0  booster_pack,booster_box  [1367]
+  rsapphire            ex     RUB     2003-07-01 ex1         109  109 +0      0  booster_pack,blister_1,booster_box  [1393]
+  rskies               xy     ROS     2015-05-06 xy6         112  112 +0      0  booster_pack,sleeved_pack,blister_3,booster_box,etb,tin,collection,premium_collection,deck  [1534]
+  scrown               sv     SCR     2024-09-13 sv07        175  176 +0      1  booster_pack,sleeved_pack,blister_1,blister_3,checklane,booster_bundle,half_box,booster_box,etb,pc_etb,build_battle  [23537]
+  sfable               sv     SFA     2024-08-02 sv06.5       99  100 +0      1  booster_pack,blister_3,booster_bundle,etb,pc_etb,mini_tin,collection  [23529]
+  silvertempest        swsh   STE     2022-11-11 swsh12      245  245 +0      0  booster_pack,sleeved_pack,blister_1,blister_3,checklane,booster_bundle,booster_box,etb,pc_etb,build_battle  [3170, 17674]
+  smoon                sm     SUM     2017-02-03 sm1         172  179 +9      7  booster_pack,blister_1,blister_3,booster_box,etb,tin,collection,premium_collection,deck  [1863]
+  sridge               ecard  SKY     2003-05-12 ecard3      182  182 +0      0  booster_pack,booster_box,deck  [1372]
+  sshield              swsh   SSH     2020-02-07 swsh1       216  216 +0      0  booster_pack,sleeved_pack,blister_1,blister_3,booster_box,etb,build_battle,tin,collection,deck  [2585]
+  ssparks              sv     SSP     2024-11-08 sv08        252  253 +0      1  booster_pack,sleeved_pack,blister_1,blister_3,checklane,booster_bundle,half_box,booster_box,etb,pc_etb,build_battle  [23651]
+  sstorm               ex     SAN     2003-09-18 ex2         100  100 +0      0  booster_pack,booster_box,deck  [1392]
+  sviolet              sv     SVI     2023-03-31 sv01        258  260 +0      2  booster_pack,sleeved_pack,blister_1,blister_3,checklane,booster_bundle,half_box,booster_box,etb,pc_etb,build_battle  [22873]
+  teamup               sm     TEU     2019-01-31 sm9         196  196 +0      0  booster_pack,sleeved_pack,blister_1,blister_3,checklane,booster_box,etb,tin,collection,deck  [2377]
+  tforces              sv     TEF     2024-03-22 sv05        218  220 +0      2  booster_pack,sleeved_pack,blister_1,blister_3,checklane,booster_bundle,half_box,booster_box,etb,pc_etb,build_battle  [23381]
+  tmasquerade          sv     TWM     2024-05-24 sv06        226  227 +0      1  booster_pack,sleeved_pack,blister_1,blister_3,checklane,booster_bundle,half_box,booster_box,etb,pc_etb,build_battle  [23473]
+  trocket              wotc   TR      2000-04-24 base5        83   83 +0      0  booster_pack,booster_box,deck  [1373]
+  ubounds              sm     UNB     2019-05-03 sm10        235  238 +0      3  booster_pack,sleeved_pack,blister_1,blister_3,booster_box,etb,collection,premium_collection,deck  [2420]
+  uminds               sm     UNM     2019-08-02 sm11        258  260 +0      2  booster_pack,sleeved_pack,blister_1,blister_3,checklane,booster_box,etb,tin,collection,deck  [2464]
+  unleashed            hgss   UNL     2010-05-12 hgss2        96   96 +0      0  booster_pack,booster_box  [1399]
+  vvoltage             swsh   VIV     2020-11-13 swsh4       203  203 +0      0  booster_pack,sleeved_pack,blister_1,blister_3,checklane,booster_box,etb,build_battle,tin,collection,premium_collection,deck  [2701]
+  wflare               sv     WHT     2025-07-17 sv10.5w     173  174 +0      1  booster_pack,booster_bundle,etb,pc_etb,collection  [24326]
+  xy                   xy     XY      2014-02-05 xy1         146  146 +0      0  booster_pack,sleeved_pack,blister_1,blister_3,booster_box,etb,tin,collection,deck  [1387]
+  miscp                promo  MISCP   1996-01-01 miscp         1    1 +1      0    [2374]
+  basep                promo  PR      1999-07-01 basep        53   53 +53     0    [1418]
+  si1                  wotc   SI      2001-07-31 si1          18   18 +18     0  collection  [648]
+  neo3                 wotc   N3      2001-09-21 neo3         66   66 +66     0  booster_pack,booster_box  [1389]
+  neo4                 wotc   N4      2002-02-28 neo4        113  113 +113    0  booster_pack,booster_box,deck  [1444]
+  lc                   wotc   LC      2002-05-24 lc          110  110 +110    0  booster_pack,booster_box,collection,deck  [1374, 1840]
+  bog                  promo  BOG     2002-12-01 bog           9    9 +9      0    [1455]
+  np                   promo  PR-NP   2003-10-01 np           40   40 +40     0    [1423]
+  ex3                  ex     DR      2003-11-24 ex3         100  100 +100    0  booster_pack,booster_box,deck  [1376]
+  ex4                  ex     MA      2004-03-01 ex4          97   97 +97     0  booster_pack,booster_box,deck  [1377]
+  ex5                  ex     HL      2004-06-01 ex5         102  102 +102    0  booster_pack,booster_box,deck  [1416]
+  ex55                 other  EX55    2004-07-01 ex5.5         5    5 +5      0    [2214]
+  tkexlatia            kits   TK1A    2004-07-01 tk-ex-latia   10   10 +10     0  deck  [1543]
+  tkexlatio            kits   TK1O    2004-07-01 tk-ex-latio   10   10 +10     0  deck  [1543]
+  ex6                  ex     RG      2004-09-01 ex6         116  116 +116    0  booster_pack,blister_1,booster_box,deck  [1419]
+  pop1                 pop    P1      2004-09-01 pop1         17   17 +17     0  booster_pack  [1422]
+  ex7                  ex     TRR     2004-11-01 ex7         111  111 +111    0  booster_pack,booster_box  [1428]
+  ex8                  ex     DX      2005-02-01 ex8         108  108 +108    0  booster_pack,booster_box,deck  [1404]
+  ex9                  ex     EM      2005-05-09 ex9         107  107 +107    0  booster_pack,booster_box,deck  [1410]
+  pop2                 pop    P2      2005-08-01 pop2         17   17 +17     0  booster_pack  [1447]
+  ex10                 ex     UF      2005-08-22 ex10        117  117 +117    0  booster_pack,booster_box,deck  [1398]
+  exu                  ex     EXU     2005-08-22 exu          28   28 +28     0  booster_pack,booster_box,deck  [1398]
+  ex11                 ex     DS      2005-10-31 ex11        114  114 +114    0  booster_pack,booster_box,deck  [1429]
+  ex12                 ex     LM      2006-02-13 ex12         93   93 +93     0  booster_pack,booster_box  [1378]
+  tkexm                kits   TK2M    2006-03-01 tk-ex-m      12   12 +12     0  deck  [1542]
+  tkexp                kits   TK2P    2006-03-01 tk-ex-p      12   12 +12     0  deck  [1542]
+  pop3                 pop    P3      2006-04-01 pop3         17   17 +17     0  booster_pack  [1442]
+  ex13                 ex     HP      2006-05-03 ex13        111  111 +111    0  booster_pack,booster_box,deck  [1379]
+  pop4                 pop    P4      2006-08-01 pop4         17   17 +17     0  booster_pack  [1452]
+  ex14                 ex     CG      2006-08-30 ex14        100  100 +100    0  booster_pack,booster_box  [1395]
+  ex15                 ex     DF      2006-11-08 ex15        101  101 +101    0  booster_pack,blister_1,booster_box  [1411]
+  ex16                 ex     PK      2007-02-17 ex16        108  108 +108    0  booster_pack,blister_1,booster_box  [1383]
+  pop5                 pop    P5      2007-03-01 pop5         17   17 +17     0  booster_pack  [1439]
+  dpp                  promo  PR-DPP  2007-05-01 dpp          56   56 +56     0    [1421]
+  pop6                 pop    P6      2007-09-01 pop6         17   17 +17     0  booster_pack  [1432]
+  tkdpl                kits   TK3L    2007-09-01 tk-dp-l      11   11 +11     0  deck  [1541]
+  tkdpm                kits   TK3M    2007-09-01 tk-dp-m      12   12 +12     0  deck  [1541]
+  dp3                  dp     SW      2007-11-01 dp3         132  132 +132    0  booster_pack,booster_box,deck  [1380]
+  dp4                  dp     GE      2008-02-01 dp4         106  106 +106    0  booster_pack,booster_box,deck  [1405]
+  pop7                 pop    P7      2008-03-01 pop7         17   17 +17     0  booster_pack  [1414]
+  dp5                  dp     MD      2008-05-01 dp5         100  100 +100    0  booster_pack,booster_box,deck  [1390]
+  dp6                  dp     LA      2008-08-01 dp6         146  146 +146    0  booster_pack,booster_box,deck  [1417]
+  pop8                 pop    P8      2008-09-01 pop8         17   17 +17     0  booster_pack  [1450]
+  dp7                  dp     SF      2008-11-01 dp7         106  106 +106    0  booster_pack,booster_box  [1369]
+  pop9                 pop    P9      2009-03-01 pop9         17   17 +17     0  booster_pack  [1446]
+  pl3                  pt     SV      2009-08-19 pl3         153  153 +153    0  booster_pack,booster_box,deck  [1384]
+  pl4                  pt     AR      2009-11-04 pl4         111  111 +111    0  booster_pack,blister_1,blister_3,booster_box,tin,collection,deck  [1391]
+  ru1                  pt     RM      2009-12-02 ru1          16   16 +16     0  booster_pack  [1433]
+  hgssp                promo  PR-HS   2010-02-11 hgssp        25   25 +25     0    [1453]
+  tkhsg                kits   TK4G    2010-05-01 tk-hs-g      30   30 +30     0  deck  [1540]
+  tkhsr                kits   TK4R    2010-05-01 tk-hs-r      30   30 +30     0  deck  [1540]
+  hgss3                hgss   UND     2010-08-18 hgss3        91   91 +91     0  booster_pack,booster_box  [1403]
+  hgss4                hgss   TRI     2010-11-03 hgss4       103  103 +103    0  booster_pack,booster_box  [1381]
+  col1                 col    COL     2011-02-09 col1        106  106 +106    0  booster_pack,booster_box,deck  [1415]
+  bwp                  promo  BWP     2011-04-26 bwp         101  101 +101    0    [1407]
+  2011bw               mcd    MCD11   2011-06-17 2011bw       12   12 +12     0  booster_pack  [1401]
+  tkbwe                kits   TK5E    2011-09-01 tk-bw-e      30   30 +30     0  deck  [1538]
+  tkbwz                kits   TK5Z    2011-09-01 tk-bw-z      30   30 +30     0  deck  [1538]
+  bw3                  bw     NVI     2011-11-16 bw3         102  102 +102    0  booster_pack,booster_box,tin,collection,deck  [1385]
+  bw4                  bw     NXD     2012-02-08 bw4         103  103 +103    0  booster_pack,booster_box,tin,collection,deck  [1412]
+  bw5                  bw     DEX     2012-05-09 bw5         111  111 +111    0  booster_pack,blister_3,booster_box  [1386]
+  2012bw               mcd    MCD12   2012-06-15 2012bw       12   12 +12     0  booster_pack  [1427]
+  bw6                  bw     DRX     2012-08-15 bw6         128  128 +128    0  booster_pack,booster_box  [1394]
+  dv1                  bw     DRV     2012-10-05 dv1          21   21 +21     0  booster_pack,blister_3  [1426]
+  bw7                  bw     BCR     2012-11-07 bw7         153  153 +153    0  booster_pack,booster_box,deck  [1408]
+  bw8                  bw     PLS     2013-02-06 bw8         138  138 +138    0  booster_pack,blister_1,booster_box  [1413]
+  bw9                  bw     PLF     2013-05-08 bw9         122  122 +122    0  booster_pack,booster_box,deck  [1382]
+  bw10                 bw     PLB     2013-08-14 bw10        105  105 +105    0  booster_pack,sleeved_pack,booster_box,tin  [1370]
+  xyp                  promo  XYP     2013-10-12 xyp         216  216 +216    0    [1451]
+  bw11                 bw     LTR     2013-11-06 bw11        140  140 +140    0  booster_pack,booster_box  [1409]
+  xy0                  xy     KSS     2013-11-08 xy0          39   39 +39     0  deck  [1522]
+  xya                  xy     XYA     2014-02-05 xya           6    6 +6      0  booster_pack  []
+  tkxyn                kits   TK6N    2014-03-12 tk-xy-n      30   30 +30     0  deck  [1532]
+  tkxysy               kits   TK6S    2014-03-12 tk-xy-sy     30   30 +30     0  deck  [1532]
+  2014xy               mcd    MCD14   2014-05-23 2014xy       12   12 +12     0  booster_pack  [1692]
+  xy3                  xy     FFI     2014-08-13 xy3         114  114 +114    0  booster_pack,sleeved_pack,blister_1,blister_3,booster_box,etb,tin,collection,deck  [1481]
+  tkxyb                kits   TK7A    2014-11-01 tk-xy-b      30   30 +30     0  deck  [1533]
+  tkxyw                kits   TK7B    2014-11-01 tk-xy-w      30   30 +30     0  deck  [1533]
+  xy4                  xy     PHF     2014-11-05 xy4         124  124 +124    0  booster_pack,sleeved_pack,blister_1,blister_3,booster_box,etb,collection,premium_collection,deck  [1494]
+  xy5                  xy     PRC     2015-02-04 xy5         164  164 +164    0  booster_pack,sleeved_pack,blister_1,blister_3,booster_box,etb,tin,collection,deck  [1509]
+  dc1                  xy     DCR     2015-03-25 dc1          34   34 +34     0  booster_pack,blister_1  [1525]
+  tkxylatia            kits   TK8A    2015-04-29 tk-xy-latia   30   30 +30     0  deck  [1536]
+  tkxylatio            kits   TK8O    2015-04-29 tk-xy-latio   30   30 +30     0  deck  [1536]
+  xy7                  xy     AOR     2015-08-12 xy7         101  101 +101    0  booster_pack,blister_1,blister_3,booster_box,etb,tin,collection,deck  [1576]
+  xy8                  xy     BKT     2015-11-04 xy8         165  165 +165    0  booster_pack,sleeved_pack,blister_1,blister_3,booster_box,etb,collection,premium_collection,deck  [1661]
+  2015xy               mcd    MCD15   2015-11-27 2015xy       12   12 +12     0  booster_pack  [1694]
+  xy9                  xy     BKP     2016-02-03 xy9         126  126 +126    0  booster_pack,sleeved_pack,blister_1,blister_3,booster_box,etb,tin,collection,deck  [1701]
+  g1                   xy     GEN     2016-02-22 g1          117  117 +117    0  booster_pack,etb,collection,spc  [1728]
+  tkxyp                kits   TK9P    2016-04-27 tk-xy-p      30   30 +30     0  deck  [1796]
+  tkxysu               kits   TK9S    2016-04-27 tk-xy-su     30   30 +30     0  deck  [1796]
+  xy10                 xy     FCO     2016-05-02 xy10        129  129 +129    0  booster_pack,sleeved_pack,blister_1,blister_3,booster_box,etb,tin,collection,premium_collection,deck  [1780]
+  xy11                 xy     STS     2016-08-03 xy11        116  116 +116    0  booster_pack,sleeved_pack,blister_1,blister_3,booster_box,etb,tin,collection,deck  [1815]
+  2016xy               mcd    MCD16   2016-08-20 2016xy       12   12 +12     0  booster_pack  [3087]
+  xy12                 xy     EVO     2016-11-02 xy12        113  113 +113    0  booster_pack,sleeved_pack,blister_1,blister_3,booster_box,etb,collection,premium_collection,deck  [1842]
+  smp                  promo  SMP     2017-02-03 smp         248  248 +248    0    [1861]
+  tksml                kits   TK10L   2017-04-21 tk-sm-l      18   18 +18     0  deck  [2069]
+  tksmr                kits   TK10A   2017-04-21 tk-sm-r      30   30 +30     0  deck  [2069]
+  2017sm               mcd    MCD17   2017-08-03 2017sm       12   12 +12     0  booster_pack  [2148]
+  sm3                  sm     BUS     2017-08-04 sm3         169  169 +169    0  booster_pack,sleeved_pack,blister_1,blister_3,booster_box,etb,tin,collection,premium_collection,deck  [1957]
+  sm35                 sm     SLG     2017-10-06 sm3.5        78   78 +78     0  booster_pack,etb,collection,spc  [2054]
+  sm4                  sm     CIN     2017-11-03 sm4         125  125 +125    0  booster_pack,blister_1,blister_3,booster_box,etb,collection,premium_collection,deck  [2071]
+  sm5                  sm     UPR     2018-02-02 sm5         173  173 +173    0  booster_pack,blister_1,blister_3,booster_box,etb,tin,collection,premium_collection,deck  [2178]
+  sm6                  sm     FLI     2018-05-04 sm6         146  146 +146    0  booster_pack,sleeved_pack,blister_1,blister_3,booster_box,etb,collection,premium_collection,deck  [2209]
+  sm7                  sm     CES     2018-08-03 sm7         183  183 +183    0  booster_pack,blister_1,booster_box,etb,build_battle,tin,collection,deck  [2278]
+  sm75                 sm     DRM     2018-09-07 sm7.5        78   78 +78     0  booster_pack,etb,collection,premium_collection,spc  [2295]
+  2018sm               mcd    MCD18   2018-10-19 2018sm       12   12 +12     0  booster_pack  [2364]
+  sm8                  sm     LOT     2018-11-02 sm8         236  236 +236    0  booster_pack,blister_1,blister_3,booster_box,etb,build_battle,collection,premium_collection,deck  [2328]
+  det1                 sm     DET     2019-03-29 det1         18   18 +18     0  booster_pack,blister_1,tin  [2409]
+  2019sm               mcd    MCD19   2019-10-15 2019sm       12   12 +12     0  booster_pack  [2555]
+  sm12                 sm     CEC     2019-11-01 sm12        271  271 +271    0  booster_pack,sleeved_pack,blister_1,blister_3,booster_box,etb,build_battle,collection,deck  [2534]
+  swshp                promo  SWSHP   2019-11-15 swshp       307  307 +307    0    [2545]
+  swsh3                swsh   DAA     2020-08-14 swsh3       201  201 +201    0  booster_pack,sleeved_pack,blister_1,blister_3,checklane,booster_box,etb,build_battle,collection,premium_collection,deck  [2675]
+  fut2020              other  FUT20   2020-09-11 fut2020       5    5 +5      0    [2374]
+  swsh35               swsh   CPA     2020-09-25 swsh3.5      80   80 +80     0  booster_pack,etb,collection,premium_collection  [2685]
+  2021swsh             mcd    MCD21   2021-02-09 2021swsh     25   25 +25     0  booster_pack  [2782]
+  swsh45               swsh   SHF     2021-02-19 swsh4.5     195  195 +195    0  booster_pack  [2781, 2754]
+  swsh105              swsh   PGO     2022-07-01 swsh10.5     88   88 +88     0  booster_pack,etb,pc_etb,mini_tin,tin,collection,premium_collection,deck  [3064]
+  2022swsh             mcd    MCD22   2022-08-03 2022swsh     15   15 +15     0  booster_pack  [3150]
+  sve                  sv     SVE     2023-03-31 sve          24   24 +24     0  booster_pack  [24382]
+  svp                  promo  SVP     2023-03-31 svp         226  226 +226    0    [22872, 23520]
+  2023sv               mcd    MCD23   2023-08-01 2023sv       15   15 +15     0  booster_pack  [23306]
+  mfb                  kits   MFB     2023-09-29 mfb          34   34 +34     0  deck  [23330]
+  2024sv               mcd    MCD24   2024-12-04 2024sv       15   15 +15     0  booster_pack  [24163]
+  mee                  me     MEE     2025-09-25 mee          16   16 +16     0  booster_pack  [24461]
+  mep                  promo  MEP     2025-09-26 mep         119  119 +119    0    [24451]
+  tcgp_a1              pocket A1      2024-10-30 A1          286  286 +286    0  booster_pack  []
+  tcgp_pa              pocket P-A     2024-10-30 PROMO-A     117  117 +117    0    []
+  tcgp_a1a             pocket A1a     2024-12-17 A1a          86   86 +86     0  booster_pack  []
+  tcgp_a2              pocket A2      2025-01-29 A2          207  207 +207    0  booster_pack  []
+  tcgp_a2a             pocket A2a     2025-02-28 A2a          96   96 +96     0  booster_pack  []
+  tcgp_a2b             pocket A2b     2025-03-27 A2b         111  111 +111    0  booster_pack  []
+  tcgp_a3              pocket A3      2025-04-30 A3          239  239 +239    0  booster_pack  []
+  tcgp_a3a             pocket A3a     2025-05-29 A3a         103  103 +103    0  booster_pack  []
+  tcgp_a3b             pocket A3b     2025-06-26 A3b         107  107 +107    0  booster_pack  []
+  tcgp_a4              pocket A4      2025-07-30 A4          241  241 +241    0  booster_pack  []
+  tcgp_a4a             pocket A4a     2025-08-28 A4a         105  105 +105    0  booster_pack  []
+  tcgp_a4b             pocket A4b     2025-09-30 A4b         379  379 +379    0  booster_pack  []
+  tcgp_b1              pocket B1      2025-10-30 B1          331  331 +331    0  booster_pack  []
+  tcgp_pb              pocket P-B     2025-10-30 PROMO-B     103  103 +103    0    []
+  tcgp_b1a             pocket B1a     2025-12-17 B1a         103  103 +103    0  booster_pack  []
+  tcgp_b2              pocket B2      2026-01-29 B2          234  234 +234    0  booster_pack  []
+  tcgp_b2a             pocket B2a     2026-02-26 B2a         131  131 +131    0  booster_pack  []
+  tcgp_b2b             pocket B2b     2026-03-26 B2b         117  117 +117    0  booster_pack  []
+  tcgp_b3              pocket B3      2026-04-28 B3          234  234 +234    0  booster_pack  []
+  tcgp_b3a             pocket B3a     2026-05-28 B3a         109  109 +109    0  booster_pack  []
+  tcgp_b3b             pocket B3b     2026-06-30 B3b         106  106 +106    0  booster_pack  []
+  tcgp_b4              pocket B4      2026-07-30 B4          233  233 +233    0  booster_pack  []
+  tcgp_b4a             pocket B4a     2026-08-27 B4a         110  110 +110    0  booster_pack  []
+  tcgp_b4b             pocket B4b     2026-09-30 B4b         429  429 +429    0  booster_pack  []
+  tcgp_c1              pocket C1      2026-10-29 C1          217  217 +217    0  booster_pack  []
+  tcgp_pc              pocket P-C     2026-10-29 PROMO-C      27   27 +27     0    []
+  tcgp_sp1             pocket SP1     2026-10-29 SP1          30   30 +30     0  booster_pack  []
+  tcgp_c2              pocket C2      2026-12-16 C2          132  132 +132    0  booster_pack  []

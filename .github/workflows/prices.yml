@@ -1,0 +1,87 @@
+# API 1.0: daily card prices for MasterBall Traders Co. (opt-in "onlinePrices" in config/tcgshop.json).
+# Runs tcgshop's tools/fetch_prices.py against this repo's catalog and publishes prices.json as an asset of the
+# rolling "prices" pre-release: https://github.com/T4V00/masterball-api/releases/download/prices/prices.json
+# Nothing is committed or pushed; only the release asset is replaced.
+name: Daily prices
+
+on:
+  schedule:
+    - cron: "30 21 * * *"   # tcgcsv.com refreshes TCGplayer prices around 20:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write           # create the "prices" release and replace its asset
+
+concurrency:
+  group: prices
+  cancel-in-progress: false
+
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PRICES_TAG: prices
+    steps:
+      - name: Checkout masterball-api (catalog)
+        uses: actions/checkout@v4
+        with:
+          path: masterball-api
+
+      - name: Checkout cobbletcg-shop (price tools)
+        uses: actions/checkout@v4
+        with:
+          repository: T4V00/cobbletcg-shop
+          path: tcgshop
+          # a private repo needs a read token in the TCGSHOP_TOKEN secret; a public one works without it
+          token: ${{ secrets.TCGSHOP_TOKEN || github.token }}
+          sparse-checkout: |
+            tools
+            common/src/main/resources/data/tcgshop/tcgshop_prices
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # TCGdex card details (productIds) are re-downloaded weekly by the script; keep them between runs
+      - name: Restore download cache
+        uses: actions/cache@v4
+        with:
+          path: masterball-api/tools/cache/prices
+          key: prices-cache-${{ github.run_id }}
+          restore-keys: prices-cache-
+
+      - name: Fetch prices
+        run: |
+          python tcgshop/tools/fetch_prices.py \
+            --catalog masterball-api/common/src/main/resources/data/masterball/cards/catalog.json \
+            --lang masterball-api/common/src/main/resources/assets/masterball/lang/en_us.json \
+            --rarity masterball-api/common/src/main/resources/data/masterball/rarity/cards.json \
+            --cache masterball-api/tools/cache/prices \
+            --out prices.json --compact
+
+      - name: Compare with the previous release (fails if many prices disappeared)
+        run: |
+          if gh release view "$PRICES_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
+             && gh release download "$PRICES_TAG" --repo "$GITHUB_REPOSITORY" --pattern prices.json --output previous.json --clobber; then
+            python tcgshop/tools/price_diff.py previous.json prices.json --factor 5 --top 60 --min-ratio 0.9 | tee diff.txt
+          else
+            python tcgshop/tools/price_diff.py tcgshop/common/src/main/resources/data/tcgshop/tcgshop_prices/cards.json prices.json \
+              --factor 5 --top 60 --min-ratio 0.9 | tee diff.txt
+          fi
+          {
+            echo '### Price diff'
+            echo '```'
+            head -c 60000 diff.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish to the rolling "prices" release
+        run: |
+          if ! gh release view "$PRICES_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$PRICES_TAG" --repo "$GITHUB_REPOSITORY" --prerelease --latest=false \
+              --target "$GITHUB_SHA" --title "Daily card prices" \
+              --notes "Rolling release: prices.json is replaced every day by .github/workflows/prices.yml. Used by MasterBall Traders Co. when onlinePrices is true in config/tcgshop.json."
+          fi
+          gh release upload "$PRICES_TAG" prices.json --repo "$GITHUB_REPOSITORY" --clobber

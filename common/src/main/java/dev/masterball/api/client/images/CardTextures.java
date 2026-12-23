@@ -50,15 +50,54 @@ public final class CardTextures {
         return EXISTS.computeIfAbsent(tex, t -> {
             String[] k = ImageResourcePack.split(t);
             if (k == null) return false;
+            // 2.2.0: generated pack pictures (basic Energy sets; TCG Pocket sets without a photo) always exist
+            if ("packs".equals(k[0])) {
+                int gen = ImageResourcePack.generatedKind(k[1]);
+                if (gen != ImageResourcePack.GEN_NONE) {
+                    if (gen == ImageResourcePack.GEN_POCKET) ImageResourcePack.requestOfficial(k[0], k[1]);
+                    return true;
+                }
+            }
             // original art mode: every catalog card has a generated face; the official back is not used
             if (!dev.masterball.api.client.art.CardArt.serves(k[0]))
                 return "cards".equals(k[0]) && dev.masterball.api.client.art.OriginalArt.known(k[1]);
-            return ImageSources.has(k[0], k[1]);
+            if (ImageSources.has(k[0], k[1])) return true;
+            // art: missing on disk. Queue the official art (no-op without consent); packs / products are drawn with their
+            // fallback meanwhile, and in official mode a card shows its generated face instead of the card back
+            ImageResourcePack.requestOfficial(k[0], k[1]);
+            return "cards".equals(k[0]) && dev.masterball.api.client.art.OriginalArt.known(k[1]);
         });
+    }
+
+    /**
+     * art: a downloaded official image arrived for this texture id (OfficialArt, render thread): forget "exists", the
+     * memoized face and the loaded texture, so the next draw reads the new file. Elsewhere it is re-posted to the render thread.
+     */
+    public static void invalidate(ResourceLocation id) {
+        Minecraft client = Minecraft.getInstance();
+        if (client == null) return;
+        if (!client.isSameThread()) {
+            client.execute(() -> invalidate(id));
+            return;
+        }
+        EXISTS.remove(id);
+        dev.masterball.api.client.art.CardArt.clearFaceCache();
+        if (LOADED.remove(id) != null) bytesDirty = true;
+        SEEN_FACES.remove(id);
+        client.getTextureManager().release(id);
+        released(id);
     }
 
     public static ResourceLocation orBack(ResourceLocation tex, boolean pack) {
         return exists(tex) ? tex : pack ? PACK_BACK : CARD_BACK;
+    }
+
+    /**
+     * 1.5.0: {@code tex} if it is loaded or may be loaded this frame, otherwise {@code placeholder} (at most
+     * {@link TextureUploadThrottle#PER_FRAME} new texture loads per frame, FIFO). Render thread; elsewhere returns tex.
+     */
+    public static ResourceLocation throttled(ResourceLocation tex, ResourceLocation placeholder) {
+        return TextureUploadThrottle.orPlaceholder(tex, placeholder);
     }
 
     /** After a download or reload: check again which images exist. */
@@ -74,7 +113,7 @@ public final class CardTextures {
     public static boolean tracked(ResourceLocation id) {
         if (!CardInfo.NS.equals(id.getNamespace())) return false;
         String p = id.getPath();
-        return (p.startsWith("textures/cards/") || p.startsWith("textures/packs/")) && p.endsWith(".png");
+        return (p.startsWith("textures/cards/") || p.startsWith("textures/packs/") || p.startsWith("textures/products/")) && p.endsWith(".png");
     }
 
     /** Called when a texture is used (TextureManagerMixin). */

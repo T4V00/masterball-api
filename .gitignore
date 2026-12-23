@@ -13,6 +13,10 @@ release/*.jar
 *.iml
 .vscode/
 
+# API 1.0: download caches of the data tools (TCGdex, Pocket db, tcgcsv)
+tools/cache/
+__pycache__/
+
 # third-party jars (REI comes from maven.shedaniel.me)
 libs/
 fabric/libs/

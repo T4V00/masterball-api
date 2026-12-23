@@ -65,6 +65,20 @@ public enum Rarity {
     BLACK_WHITE_RARE("black_white_rare", Family.HYPER_RARE, 3, 17, 0xFFF2F2F2, 0.95, 0.85, 40.0),
     HYPER_RARE("hyper_rare", Family.HYPER_RARE, 3, 18, 0xFFFFE066, 0.85, 0.55, 10.39),
     MEGA_HYPER_RARE("mega_hyper_rare", Family.HYPER_RARE, 3, 19, 0xFFFFC21A, 1.00, 0.70, 60.0),
+    // ------------------------------------------------------------------ API 1.0: old-era specials (Neo/Legendary "Rare Shining", e-Card Crystal)
+    SHINING("shining", Family.ULTRA_RARE, 2, 12, 0xFFFFF2A8, 0.70, 0.70, 25.0),
+    CRYSTAL("crystal", Family.ULTRA_RARE, 2, 13, 0xFF9FF0FF, 0.80, 0.75, 40.0),
+    // ------------------------------------------------------------------ API 1.0: TCG Pocket (collectibles; baseUsd is synthetic, no real market)
+    POCKET_DIAMOND_1("pocket_diamond_1", Family.COMMON, 0, 0, 0xFFB8C0CC, 0.00, 0.10, 0.05),
+    POCKET_DIAMOND_2("pocket_diamond_2", Family.COMMON, 0, 1, 0xFF9CD3A0, 0.05, 0.10, 0.10),
+    POCKET_DIAMOND_3("pocket_diamond_3", Family.RARE, 0, 2, 0xFFE0E0E0, 0.10, 0.15, 0.35),
+    POCKET_DIAMOND_4("pocket_diamond_4", Family.DOUBLE_RARE, 1, 6, 0xFF5FB4FF, 0.25, 0.35, 1.50),
+    POCKET_STAR_1("pocket_star_1", Family.ILLUSTRATION_RARE, 2, 12, 0xFF4DE6B8, 0.45, 0.85, 4.00),
+    POCKET_STAR_2("pocket_star_2", Family.SPECIAL_ILLUSTRATION_RARE, 3, 15, 0xFFFFB347, 0.70, 0.95, 12.0),
+    POCKET_STAR_3("pocket_star_3", Family.SPECIAL_ILLUSTRATION_RARE, 3, 17, 0xFFB57BFF, 0.90, 1.00, 30.0),
+    POCKET_SHINY_1("pocket_shiny_1", Family.ULTRA_RARE, 2, 10, 0xFFFFE066, 0.55, 0.60, 6.00),
+    POCKET_SHINY_2("pocket_shiny_2", Family.ULTRA_RARE, 2, 13, 0xFFFFE066, 0.75, 0.70, 15.0),
+    POCKET_CROWN("pocket_crown", Family.HYPER_RARE, 3, 19, 0xFFFFD700, 1.00, 0.90, 60.0),
     UNKNOWN("unknown", Family.COMMON, 0, -1, 0xFFFFFFFF, 0.10, 0.15, 0.84);
 
     /** Broad rarity group (Binder tabs, filters, achievements). The keys are the ones from previous versions. */
@@ -109,6 +123,11 @@ public enum Rarity {
     /** Rarity symbol and description (Shift tooltip and phone). */
     public Component description() {
         return Component.translatable("masterball.rarity.desc." + key);
+    }
+
+    /** API 1.0: a TCG Pocket rarity (diamond / star / shiny / crown)? */
+    public boolean isPocket() {
+        return key.startsWith("pocket_");
     }
 
     public static Rarity byKey(String key) {

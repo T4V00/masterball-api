@@ -1,0 +1,261 @@
+art_sources.json version 2026-12-18: 2239 KB
+
+CARDS: 26292/26292 (100.000 %) have at least one URL
+  exact official art: 26033 | approximate (reprint art): 259
+  first URL verified 200: 26292 | 2+ verified URLs: 25480 | lists with every URL dead: 0
+  Pocket 4723/4723, non-Pocket 21569/21569
+  webp-only lists (need the bundled webp decoder): 146 (tcgp_c2 132, tcgp_pc 14)
+  by source of the first verified URL:
+    td           19821  TCGdex
+    ll            4723  Limitless
+    pt             813  pokemontcg.io
+    tp             597  TCGplayer
+    alias          259  APPROX same-name reprint
+    override        44  manual override
+    ref             35  same card in another set
+
+PACKS AND SEALED PRODUCTS (photo = own official photo, sibling = photo of a related product of the set, logo = set logo composed on the generated art, none = generated art only)
+  kind                       slots  photo sibling  logo override  none
+  pack item (booster_pack)     221    194       0    27        0     0
+  blister_1                     64     61       3     0        0     0
+  blister_3                     55     55       0     0        0     0
+  booster_box                  111    107       0     4        0     0
+  booster_bundle                27     27       0     0        0     0
+  build_battle                  31     31       0     0        0     0
+  checklane                     28     28       0     0        0     0
+  collection                    57     52       2     3        0     0
+  deck                          93     93       0     0        0     0
+  etb                           67     67       0     0        0     0
+  half_box                      17     14       3     0        0     0
+  mini_tin                      11     11       0     0        0     0
+  pc_etb                        34     34       0     0        0     0
+  premium_collection            27     26       1     0        0     0
+  sleeved_pack                  47     47       0     0        0     0
+  spc                            4      4       0     0        0     0
+  tin                           36     36       0     0        0     0
+  upc                            5      5       0     0        0     0
+  TOTAL                        935    892       9    34        0     0
+
+PER SET
+  set                   code         cards  card sources                      pack art              products
+  ani30                 30A      243/243    td 163, ref 35, tp 28, override 12, pt 3, alias 2photo                 photo 10, sibling 1
+  aquapolis             AQU      186/186    td 146, pt 32, override 4, tp 4   photo                 logo 1, photo 1
+  aradiance             ASR      246/246    td 216, pt 30                     photo                 photo 10, sibling 2
+  ascended              ASC      296/296    td 295, alias 1                   photo                 photo 7, sibling 1
+  baseset               BS       102/102    td 102                            photo                 photo 3
+  bbolt                 BLK      173/173    td 172, alias 1                   photo                 photo 7
+  bset2                 2BS      130/130    td 130                            photo                 photo 3
+  bstars                BRS      216/216    td 186, pt 30                     photo                 photo 10
+  bstyles               BAS      183/183    td 183                            photo                 photo 10
+  bwhite                BLW      115/115    td 115                            photo                 photo 6
+  celebr25              C25       50/50     tp 25, td 24, pt 1                photo                 photo 7
+  creign                CRE      233/233    td 233                            photo                 photo 10
+  crising               CRI      123/123    td 122, alias 1                   photo                 photo 11
+  czenith               CRZ      230/230    td 160, pt 70                     photo                 photo 8
+  dpearl                DPE      130/130    td 130                            photo                 photo 3
+  dreign                DLR      143/143    td 142, alias 1                   photo                 photo 11
+  drivals               DRI      245/245    td 245                            photo                 photo 11
+  epowers               EPO       98/98     td 97, pt 1                       photo                 photo 5
+  eskies                EVS      237/237    td 237                            photo                 photo 11
+  expedition            EXP      165/165    td 165                            photo                 logo 1, photo 2
+  ffire                 FLF      110/110    td 109, pt 1                      photo                 photo 8
+  fossil                FOS       62/62     td 62                             photo                 photo 4
+  fstrike               FST      284/284    td 283, pt 1                      photo                 photo 12
+  gchallange            GYM      132/132    td 132                            photo                 photo 3
+  gheroes               GHY      132/132    td 132                            photo                 photo 3
+  grising               GRI      194/194    td 180, override 12, alias 1, pt 1photo                 photo 10
+  hfates                HIF      163/163    td 163                            photo                 photo 5
+  hsilver               HGS      124/124    td 124                            photo                 photo 2
+  jtogether             JTG      191/191    td 190, alias 1                   photo                 photo 11
+  jungle                JUN       64/64     td 63, pt 1                       photo                 photo 3
+  lorigin               LOR      247/247    td 217, pt 30                     photo                 photo 13
+  mevolution            MEG      190/190    td 188, alias 2                   photo                 photo 12
+  mew151                MEW      210/210    td 207, alias 3                   photo                 photo 8
+  mtreasoures           MTR      124/124    td 124                            photo                 photo 3
+  ndiscovery            NDI       75/75     td 75                             photo                 logo 1, photo 2, sibling 1
+  ngenesis              NGE      111/111    td 111                            photo                 photo 3
+  oflames               OFL      231/231    td 230, alias 1                   photo                 photo 10
+  paldeanevolved        PAL      280/280    td 279, alias 1                   photo                 photo 11
+  pblack                PBL      121/121    td 120, alias 1                   photo                 photo 11
+  pfates                PAF      246/246    td 245, alias 1                   photo                 photo 7, sibling 1
+  pflames               PFL      133/133    td 130, override 2, alias 1       photo                 photo 10
+  platinium             PLA      133/133    td 133                            photo                 photo 4
+  porder                POR      133/133    td 81, alias 52                   photo                 photo 11
+  prift                 PAR      268/268    td 266, alias 2                   photo                 photo 10, sibling 1
+  prismaticevolutions   PRE      182/182    td 180, alias 2                   photo                 photo 7, sibling 1
+  rclash                RCL      209/209    td 208, pt 1                      photo                 photo 11
+  rrivals               RIR      120/120    td 119, pt 1                      photo                 photo 2
+  rsapphire             RUB      109/109    td 109                            photo                 photo 3
+  rskies                ROS      112/112    td 94, alias 18                   photo                 photo 9
+  scrown                SCR      176/176    td 175, alias 1                   photo                 photo 11
+  sfable                SFA      100/100    td 99, alias 1                    photo                 photo 7
+  silvertempest         STE      245/245    td 214, pt 31                     photo                 photo 10
+  smoon                 SUM      179/179    td 177, override 2                photo                 photo 9
+  sridge                SKY      182/182    td 150, pt 32                     photo                 logo 1, photo 2
+  sshield               SSH      216/216    td 216                            photo                 photo 10
+  ssparks               SSP      253/253    td 253                            photo                 photo 10, sibling 1
+  sstorm                SAN      100/100    td 100                            photo                 photo 3
+  sviolet               SVI      260/260    td 258, override 2                photo                 photo 11
+  teamup                TEU      196/196    td 196                            photo                 photo 10
+  tforces               TEF      220/220    td 218, alias 2                   photo                 photo 11
+  tmasquerade           TWM      227/227    td 225, pt 1, alias 1             photo                 photo 11
+  trocket               TR        83/83     td 83                             photo                 photo 3
+  ubounds               UNB      238/238    td 234, override 3, pt 1          photo                 photo 9
+  uminds                UNM      260/260    td 259, override 1                photo                 photo 10
+  unleashed             UNL       96/96     td 96                             photo                 photo 2
+  vvoltage              VIV      203/203    td 203                            photo                 photo 12
+  wflare                WHT      174/174    td 173, alias 1                   photo                 logo 1, photo 4
+  xy                    XY       146/146    td 146                            photo                 photo 9
+  miscp                 MISCP      1/1      tp 1                              photo                 photo 1
+  basep                 PR        53/53     td 53                             photo                 photo 1
+  si1                   SI        18/18     td 18                             logo                  logo 1, photo 1
+  neo3                  N3        66/66     td 66                             photo                 photo 2
+  neo4                  N4       113/113    td 113                            photo                 photo 3
+  lc                    LC       110/110    td 110                            photo                 logo 1, photo 3
+  bog                   BOG        9/9      pt 9                              logo                  logo 1
+  np                    PR-NP     40/40     td 40                             logo                  logo 1
+  ex3                   DR       100/100    td 100                            photo                 photo 3
+  ex4                   MA        97/97     td 97                             photo                 photo 3
+  ex5                   HL       102/102    td 102                            photo                 photo 3
+  ex55                  EX55       5/5      tp 5                              photo                 photo 1
+  tkexlatia             TK1A      10/10     pt 10                             photo                 photo 2
+  tkexlatio             TK1O      10/10     pt 10                             photo                 photo 2
+  ex6                   RG       116/116    td 116                            photo                 photo 4
+  pop1                  P1        17/17     td 17                             photo                 photo 1
+  ex7                   TRR      111/111    td 110, pt 1                      photo                 photo 2
+  ex8                   DX       108/108    td 108                            photo                 photo 3
+  ex9                   EM       107/107    td 107                            photo                 photo 3
+  pop2                  P2        17/17     td 17                             photo                 photo 1
+  ex10                  UF       117/117    td 116, pt 1                      photo                 photo 3
+  exu                   EXU       28/28     tp 28                             photo                 photo 3
+  ex11                  DS       114/114    td 114                            photo                 photo 3
+  ex12                  LM        93/93     td 93                             photo                 photo 2
+  tkexm                 TK2M      12/12     pt 12                             photo                 photo 2
+  tkexp                 TK2P      12/12     pt 12                             photo                 photo 2
+  pop3                  P3        17/17     td 17                             photo                 photo 1
+  ex13                  HP       111/111    td 111                            photo                 photo 3
+  pop4                  P4        17/17     td 17                             photo                 photo 1
+  ex14                  CG       100/100    td 100                            photo                 photo 2
+  ex15                  DF       101/101    td 101                            photo                 photo 3
+  ex16                  PK       108/108    td 108                            photo                 photo 3
+  pop5                  P5        17/17     td 17                             photo                 photo 1
+  dpp                   PR-DPP    56/56     td 56                             logo                  logo 1
+  pop6                  P6        17/17     td 15, pt 2                       photo                 photo 1
+  tkdpl                 TK3L      11/11     tp 11                             photo                 photo 2
+  tkdpm                 TK3M      12/12     tp 12                             photo                 photo 2
+  dp3                   SW       132/132    td 132                            photo                 photo 3
+  dp4                   GE       106/106    td 106                            photo                 photo 3
+  pop7                  P7        17/17     td 17                             photo                 photo 1
+  dp5                   MD       100/100    td 100                            photo                 photo 3
+  dp6                   LA       146/146    td 145, pt 1                      photo                 photo 3
+  pop8                  P8        17/17     td 17                             photo                 photo 1
+  dp7                   SF       106/106    td 106                            photo                 photo 2
+  pop9                  P9        17/17     td 17                             photo                 photo 1
+  pl3                   SV       153/153    td 153                            photo                 photo 3
+  pl4                   AR       111/111    td 111                            photo                 logo 1, photo 6
+  ru1                   RM        16/16     td 16                             logo                  logo 1
+  hgssp                 PR-HS     25/25     td 16, pt 8, tp 1                 logo                  logo 1
+  tkhsg                 TK4G      30/30     tp 28, alias 2                    photo                 photo 2
+  tkhsr                 TK4R      30/30     tp 30                             photo                 photo 2
+  hgss3                 UND       91/91     td 91                             photo                 photo 2
+  hgss4                 TRI      103/103    td 103                            photo                 photo 2
+  col1                  COL      106/106    td 106                            photo                 photo 3
+  bwp                   BWP      101/101    td 98, pt 3                       logo                  logo 1
+  2011bw                MCD11     12/12     pt 12                             logo                  logo 1
+  tkbwe                 TK5E      30/30     tp 30                             photo                 photo 2
+  tkbwz                 TK5Z      30/30     tp 30                             photo                 photo 2
+  bw3                   NVI      102/102    td 102                            photo                 photo 5
+  bw4                   NXD      103/103    td 103                            photo                 photo 5
+  bw5                   DEX      111/111    td 111                            photo                 photo 3
+  2012bw                MCD12     12/12     pt 12                             logo                  logo 1
+  bw6                   DRX      128/128    td 128                            photo                 photo 2
+  dv1                   DRV       21/21     td 21                             photo                 photo 2
+  bw7                   BCR      153/153    td 153                            photo                 photo 3
+  bw8                   PLS      138/138    td 138                            photo                 photo 3
+  bw9                   PLF      122/122    td 122                            photo                 photo 3
+  bw10                  PLB      105/105    td 105                            photo                 photo 4
+  xyp                   XYP      216/216    td 213, tp 3                      logo                  logo 1
+  bw11                  LTR      140/140    td 140                            photo                 photo 2
+  xy0                   KSS       39/39     td 39                             logo                  logo 1, photo 1
+  xya                   XYA        6/6      override 6                        logo                  logo 1
+  tkxyn                 TK6N      30/30     tp 29, alias 1                    photo                 photo 2
+  tkxysy                TK6S      30/30     tp 30                             photo                 photo 2
+  2014xy                MCD14     12/12     tp 12                             logo                  logo 1
+  xy3                   FFI      114/114    td 114                            photo                 photo 9
+  tkxyb                 TK7A      30/30     alias 29, tp 1                    photo                 photo 2
+  tkxyw                 TK7B      30/30     alias 29, tp 1                    photo                 photo 2
+  xy4                   PHF      124/124    td 124                            photo                 photo 9
+  xy5                   PRC      164/164    td 164                            photo                 photo 9
+  dc1                   DCR       34/34     td 33, pt 1                       photo                 photo 2
+  tkxylatia             TK8A      30/30     alias 27, tp 3                    photo                 photo 2
+  tkxylatio             TK8O      30/30     alias 28, tp 2                    photo                 photo 2
+  xy7                   AOR      101/101    td 101                            photo                 photo 8
+  xy8                   BKT      165/165    td 164, pt 1                      photo                 photo 9
+  2015xy                MCD15     12/12     tp 12                             logo                  logo 1
+  xy9                   BKP      126/126    td 126                            photo                 photo 9
+  g1                    GEN      117/117    td 117                            photo                 photo 4
+  tkxyp                 TK9P      30/30     tp 30                             photo                 photo 2
+  tkxysu                TK9S      30/30     tp 30                             photo                 photo 2
+  xy10                  FCO      129/129    td 129                            photo                 photo 10
+  xy11                  STS      116/116    td 116                            photo                 photo 9
+  2016xy                MCD16     12/12     pt 12                             logo                  logo 1
+  xy12                  EVO      113/113    td 113                            photo                 photo 9
+  smp                   SMP      248/248    td 181, pt 67                     logo                  logo 1
+  tksml                 TK10L     18/18     alias 15, tp 3                    photo                 photo 2
+  tksmr                 TK10A     30/30     alias 27, tp 3                    photo                 photo 2
+  2017sm                MCD17     12/12     tp 12                             logo                  logo 1
+  sm3                   BUS      169/169    td 169                            photo                 photo 10
+  sm35                  SLG       78/78     pt 76, td 2                       photo                 photo 4
+  sm4                   CIN      125/125    td 125                            photo                 photo 8
+  sm5                   UPR      173/173    td 173                            photo                 photo 9
+  sm6                   FLI      146/146    td 140, pt 6                      photo                 photo 9
+  sm7                   CES      183/183    td 183                            photo                 photo 8
+  sm75                  DRM       78/78     pt 78                             photo                 photo 5
+  2018sm                MCD18     12/12     tp 12                             logo                  logo 1
+  sm8                   LOT      236/236    td 236                            photo                 photo 9
+  det1                  DET       18/18     td 18                             photo                 photo 3
+  2019sm                MCD19     12/12     pt 12                             logo                  logo 1
+  sm12                  CEC      271/271    td 270, pt 1                      photo                 photo 9
+  swshp                 SWSHP    307/307    td 285, pt 19, tp 3               logo                  logo 1
+  swsh3                 DAA      201/201    td 201                            photo                 photo 11
+  fut2020               FUT20      5/5      td 5                              photo                 photo 1
+  swsh35                CPA       80/80     td 80                             photo                 photo 4
+  2021swsh              MCD21     25/25     pt 25                             photo                 photo 1
+  swsh45                SHF      195/195    pt 122, td 73                     photo                 photo 1
+  swsh105               PGO       88/88     td 88                             photo                 photo 8
+  2022swsh              MCD22     15/15     pt 15                             photo                 photo 1
+  sve                   SVE       24/24     pt 16, tp 8                       logo                  logo 1
+  svp                   SVP      226/226    td 211, tp 14, pt 1               logo                  logo 1
+  2023sv                MCD23     15/15     tp 15                             photo                 photo 1
+  mfb                   MFB       34/34     tp 32, alias 2                    photo                 photo 2
+  2024sv                MCD24     15/15     tp 15                             photo                 photo 1
+  mee                   MEE       16/16     tp 16                             logo                  logo 1
+  mep                   MEP      119/119    tp 78, td 40, alias 1             logo                  logo 1
+  tcgp_a1               A1       286/286    ll 286                            photo                 photo 1
+  tcgp_pa               P-A      117/117    ll 117                            logo                  logo 1
+  tcgp_a1a              A1a       86/86     ll 86                             photo                 photo 1
+  tcgp_a2               A2       207/207    ll 207                            photo                 photo 1
+  tcgp_a2a              A2a       96/96     ll 96                             photo                 photo 1
+  tcgp_a2b              A2b      111/111    ll 111                            photo                 photo 1
+  tcgp_a3               A3       239/239    ll 239                            photo                 photo 1
+  tcgp_a3a              A3a      103/103    ll 103                            photo                 photo 1
+  tcgp_a3b              A3b      107/107    ll 107                            photo                 photo 1
+  tcgp_a4               A4       241/241    ll 241                            photo                 photo 1
+  tcgp_a4a              A4a      105/105    ll 105                            photo                 photo 1
+  tcgp_a4b              A4b      379/379    ll 379                            photo                 photo 1
+  tcgp_b1               B1       331/331    ll 331                            photo                 photo 1
+  tcgp_pb               P-B      103/103    ll 103                            logo                  logo 1
+  tcgp_b1a              B1a      103/103    ll 103                            photo                 photo 1
+  tcgp_b2               B2       234/234    ll 234                            photo                 photo 1
+  tcgp_b2a              B2a      131/131    ll 131                            photo                 photo 1
+  tcgp_b2b              B2b      117/117    ll 117                            photo                 photo 1
+  tcgp_b3               B3       234/234    ll 234                            photo                 photo 1
+  tcgp_b3a              B3a      109/109    ll 109                            photo                 photo 1
+  tcgp_b3b              B3b      106/106    ll 106                            photo                 photo 1
+  tcgp_b4               B4       233/233    ll 233                            photo                 photo 1
+  tcgp_b4a              B4a      110/110    ll 110                            photo                 photo 1
+  tcgp_b4b              B4b      429/429    ll 429                            photo                 photo 1
+  tcgp_c1               C1       217/217    ll 217                            photo                 photo 1
+  tcgp_pc               P-C       27/27     ll 27                             logo                  logo 1
+  tcgp_sp1              SP1       30/30     ll 30                             photo                 photo 1
+  tcgp_c2               C2       132/132    ll 132                            photo                 photo 1

@@ -11,6 +11,7 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 
 /**
@@ -28,13 +29,24 @@ public class PackItem extends Item {
         this.tier = tier;
     }
 
+    /** 2.2.0: one format line under the name: "TCG Pocket pack" (cyan) or "Official TCG pack" (gold). */
+    @Override
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<net.minecraft.network.chat.Component> lines, TooltipFlag flag) {
+        super.appendHoverText(stack, context, lines, flag);
+        boolean pocket = CardItem.isPocket(CardInfo.id(stack));
+        // 2.2.0: trainer kits, promos and energy bundles are not booster packs: say "Official TCG product" for them
+        boolean realPack = dev.masterball.api.card.ProductKind.of(stack) == dev.masterball.api.card.ProductKind.PACK;
+        lines.add(net.minecraft.network.chat.Component.translatable(pocket ? "masterball.pocket.pack.pocket" : realPack ? "masterball.pocket.pack.official" : "masterball.pocket.product.official")
+                .withColor(pocket ? CardItem.POCKET_RGB : CardItem.OFFICIAL_RGB));
+    }
+
     @Override
     public InteractionResultHolder<ItemStack> use(Level world, Player user, InteractionHand hand) {
         ItemStack stack = user.getItemInHand(hand);
         if (world.isClientSide) return InteractionResultHolder.success(stack);
         List<ItemStack> got;
         if (tier == 0) {
-            ResourceLocation ripped = CardInfo.rippedOf(set, PackContents.rollTier(user.getRandom()));
+            ResourceLocation ripped = CardInfo.rippedOf(set, PackContents.rollTier(set, user.getRandom()));
             Item item = ripped == null ? null : CardInfo.item(ripped);
             got = item == null ? List.of() : List.of(new ItemStack(item));
         } else {

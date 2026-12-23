@@ -29,6 +29,13 @@ dependencies {
     modImplementation "net.fabricmc.fabric-api:fabric-api:${rootProject.fabric_version}"
     // REI only to compile the plugin that hides the cards (compat/rei); not included in the jar and not needed to play
     modCompileOnly('me.shedaniel:RoughlyEnoughItems-fabric:16.0.799') { transitive = false }
+    // art: TwelveMonkeys webp decoder (pure Java, BSD-3) for the on-demand official art (client.images.ArtDecoder), bundled
+    // jar-in-jar. include is not transitive, so every jar of the reader is listed.
+    for (String lib : ['com.twelvemonkeys.imageio:imageio-webp', 'com.twelvemonkeys.imageio:imageio-core', 'com.twelvemonkeys.imageio:imageio-metadata',
+                       'com.twelvemonkeys.common:common-lang', 'com.twelvemonkeys.common:common-io', 'com.twelvemonkeys.common:common-image']) {
+        implementation "${lib}:3.12.0"
+        include "${lib}:3.12.0"
+    }
 }
 
 processResources {

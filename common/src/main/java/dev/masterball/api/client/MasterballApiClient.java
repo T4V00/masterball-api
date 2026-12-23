@@ -28,6 +28,7 @@ public final class MasterballApiClient {
         // card / pack item models: each loader maps every card and pack to card_template / pack_template
         CardItemRenderer cards = new CardItemRenderer(false), packs = new CardItemRenderer(true);
         for (Item i : CardItems.cards()) ClientPlatform.INSTANCE.itemRenderer(i, cards);
+        for (Item i : CardItems.aliasCards()) ClientPlatform.INSTANCE.itemRenderer(i, cards); // 1.2.1
         for (Item i : CardItems.packs()) ClientPlatform.INSTANCE.itemRenderer(i, packs);
 
         ClientEvents.TOOLTIP.register((stack, context, type, lines) -> {
@@ -57,20 +58,23 @@ public final class MasterballApiClient {
         });
 
         ClientEvents.STARTED.register(client -> {
-            ImageDownloader.start(); // never downloads by itself: only resumes a download the player agreed to
+            // art: the old 3 GB bundle (ImageDownloader) is no longer offered or resumed; an installed PKMNTCGART is still read
+            // (ImageSources). Official art now comes per set on demand, only with the player's consent (OfficialArt).
+            ImageDownloader.start(); // art: now only reads an installed PKMNTCGART (it can be deleted from the Official art screen)
+            dev.masterball.api.client.images.OfficialArt.init();
+            dev.masterball.api.client.images.PackArt.register(); // art: pack wrapper / sealed product post-processing
             dev.masterball.api.client.images.ImagePrewarmer.start(); // downscaled versions in the background
             // 0.4.0: read-only registry consistency check, once after the game has loaded (see diag.RegistryAudit)
             dev.masterball.api.diag.RegistryAudit.runLogged("client");
         });
         ClientEvents.TICK_END.register(dev.masterball.api.client.images.CardTextures::endTick);
-        // first title screen once the game has finished loading: ask whether to download the official card art
-        ClientEvents.TICK_END.register(client -> {
-            if (client.screen instanceof TitleScreen title && client.getOverlay() == null && ImageDownloader.shouldPrompt())
-                client.setScreen(new dev.masterball.api.client.images.OfficialArtPromptScreen(title));
-        });
+        // art: downloaded official images are registered a few per tick (listing + texture release). The title-screen
+        // question is gone: OfficialArt.promptIfNeeded asks once, when the player first opens a card screen.
+        ClientEvents.TICK_END.register(dev.masterball.api.client.images.OfficialArt::clientTick);
         // after F3+T or a reload, check again which images are available
         ClientPlatform.INSTANCE.clientReloadListener(ResourceLocation.fromNamespaceAndPath(CardInfo.NS, "card_images"), manager -> {
             dev.masterball.api.client.images.ImageSources.refresh();
+            dev.masterball.api.client.images.OfficialArt.onReload(); // art: list the art folders again
             // 1.4.0: free the card / pack textures (they load again on their next draw) instead of only forgetting them:
             // the vanilla reload would decode them all again and they would stay in VRAM out of the LRU's reach
             dev.masterball.api.client.images.CardTextures.releaseAll(net.minecraft.client.Minecraft.getInstance());
@@ -83,14 +87,18 @@ public final class MasterballApiClient {
         ClientEvents.SCREEN_RENDER.register((s, ctx, mx, my, delta) -> {
             if (!(s instanceof TitleScreen)) return;
             net.minecraft.client.Minecraft client = net.minecraft.client.Minecraft.getInstance();
-            Component st = ImageDownloader.overlayStatus();
+            // art: the on-demand official art status (the old bundle's states only while a legacy delete runs)
+            boolean art = dev.masterball.api.client.images.OfficialArt.busy() || dev.masterball.api.client.images.OfficialArt.offline()
+                    || dev.masterball.api.client.images.OfficialArt.diskFull();
+            Component st = art ? dev.masterball.api.client.images.OfficialArt.overlayLine() : ImageDownloader.overlayStatus();
             if (st == null || st.getString().isEmpty()) return;
             ImageDownloader.State state = ImageDownloader.state();
-            boolean busy = state == ImageDownloader.State.CHECKING || state == ImageDownloader.State.DOWNLOADING
-                    || state == ImageDownloader.State.EXTRACTING || state == ImageDownloader.State.DELETING;
+            boolean busy = dev.masterball.api.client.images.OfficialArt.busy() || state == ImageDownloader.State.CHECKING
+                    || state == ImageDownloader.State.DOWNLOADING || state == ImageDownloader.State.EXTRACTING || state == ImageDownloader.State.DELETING;
             if (busy) {
-                dev.masterball.api.client.images.DownloadBar.draw(ctx, client.font,
+                int used = dev.masterball.api.client.images.DownloadBar.draw(ctx, client.font,
                         Component.literal("MasterBall Traders API: ").append(st), 4, 4, Math.min(260, s.width - 8));
+                dev.masterball.api.client.images.DownloadBar.drawTotal(ctx, client.font, 4, 4 + used, Math.min(260, s.width - 8));
             } else {
                 ctx.drawString(client.font, Component.literal("MasterBall Traders API: ").append(st), 4, 4, 0xFFFF7070);
             }
@@ -99,9 +107,11 @@ public final class MasterballApiClient {
         ClientEvents.HUD.register((ctx, tickCounter) -> {
             net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
             if (mc.options.hideGui || !dev.masterball.api.client.images.DownloadBar.active()) return;
-            Component st = ImageDownloader.overlayStatus();
-            dev.masterball.api.client.images.DownloadBar.draw(ctx, mc.font,
+            Component st = dev.masterball.api.client.images.OfficialArt.busy()
+                    ? dev.masterball.api.client.images.OfficialArt.overlayLine() : ImageDownloader.overlayStatus();
+            int used = dev.masterball.api.client.images.DownloadBar.draw(ctx, mc.font,
                     st == null ? Component.empty() : st, 4, 4, Math.min(200, ctx.guiWidth() / 3));
+            dev.masterball.api.client.images.DownloadBar.drawTotal(ctx, mc.font, 4, 4 + used, Math.min(200, ctx.guiWidth() / 3));
         });
     }
 }
