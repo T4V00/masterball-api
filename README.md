@@ -8,8 +8,8 @@ The Pokémon TCG card library behind **MasterBall Traders Co.** (Fabric and NeoF
 
 | Loader | The mod | The API (required) |
 |---|---|---|
-| **Fabric** | [⬇ Download](https://github.com/T4V00/cobbletcg-shop/releases/download/v2.7.2/masterball-traders-2.7.2.jar) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/masterball-traders-co) | **[⬇ DOWNLOAD](https://github.com/T4V00/masterball-api/releases/download/v1.2.2/masterball-traders-api-1.2.2.jar)** · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/masterball-traders-api-fabric) |
-| **NeoForge** | [⬇ Download](https://github.com/T4V00/cobbletcg-shop/releases/download/v2.7.2/masterball-traders-neoforge-2.7.2.jar) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/masterball-traders-co-neoforge) | **[⬇ DOWNLOAD](https://github.com/T4V00/masterball-api/releases/download/v1.2.2/masterball-traders-api-neoforge-1.2.2.jar)** · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/masterball-traders-api-neoforge) |
+| **Fabric** | [⬇ Download](https://github.com/T4V00/cobbletcg-shop/releases/download/v2.7.3/masterball-traders-2.7.3.jar) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/masterball-traders-co) | **[⬇ DOWNLOAD](https://github.com/T4V00/masterball-api/releases/download/v1.2.2/masterball-traders-api-1.2.2.jar)** · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/masterball-traders-api-fabric) |
+| **NeoForge** | [⬇ Download](https://github.com/T4V00/cobbletcg-shop/releases/download/v2.7.3/masterball-traders-neoforge-2.7.3.jar) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/masterball-traders-co-neoforge) | **[⬇ DOWNLOAD](https://github.com/T4V00/masterball-api/releases/download/v1.2.2/masterball-traders-api-neoforge-1.2.2.jar)** · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/masterball-traders-api-neoforge) |
 
 The file downloads at once. Put it in your `mods` folder, next to the mod for the same loader. Every version: [GitHub releases](https://github.com/T4V00/masterball-api/releases). Guides and help: [documentation](https://t4v00.github.io/cobbletcg-shop/).
 
