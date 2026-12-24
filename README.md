@@ -2,6 +2,8 @@
 
 The Pokémon TCG card library behind **MasterBall Traders Co.** (Fabric and NeoForge, Minecraft 1.21.1). MasterBall Traders Co. requires it. It works on its own, without ScalperTCG.
 
+[![Watch the trailer](https://raw.githubusercontent.com/T4V00/cobbletcg-shop/main/docs/images/trailer.jpg)](https://t4v00.github.io/cobbletcg-shop/index.html#trailer)
+
 ## ⚠️ CurseForge can't download it? Click DOWNLOAD
 
 | Loader | The mod | The API (required) |
